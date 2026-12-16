@@ -12,21 +12,20 @@ import {
   RATE_LIMIT_METADATA,
   RateLimitOptions,
 } from '../decorators/rate-limit.decorator';
+import {
+  RateLimitBackendUnavailableError,
+  RateLimitService,
+} from '../rate-limit/rate-limit.service';
 import { AuthenticatedRequest } from '../types/authenticated-request';
-
-interface RateBucket {
-  count: number;
-  resetAt: number;
-}
 
 @Injectable()
 export class RateLimitGuard implements CanActivate {
-  private readonly buckets = new Map<string, RateBucket>();
-  private lastSweepAt = Date.now();
+  constructor(
+    private readonly reflector: Reflector,
+    private readonly rateLimits: RateLimitService,
+  ) {}
 
-  constructor(private readonly reflector: Reflector) {}
-
-  canActivate(context: ExecutionContext) {
+  async canActivate(context: ExecutionContext) {
     const options = this.reflector.getAllAndOverride<RateLimitOptions>(
       RATE_LIMIT_METADATA,
       [context.getHandler(), context.getClass()],
@@ -34,24 +33,43 @@ export class RateLimitGuard implements CanActivate {
     if (!options) return true;
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const now = Date.now();
-    this.sweepExpired(now);
-
-    const key = this.key(options, request);
-    const bucket = this.buckets.get(key);
-    if (!bucket || bucket.resetAt <= now) {
-      this.buckets.set(key, {
-        count: 1,
-        resetAt: now + options.windowSec * 1000,
+    const actor = this.actor(options, request);
+    let decision;
+    try {
+      decision = await this.rateLimits.consume({
+        name: options.name,
+        actor: actor ?? 'unknown',
+        limit: options.limit,
+        windowSec: options.windowSec,
       });
-      return true;
+    } catch (error) {
+      if (!(error instanceof RateLimitBackendUnavailableError)) throw error;
+      throw new HttpException(
+        {
+          code: 'RATE_LIMIT_BACKEND_UNAVAILABLE',
+          message: 'Rate limiting is temporarily unavailable',
+          details: {
+            retryAfterSec: 1,
+          },
+        },
+        HttpStatus.SERVICE_UNAVAILABLE,
+      );
     }
 
-    bucket.count += 1;
-    if (bucket.count <= options.limit) return true;
+    const response = context.switchToHttp().getResponse<Response>();
+    response.setHeader('x-ratelimit-limit', decision.limit);
+    response.setHeader('x-ratelimit-remaining', decision.remaining);
+    response.setHeader(
+      'x-ratelimit-reset',
+      Math.ceil(decision.resetAt / 1_000),
+    );
+    response.setHeader('x-ratelimit-backend', decision.backend);
+    if (decision.degraded) {
+      response.setHeader('x-ratelimit-degraded', '1');
+    }
+    if (decision.allowed) return true;
 
-    const retryAfterSec = Math.ceil((bucket.resetAt - now) / 1000);
-    context.switchToHttp().getResponse<Response>().setHeader('retry-after', retryAfterSec);
+    response.setHeader('retry-after', decision.retryAfterSec);
     throw new HttpException(
       {
         code: 'RATE_LIMITED',
@@ -59,21 +77,27 @@ export class RateLimitGuard implements CanActivate {
         details: {
           limit: options.limit,
           windowSec: options.windowSec,
-          retryAfterSec,
+          retryAfterSec: decision.retryAfterSec,
         },
       },
       HttpStatus.TOO_MANY_REQUESTS,
     );
   }
 
-  private key(options: RateLimitOptions, request: AuthenticatedRequest) {
+  private actor(options: RateLimitOptions, request: AuthenticatedRequest) {
     const authorization = this.firstHeader(request.headers.authorization);
-    const forwardedFor = this.firstHeader(request.headers['x-forwarded-for']);
-    const forwardedIp = forwardedFor?.split(',')[0]?.trim();
-    const actor = authorization
-      ? this.hash(authorization)
-      : forwardedIp || request.ip;
-    return `${options.name}:${actor ?? 'unknown'}`;
+    const keyBy = options.keyBy ?? 'authorization-or-ip';
+    return this.resolveActor(keyBy, authorization, request.ip);
+  }
+
+  private resolveActor(
+    keyBy: NonNullable<RateLimitOptions['keyBy']>,
+    authorization?: string,
+    ip?: string,
+  ) {
+    if (keyBy === 'ip') return ip;
+    if (authorization) return this.hash(authorization);
+    return keyBy === 'authorization-or-ip' ? ip : undefined;
   }
 
   private firstHeader(value: string | string[] | undefined) {
@@ -82,15 +106,5 @@ export class RateLimitGuard implements CanActivate {
 
   private hash(value: string) {
     return createHash('sha256').update(value).digest('hex').slice(0, 24);
-  }
-
-  private sweepExpired(now: number) {
-    if (now - this.lastSweepAt < 60_000) return;
-    this.lastSweepAt = now;
-    for (const [key, bucket] of this.buckets) {
-      if (bucket.resetAt <= now) {
-        this.buckets.delete(key);
-      }
-    }
   }
 }

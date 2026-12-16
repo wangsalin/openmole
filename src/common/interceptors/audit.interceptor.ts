@@ -59,7 +59,7 @@ export class AuditInterceptor implements NestInterceptor {
           userAgent: request.get?.('user-agent'),
           after: this.toJson({
             requestId: request.requestId,
-            response,
+            response: this.summarizeResponse(response),
           }),
         },
       });
@@ -71,5 +71,43 @@ export class AuditInterceptor implements NestInterceptor {
   private toJson(value: unknown) {
     if (value === undefined) return undefined;
     return JSON.parse(JSON.stringify(value)) as never;
+  }
+
+  private summarizeResponse(response: unknown) {
+    if (response === undefined || response === null) return response;
+    if (Array.isArray(response)) {
+      return { type: 'array', length: response.length };
+    }
+    if (typeof response !== 'object') {
+      return typeof response === 'string'
+        ? { type: 'string', length: response.length }
+        : response;
+    }
+    const source = response as Record<string, unknown>;
+    const summary: Record<string, string | number | boolean> = {};
+    for (const key of [
+      'id',
+      'status',
+      'ok',
+      'code',
+      'count',
+      'revokedCount',
+      'rowCount',
+      'truncated',
+    ]) {
+      const value = source[key];
+      if (
+        typeof value === 'string' ||
+        typeof value === 'number' ||
+        typeof value === 'boolean'
+      ) {
+        summary[key] = value;
+      }
+    }
+    return {
+      ...summary,
+      type: 'object',
+      keys: Object.keys(source).slice(0, 20),
+    };
   }
 }

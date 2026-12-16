@@ -6,8 +6,10 @@ import {
   Patch,
   Post,
   Query,
+  Res,
   UseGuards,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { RequirePermissions } from '../../common/decorators/require-permissions.decorator';
 import { CurrentTenantContext } from '../../common/decorators/tenant-context.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
@@ -16,17 +18,27 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import {
   AddTenantMemberDto,
   CreateTenantDto,
+  ExportTenantQueryDto,
   ListTenantMembersDto,
   ListTenantsDto,
-  UpdateTenantMemberDto,
+  TenantLifecycleActionDto,
+  TenantSummaryQueryDto,
   UpdateTenantDto,
+  UpdateTenantMemberDto,
 } from './dto/tenant.dto';
 import { TenantsService } from './tenants.service';
+import {
+  buildTenantExportFilename,
+  TenantExportService,
+} from './tenant-export.service';
 
 @UseGuards(JwtAuthGuard, PermissionGuard)
 @Controller('admin/v1/tenants')
 export class TenantsController {
-  constructor(private readonly tenants: TenantsService) {}
+  constructor(
+    private readonly tenants: TenantsService,
+    private readonly tenantExport: TenantExportService,
+  ) {}
 
   @Get()
   @RequirePermissions('tenant.read')
@@ -37,6 +49,15 @@ export class TenantsController {
     return this.tenants.list(query, tenantContext);
   }
 
+  @Get('summary')
+  @RequirePermissions('tenant.read')
+  summary(
+    @Query() query: TenantSummaryQueryDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.tenants.summary(query, tenantContext);
+  }
+
   @Post()
   @RequirePermissions('tenant.create')
   create(
@@ -44,6 +65,34 @@ export class TenantsController {
     @CurrentTenantContext() tenantContext: TenantContext,
   ) {
     return this.tenants.create(body, tenantContext);
+  }
+
+  @Get(':id/overview')
+  @RequirePermissions('tenant.read')
+  overview(
+    @Param('id') id: string,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.tenants.overview(id, tenantContext);
+  }
+
+  @Get(':id/export')
+  @RequirePermissions('tenant.export')
+  async exportTenant(
+    @Param('id') id: string,
+    @Query() query: ExportTenantQueryDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const bundle = await this.tenantExport.exportTenant(id, query, tenantContext);
+    response.setHeader('Content-Type', 'application/json; charset=utf-8');
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${buildTenantExportFilename(id, bundle.exportedAt)}"`,
+    );
+    response.setHeader('X-Export-Schema-Version', bundle.schemaVersion);
+    return bundle;
   }
 
   @Get(':id')
@@ -81,6 +130,36 @@ export class TenantsController {
     @CurrentTenantContext() tenantContext: TenantContext,
   ) {
     return this.tenants.update(id, { status: 'disabled' }, tenantContext);
+  }
+
+  @Post(':id/suspend')
+  @RequirePermissions('tenant.update')
+  suspend(
+    @Param('id') id: string,
+    @Body() body: TenantLifecycleActionDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.tenants.suspend(id, body, tenantContext);
+  }
+
+  @Post(':id/restore')
+  @RequirePermissions('tenant.update')
+  restore(
+    @Param('id') id: string,
+    @Body() body: TenantLifecycleActionDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.tenants.restore(id, body, tenantContext);
+  }
+
+  @Post(':id/archive')
+  @RequirePermissions('tenant.update')
+  archive(
+    @Param('id') id: string,
+    @Body() body: TenantLifecycleActionDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.tenants.archive(id, body, tenantContext);
   }
 
   @Get(':id/roles')

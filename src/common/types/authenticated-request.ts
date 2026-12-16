@@ -1,4 +1,5 @@
 export interface JwtMembership {
+  id?: string;
   appId: string;
   tenantId?: string | null;
   userId: string;
@@ -9,11 +10,17 @@ export interface JwtRole {
   id: string;
   roleKey: string;
   dataScope?: string;
+  appId?: string | null;
+  tenantId?: string | null;
+  status?: string;
+  isBuiltin?: boolean;
 }
 
 export interface RequestUser {
   sub: string;
+  sessionId?: string;
   email?: string;
+  emailVerifiedAt?: Date | string | null;
   displayName?: string;
   memberships?: JwtMembership[];
   roles?: JwtRole[];
@@ -21,6 +28,8 @@ export interface RequestUser {
     appId?: string;
     tenantId?: string | null;
   };
+  authVersion?: number;
+  iat?: number;
 }
 
 export interface TenantContext {
@@ -28,6 +37,8 @@ export interface TenantContext {
   tenantId?: string | null;
   userId?: string;
   isPlatform: boolean;
+  isSuperAdmin?: boolean;
+  isAppScope?: boolean;
   roleIds: string[];
 }
 
@@ -36,6 +47,7 @@ export interface AuthenticatedRequest {
   method: string;
   originalUrl?: string;
   url?: string;
+  protocol?: string;
   ip?: string;
   requestId?: string;
   user?: RequestUser;

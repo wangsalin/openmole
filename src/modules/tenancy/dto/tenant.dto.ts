@@ -1,14 +1,19 @@
-import { PartialType } from '@nestjs/swagger';
+import { OmitType, PartialType } from '@nestjs/swagger';
 import {
   IsBoolean,
   IsEmail,
   IsIn,
+  IsInt,
+  IsNotEmpty,
   IsOptional,
   IsString,
+  Max,
+  MaxLength,
   MinLength,
+  Min,
   ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { PaginationDto } from '../../../common/dto/pagination.dto';
 
 export class ListTenantsDto extends PaginationDto {
@@ -17,8 +22,59 @@ export class ListTenantsDto extends PaginationDto {
   appId?: string;
 
   @IsOptional()
-  @IsIn(['pending_review', 'active', 'rejected', 'disabled', 'overdue', 'expired'])
+  @IsIn([
+    'all',
+    'pending_review',
+    'active',
+    'rejected',
+    'disabled',
+    'suspended',
+    'archived',
+    'overdue',
+    'expired',
+  ])
   status?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  search?: string;
+
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  expiring7d?: boolean;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  declare sortBy?: string;
+
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  declare sortOrder?: 'asc' | 'desc';
+}
+
+export class TenantSummaryQueryDto {
+  @IsOptional()
+  @IsString()
+  appId?: string;
+}
+
+export class ExportTenantQueryDto {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(500)
+  limit?: number;
+}
+
+export class TenantLifecycleActionDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(500)
+  reason: string;
 }
 
 export class TenantOwnerDto {
@@ -97,7 +153,9 @@ export class CreateTenantDto {
   owner?: TenantOwnerDto;
 }
 
-export class UpdateTenantDto extends PartialType(CreateTenantDto) {}
+export class UpdateTenantDto extends PartialType(
+  OmitType(CreateTenantDto, ['appId', 'initializeRoles', 'owner'] as const),
+) {}
 
 export class ListTenantMembersDto extends PaginationDto {
   @IsOptional()

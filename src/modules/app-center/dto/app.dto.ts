@@ -1,5 +1,6 @@
 import { PartialType } from '@nestjs/swagger';
 import {
+  IsEmail,
   IsIn,
   IsObject,
   IsOptional,
@@ -51,3 +52,27 @@ export class CreateAppDto {
 }
 
 export class UpdateAppDto extends PartialType(CreateAppDto) {}
+
+export class ListAppMembersDto extends PaginationDto {
+  @IsOptional()
+  @IsIn(['active', 'inactive', 'disabled', 'archived'])
+  status?: string;
+}
+
+export class AddAppMemberDto {
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  roleId: string;
+}
+
+export class UpdateAppMemberDto {
+  @IsOptional()
+  @IsString()
+  roleId?: string;
+
+  @IsOptional()
+  @IsIn(['active', 'inactive', 'disabled', 'archived'])
+  status?: string;
+}

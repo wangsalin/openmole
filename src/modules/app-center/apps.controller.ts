@@ -13,7 +13,14 @@ import { RequirePermissions } from '../../common/decorators/require-permissions.
 import { PermissionGuard } from '../../common/guards/permission.guard';
 import { TenantContext } from '../../common/types/authenticated-request';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-import { CreateAppDto, ListAppsDto, UpdateAppDto } from './dto/app.dto';
+import {
+  AddAppMemberDto,
+  CreateAppDto,
+  ListAppMembersDto,
+  ListAppsDto,
+  UpdateAppDto,
+  UpdateAppMemberDto,
+} from './dto/app.dto';
 import { AppsService } from './apps.service';
 
 @UseGuards(JwtAuthGuard, PermissionGuard)
@@ -32,8 +39,51 @@ export class AppsController {
 
   @Post()
   @RequirePermissions('app.create')
-  create(@Body() body: CreateAppDto) {
-    return this.apps.create(body);
+  create(
+    @Body() body: CreateAppDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.apps.create(body, tenantContext);
+  }
+
+  @Get(':id/members')
+  @RequirePermissions('app.read')
+  members(
+    @Param('id') id: string,
+    @Query() query: ListAppMembersDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.apps.members(id, query, tenantContext);
+  }
+
+  @Get(':id/member-roles')
+  @RequirePermissions('app.read')
+  memberRoles(
+    @Param('id') id: string,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.apps.memberRoles(id, tenantContext);
+  }
+
+  @Post(':id/members')
+  @RequirePermissions('app.update')
+  addMember(
+    @Param('id') id: string,
+    @Body() body: AddAppMemberDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.apps.addMember(id, body, tenantContext);
+  }
+
+  @Patch(':id/members/:membershipId')
+  @RequirePermissions('app.update')
+  updateMember(
+    @Param('id') id: string,
+    @Param('membershipId') membershipId: string,
+    @Body() body: UpdateAppMemberDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.apps.updateMember(id, membershipId, body, tenantContext);
   }
 
   @Get(':id')

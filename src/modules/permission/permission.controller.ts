@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CurrentTenantContext } from '../../common/decorators/tenant-context.decorator';
 import { RequirePermissions } from '../../common/decorators/require-permissions.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
@@ -27,6 +27,15 @@ export class PermissionController {
     return this.permission.roles(query, tenantContext);
   }
 
+  @Get('roles/:id/permissions')
+  @RequirePermissions('permission.role.read')
+  rolePermissions(
+    @Param('id') id: string,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.permission.rolePermissions(id, tenantContext);
+  }
+
   @Post('roles')
   @RequirePermissions('permission.role.create')
   createRole(
@@ -44,8 +53,11 @@ export class PermissionController {
 
   @Post('permissions')
   @RequirePermissions('permission.permission.create')
-  createPermission(@Body() body: CreatePermissionDto) {
-    return this.permission.createPermission(body);
+  createPermission(
+    @Body() body: CreatePermissionDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.permission.createPermission(body, tenantContext);
   }
 
   @Post('roles/:id/permissions')
@@ -56,5 +68,20 @@ export class PermissionController {
     @CurrentTenantContext() tenantContext: TenantContext,
   ) {
     return this.permission.grantPermissions(id, body.permissionIds ?? [], tenantContext);
+  }
+
+  @Put('roles/:id/permissions')
+  @RequirePermissions('permission.role.update')
+  replacePermissions(
+    @Param('id') id: string,
+    @Body() body: GrantPermissionsDto,
+    @CurrentTenantContext() tenantContext: TenantContext,
+  ) {
+    return this.permission.grantPermissions(
+      id,
+      body.permissionIds ?? [],
+      tenantContext,
+      true,
+    );
   }
 }

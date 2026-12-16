@@ -7,9 +7,14 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { REQUIRED_PERMISSIONS_KEY } from '../decorators/require-permissions.decorator';
+import { REQUIRED_ANY_PERMISSIONS_KEY } from '../decorators/require-any-permissions.decorator';
 import { AuthenticatedRequest } from '../types/authenticated-request';
 import { PrismaService } from '../../modules/prisma/prisma.service';
 import { AuditService } from '../../modules/audit/audit.service';
+import {
+  isSuperAdmin,
+  resolveTenantContext,
+} from '../tenant-context';
 
 @Injectable()
 export class PermissionGuard implements CanActivate {
@@ -20,12 +25,18 @@ export class PermissionGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const required = this.reflector.getAllAndOverride<string[]>(
+    const targets = [context.getHandler(), context.getClass()];
+    const requiredAll = this.reflector.getAllAndOverride<string[]>(
       REQUIRED_PERMISSIONS_KEY,
-      [context.getHandler(), context.getClass()],
-    );
+      targets,
+    ) ?? [];
+    const requiredAny = this.reflector.getAllAndOverride<string[]>(
+      REQUIRED_ANY_PERMISSIONS_KEY,
+      targets,
+    ) ?? [];
+    const required = [...new Set([...requiredAll, ...requiredAny])];
 
-    if (!required?.length) {
+    if (!required.length) {
       return true;
     }
 
@@ -37,20 +48,14 @@ export class PermissionGuard implements CanActivate {
       throw new UnauthorizedException();
     }
 
-    if (
-      user.roles?.some((role) => role.roleKey === 'platform_super_admin') ||
-      user.roles?.some(
-        (role) =>
-          role.dataScope === 'platform' || role.roleKey.startsWith('platform_'),
-      )
-    ) {
+    const tenantContext = resolveTenantContext(user, request.headers);
+    request.tenantContext = tenantContext;
+
+    if (tenantContext.isPlatform && isSuperAdmin(user)) {
       return true;
     }
 
-    const roleIds =
-      request.tenantContext?.roleIds ??
-      user.memberships?.map((membership) => membership.roleId) ??
-      [];
+    const roleIds = tenantContext.roleIds;
     if (!roleIds.length) {
       await this.writePermissionDenied(request, required, 'missing_role_binding');
       throw new ForbiddenException('Missing role binding');
@@ -72,7 +77,10 @@ export class PermissionGuard implements CanActivate {
       permissions.map((permission) => permission.permissionKey),
     );
 
-    const allowed = required.every((permission) => granted.has(permission));
+    const allowed =
+      requiredAll.every((permission) => granted.has(permission)) &&
+      (!requiredAny.length ||
+        requiredAny.some((permission) => granted.has(permission)));
     if (!allowed) {
       await this.writePermissionDenied(
         request,

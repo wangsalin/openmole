@@ -59,8 +59,16 @@ export class HttpLoggingInterceptor implements NestInterceptor {
   }
 
   private shouldLog(request: AuthenticatedRequest) {
-    const path = request.originalUrl ?? request.url ?? '';
+    const path = this.logPath(request);
     return path !== '/health';
+  }
+
+  private logPath(request: AuthenticatedRequest) {
+    const path = request.originalUrl ?? request.url ?? '';
+    const pathname = path.split('?')[0] ?? '';
+    return pathname.startsWith('/auth/oauth/')
+      ? `${pathname}${path.includes('?') ? '?redacted' : ''}`
+      : path;
   }
 
   private writeLog(
@@ -75,7 +83,7 @@ export class HttpLoggingInterceptor implements NestInterceptor {
       event: 'http.request',
       requestId: request.requestId,
       method: request.method,
-      path: request.originalUrl ?? request.url ?? '',
+      path: this.logPath(request),
       statusCode,
       durationMs,
       ip: request.ip,

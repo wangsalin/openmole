@@ -1,9 +1,19 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Webhook, WebhookDelivery } from '@prisma/client';
 import { createHmac } from 'crypto';
+import { assertAllowedSecretRef } from '../../common/secret-ref-policy';
 import { PrismaService } from '../prisma/prisma.service';
 import { ALLOWED_WEBHOOK_EVENTS } from './webhook-events';
+import {
+  postPublicWebhook,
+  safeWebhookErrorMessage,
+} from './webhook-outbound';
 
 interface DispatchWebhookInput {
   appId: string;
@@ -55,61 +65,97 @@ export class WebhookDeliveryService {
       this.prisma.webhookDelivery.findUnique({ where: { id: deliveryId } }),
     ]);
     if (!webhook) throw new NotFoundException('Webhook not found');
+    if (webhook.status !== 'active') {
+      throw new BadRequestException(
+        'Only active webhooks can deliver events',
+      );
+    }
     if (!delivery || delivery.webhookId !== webhookId) {
       throw new NotFoundException('Webhook delivery not found');
     }
     return this.deliver(webhook, delivery);
   }
 
-  private async deliver(webhook: Webhook, delivery: WebhookDelivery) {
-    const timestamp = Math.floor(Date.now() / 1000).toString();
-    const body = JSON.stringify({
-      id: delivery.id,
-      eventType: delivery.eventType,
-      createdAt: delivery.createdAt,
-      payload: delivery.payload,
+  async test(webhookId: string) {
+    const webhook = await this.prisma.webhook.findUnique({
+      where: { id: webhookId },
     });
-    const secret = this.resolveSecret(webhook.secretRef);
-    const headers: Record<string, string> = {
-      'content-type': 'application/json',
-      'x-webhook-id': webhook.id,
-      'x-webhook-delivery': delivery.id,
-      'x-webhook-event': delivery.eventType,
-      'x-webhook-timestamp': timestamp,
-    };
-    if (secret) {
-      headers['x-webhook-signature'] = this.sign(secret, timestamp, body);
+    if (!webhook) throw new NotFoundException('Webhook not found');
+    if (webhook.status === 'archived') {
+      throw new BadRequestException('Archived webhooks cannot be tested');
     }
+    const delivery = await this.prisma.webhookDelivery.create({
+      data: {
+        webhookId: webhook.id,
+        eventType: 'webhook.test',
+        payload: {
+          test: true,
+          message: 'OpenMole webhook delivery test',
+          webhookId: webhook.id,
+          sentAt: new Date().toISOString(),
+        },
+        status: 'pending',
+      },
+    });
+    return this.deliver(webhook, delivery);
+  }
 
+  private async deliver(webhook: Webhook, delivery: WebhookDelivery) {
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      const response = await fetch(webhook.url, {
+      const timestamp = Math.floor(Date.now() / 1000).toString();
+      const body = JSON.stringify({
+        id: delivery.id,
+        eventType: delivery.eventType,
+        createdAt: delivery.createdAt,
+        payload: delivery.payload,
+      });
+      const secret = this.resolveSecret(webhook.secretRef);
+      const headers: Record<string, string> = {
+        'content-type': 'application/json',
+        'x-webhook-id': webhook.id,
+        'x-webhook-delivery': delivery.id,
+        'x-webhook-event': delivery.eventType,
+        'x-webhook-timestamp': timestamp,
+      };
+      if (secret) {
+        headers['x-webhook-signature'] = this.sign(secret, timestamp, body);
+      }
+      if (
+        webhook.previousSecretRef &&
+        webhook.previousSecretExpiresAt &&
+        webhook.previousSecretExpiresAt.getTime() > Date.now()
+      ) {
+        const previousSecret = this.resolveSecret(webhook.previousSecretRef);
+        if (previousSecret) {
+          headers['x-webhook-signature-previous'] = this.sign(
+            previousSecret,
+            timestamp,
+            body,
+          );
+        }
+      }
+      const result = await postPublicWebhook(webhook.url, {
         method: 'POST',
         headers,
         body,
-        signal: controller.signal,
       });
-      clearTimeout(timeout);
-      const responseBody = await response.text().catch(() => '');
       return this.prisma.webhookDelivery.update({
         where: { id: delivery.id },
         data: {
-          status: response.ok ? 'succeeded' : 'failed',
+          status: result.ok ? 'succeeded' : 'failed',
           attemptCount: { increment: 1 },
-          responseStatus: response.status,
-          responseBody: responseBody.slice(0, 4000),
-          nextRetryAt: response.ok ? null : this.nextRetryAt(),
+          responseStatus: result.status,
+          responseBody: result.body,
+          nextRetryAt: result.ok ? null : this.nextRetryAt(),
         },
       });
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Webhook failed';
       return this.prisma.webhookDelivery.update({
         where: { id: delivery.id },
         data: {
           status: 'failed',
           attemptCount: { increment: 1 },
-          responseBody: message.slice(0, 4000),
+          responseBody: safeWebhookErrorMessage(error),
           nextRetryAt: this.nextRetryAt(),
         },
       });
@@ -117,9 +163,16 @@ export class WebhookDeliveryService {
   }
 
   private resolveSecret(secretRef?: string | null) {
-    if (!secretRef) return undefined;
-    const key = secretRef.startsWith('env:') ? secretRef.slice(4) : secretRef;
-    return this.config.get<string>(key) ?? process.env[key];
+    const key = assertAllowedSecretRef(secretRef, 'webhook');
+    if (!key) return undefined;
+    const secret = this.config.get<string>(key) ?? process.env[key];
+    if (!secret) {
+      throw new ServiceUnavailableException({
+        code: 'WEBHOOK_SECRET_MISSING',
+        message: `Webhook secret reference ${key} is not configured`,
+      });
+    }
+    return secret;
   }
 
   private sign(secret: string, timestamp: string, body: string) {

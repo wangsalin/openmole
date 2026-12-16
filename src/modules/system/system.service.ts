@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { buildPagination, omitUndefined } from '../../common/prisma-list';
+import {
+  buildPaginatedResponse,
+  buildPagination,
+  omitUndefined,
+} from '../../common/prisma-list';
 import {
   assertTenantScopedAccess,
   tenantScopedQuery,
@@ -17,20 +21,25 @@ import {
 export class SystemService {
   constructor(private readonly prisma: PrismaService) {}
 
-  settings(query: ListSettingsDto, tenantContext?: TenantContext) {
+  async settings(query: ListSettingsDto, tenantContext?: TenantContext) {
     const { skip, take } = buildPagination(query);
     const scope = tenantScopedQuery(query, tenantContext);
-    return this.prisma.setting.findMany({
-      where: omitUndefined({
-        appId: scope.appId,
-        tenantId: scope.tenantId,
-        scope: query.scope,
-        key: query.key,
-      }),
-      skip,
-      take,
-      orderBy: { updatedAt: 'desc' },
+    const where = omitUndefined({
+      appId: scope.appId,
+      tenantId: scope.tenantId,
+      scope: query.scope,
+      key: query.key,
     });
+    const [items, total] = await Promise.all([
+      this.prisma.setting.findMany({
+        where,
+        skip,
+        take,
+        orderBy: { updatedAt: 'desc' },
+      }),
+      this.prisma.setting.count({ where }),
+    ]);
+    return buildPaginatedResponse(items, query, total);
   }
 
   upsertSetting(body: UpsertSettingDto, tenantContext?: TenantContext) {
@@ -69,14 +78,22 @@ export class SystemService {
     });
   }
 
-  dictItems(query: ListDictItemsDto) {
+  async dictItems(query: ListDictItemsDto) {
     const { skip, take } = buildPagination(query);
-    return this.prisma.dictItem.findMany({
-      where: omitUndefined({ dictKey: query.dictKey, status: query.status }),
-      skip,
-      take,
-      orderBy: [{ dictKey: 'asc' }, { sortOrder: 'asc' }],
+    const where = omitUndefined({
+      dictKey: query.dictKey,
+      status: query.status,
     });
+    const [items, total] = await Promise.all([
+      this.prisma.dictItem.findMany({
+        where,
+        skip,
+        take,
+        orderBy: [{ dictKey: 'asc' }, { sortOrder: 'asc' }],
+      }),
+      this.prisma.dictItem.count({ where }),
+    ]);
+    return buildPaginatedResponse(items, query, total);
   }
 
   createDictItem(body: CreateDictItemDto) {

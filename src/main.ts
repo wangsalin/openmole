@@ -5,6 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { randomUUID } from 'crypto';
 import { ErrorRequestHandler, json, urlencoded } from 'express';
 import { AppModule } from './app.module';
+import { resolveTrustProxySetting } from './common/config/trust-proxy';
 
 interface BodyParserError extends Error {
   status?: number;
@@ -15,7 +16,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   const config = app.get(ConfigService);
 
-  app.getHttpAdapter().getInstance().disable('x-powered-by');
+  const httpAdapter = app.getHttpAdapter().getInstance();
+  httpAdapter.disable('x-powered-by');
+  httpAdapter.set(
+    'trust proxy',
+    resolveTrustProxySetting(config.get<string>('TRUST_PROXY')),
+  );
   const bodyLimit = config.get<string>('BODY_LIMIT') ?? '1mb';
   app.use(json({ limit: bodyLimit }));
   app.use(urlencoded({ extended: true, limit: bodyLimit }));

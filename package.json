@@ -1,9 +1,13 @@
 {
   "name": "openmole",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-beta.0",
   "private": false,
-  "description": "Open-source backend foundation for multi-tenant AI SaaS platforms.",
+  "description": "Open-source, customizable administration platform for multi-tenant AI SaaS products.",
   "license": "MIT",
+  "engines": {
+    "node": ">=22 <23",
+    "npm": ">=10"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wangsalin/openmole.git"
@@ -15,12 +19,33 @@
   "workspaces": [
     "apps/*"
   ],
+  "overrides": {
+    "bullmq": {
+      "semver": "7.8.6"
+    },
+    "deepmerge-ts": "8.0.2",
+    "effect": "3.22.1",
+    "jsonwebtoken": {
+      "semver": "7.8.6"
+    }
+  },
   "scripts": {
     "build": "nest build",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main.js",
-    "lint": "eslint \"src/**/*.ts\" \"prisma/**/*.ts\" \"scripts/**/*.js\"",
+    "lint": "eslint \"src/**/*.ts\" \"prisma/**/*.ts\" \"scripts/**/*.js\" \"tests/e2e/**/*.js\" \"playwright.config.js\" \"apps/admin-web/src/**/*.{ts,tsx}\"",
+    "test": "node --import tsx --test \"src/**/*.spec.ts\"",
+    "verify": "npm run prisma:generate && npm run lint && npm test && npm run test:admin-core && npm run test:mock && npm run build && npm run admin:build",
+    "test:smoke": "node --env-file-if-exists=.env scripts/smoke-deployment.js",
+    "test:workspaces": "node scripts/e2e-workspaces.js",
+    "test:e2e": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test",
+    "test:e2e:headed": "node --env-file-if-exists=.env ./node_modules/@playwright/test/cli.js test --headed",
+    "test:e2e:install": "playwright install chromium",
+    "test:admin-core": "node --import tsx --test apps/admin-web/src/shared/permissions/PermissionContext.spec.tsx apps/admin-web/src/shared/theme/themePreferences.spec.ts apps/admin-web/src/shared/i18n/messages.spec.ts apps/admin-web/src/shared/ui/tableViewPreferences.spec.ts apps/admin-web/src/shared/utils/exportCsv.spec.ts apps/admin-web/src/modules/ai/promptWorkbench.spec.ts apps/admin-web/src/modules/knowledge/knowledgeUploadModel.spec.ts apps/admin-web/src/modules/tenancy/tenantExport.spec.ts",
+    "test:mock": "npm run test:mock -w apps/admin-web",
+    "test:mock-e2e": "npm run test:mock-e2e -w apps/admin-web",
+    "drill:restore": "node scripts/drill-restore.js",
     "test:knowledge": "npm run build && node scripts/e2e-knowledge.js",
     "test:payment": "npm run build && node scripts/e2e-payment.js",
     "format": "prettier --write \"src/**/*.ts\" \"prisma/**/*.ts\" \"*.json\" \"*.md\"",
@@ -28,7 +53,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts",
     "prisma:seed:ai": "tsx prisma/seed-ai-providers.ts",
-    "docker:up": "docker compose up -d",
+    "docker:up": "docker compose up -d --wait --wait-timeout 120",
     "docker:down": "docker compose down",
     "admin:dev": "npm run dev -w apps/admin-web",
     "admin:build": "npm run build -w apps/admin-web",
@@ -50,6 +75,7 @@
     "class-validator": "^0.14.2",
     "ioredis": "^5.7.0",
     "mammoth": "^1.12.0",
+    "nodemailer": "^10.6.7",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pdf-parse": "^2.4.5",
@@ -62,9 +88,12 @@
     "@nestjs/cli": "^11.0.10",
     "@nestjs/schematics": "^11.0.7",
     "@nestjs/testing": "^11.1.6",
+    "@playwright/test": "^1.66.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.3",
+    "@types/multer": "^2.3.0",
     "@types/node": "^24.3.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/passport-jwt": "^4.0.1",
     "eslint": "^9.33.0",
     "globals": "^17.6.0",

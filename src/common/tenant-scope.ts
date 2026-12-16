@@ -10,18 +10,43 @@ export function tenantScopedQuery(
   query: TenantScopedInput,
   tenantContext?: TenantContext,
 ) {
-  if (tenantContext?.isPlatform) {
+  if (tenantContext?.isSuperAdmin) {
+    const appOverride = query.appId !== undefined;
+    const appId = appOverride
+      ? query.appId ?? undefined
+      : tenantContext.appId;
+    const tenantId =
+      query.tenantId !== undefined
+        ? query.tenantId ?? undefined
+        : appOverride && query.appId !== tenantContext.appId
+          ? undefined
+          : tenantContext.tenantId ?? undefined;
     return {
-      appId: query.appId ?? undefined,
-      tenantId: query.tenantId ?? undefined,
+      appId,
+      tenantId,
     };
   }
   if (!tenantContext?.appId) {
     throw new ForbiddenException('Tenant context is required');
   }
+  if (
+    !tenantContext.tenantId &&
+    !tenantContext.isAppScope &&
+    !tenantContext.isPlatform
+  ) {
+    throw new ForbiddenException('Tenant context is required');
+  }
+  if (tenantContext.isPlatform) {
+    return {
+      appId: tenantContext.appId,
+      tenantId: tenantContext.tenantId ?? undefined,
+    };
+  }
   return {
     appId: tenantContext.appId,
-    tenantId: tenantContext.tenantId ?? undefined,
+    tenantId: tenantContext.isAppScope
+      ? undefined
+      : tenantContext.tenantId,
   };
 }
 
@@ -30,19 +55,39 @@ export function assertTenantScopedAccess(
   tenantContext?: TenantContext,
   message = 'Resource is outside tenant context',
 ) {
-  if (tenantContext?.isPlatform) return;
+  if (tenantContext?.isSuperAdmin) {
+    return;
+  }
   if (!tenantContext?.appId) {
     throw new ForbiddenException('Tenant context is required');
+  }
+  if (
+    !tenantContext.tenantId &&
+    !tenantContext.isAppScope &&
+    !tenantContext.isPlatform
+  ) {
+    throw new ForbiddenException('Tenant context is required');
+  }
+  if (tenantContext.isPlatform) {
+    if (entity.appId !== undefined && entity.appId !== tenantContext.appId) {
+      throw new ForbiddenException(message);
+    }
+    if (
+      tenantContext.tenantId &&
+      entity.tenantId !== undefined &&
+      (tenantContext.tenantId ?? null) !== entity.tenantId
+    ) {
+      throw new ForbiddenException(message);
+    }
+    return;
   }
   if (entity.appId !== tenantContext.appId) {
     throw new ForbiddenException(message);
   }
+  if (tenantContext.isAppScope) return;
   if (
-    tenantContext.tenantId !== undefined &&
-    tenantContext.tenantId !== null &&
     entity.tenantId !== undefined &&
-    entity.tenantId !== null &&
-    entity.tenantId !== tenantContext.tenantId
+    (tenantContext.tenantId ?? null) !== entity.tenantId
   ) {
     throw new ForbiddenException(message);
   }

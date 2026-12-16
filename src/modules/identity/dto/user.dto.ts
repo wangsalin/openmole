@@ -1,5 +1,12 @@
 import { PartialType } from '@nestjs/swagger';
-import { IsEmail, IsIn, IsOptional, IsString, MinLength } from 'class-validator';
+import {
+  IsEmail,
+  IsIn,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 import { PaginationDto } from '../../../common/dto/pagination.dto';
 
 export class ListUsersDto extends PaginationDto {
@@ -14,6 +21,23 @@ export class ListUsersDto extends PaginationDto {
   @IsOptional()
   @IsIn(['active', 'inactive', 'disabled', 'archived'])
   status?: string;
+
+  @IsOptional()
+  @IsIn(['active', 'deleted', 'all'])
+  deleted?: 'active' | 'deleted' | 'all';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  declare sortBy?: string;
+
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  declare sortOrder?: 'asc' | 'desc';
+
+  @IsOptional()
+  @IsIn(['true', 'false'])
+  emailVerified?: 'true' | 'false';
 }
 
 export class CreateUserDto {
@@ -43,3 +67,10 @@ export class CreateUserDto {
 }
 
 export class UpdateUserDto extends PartialType(CreateUserDto) {}
+
+export class DeleteUserDto {
+  @IsString()
+  @MinLength(3)
+  @MaxLength(500)
+  reason: string;
+}
