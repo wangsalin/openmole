@@ -4445,8 +4445,8 @@ export class KnowledgeService {
     const terms = this.queryTerms(content);
     for (const term of terms) {
       let hash = 2166136261;
-      for (let index = 0; index < term.length; index++) {
-        hash ^= term.charCodeAt(index);
+      for (const character of term.slice(0, 128)) {
+        hash ^= character.charCodeAt(0);
         hash = Math.imul(hash, 16777619);
       }
       const bucket = Math.abs(hash) % dimensions;

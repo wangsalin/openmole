@@ -461,9 +461,7 @@ async function main() {
 main()
   .finally(cleanup)
   .finally(() => prisma.$disconnect())
-  .catch((error) => {
-    console.error(
-      `Payment E2E failed (${error instanceof Error ? error.name : 'UnknownError'})`,
-    );
+  .catch(() => {
+    console.error('Payment E2E failed');
     process.exitCode = 1;
   });

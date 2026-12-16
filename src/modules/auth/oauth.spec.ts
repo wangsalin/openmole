@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   createHash,
+  createHmac,
   generateKeyPairSync,
   JsonWebKey,
   sign,
@@ -119,6 +120,12 @@ function base64Url(value: unknown) {
   return Buffer.from(JSON.stringify(value)).toString('base64url');
 }
 
+function oauthHash(value: string) {
+  return createHmac('sha256', 'openmole-oauth-local-key')
+    .update(value)
+    .digest('hex');
+}
+
 test('OAuth public endpoints declare IP rate limits', () => {
   const start = Reflect.getMetadata(
     RATE_LIMIT_METADATA,
@@ -203,7 +210,7 @@ test('OAuthService starts Google authorization with state, nonce, and PKCE S256'
   assert.equal(url.searchParams.get('scope'), 'openid email');
   assert.equal(
     authorizationData?.stateHash,
-    createHash('sha256').update(state).digest('hex'),
+    oauthHash(state),
   );
   assert.equal(authorizationData?.nonce, nonce);
   assert.match(String(authorizationData?.codeVerifierCiphertext), /^sealed:/);
@@ -283,7 +290,7 @@ test('OAuthService validates Google OIDC, binds a verified email, and consumes e
     oAuthAuthorizationRequest: {
       findUnique: async () => ({
         id: 'authorization-1',
-        stateHash: createHash('sha256').update(state).digest('hex'),
+        stateHash: oauthHash(state),
         provider: 'google',
         codeVerifierCiphertext: `sealed:${verifier}`,
         nonce,
@@ -426,7 +433,7 @@ test('OAuthService validates Google OIDC, binds a verified email, and consumes e
     assert.equal(params.get('error'), null);
     assert.equal(
       exchangeRecord?.codeHash,
-      createHash('sha256').update(exchangeCode).digest('hex'),
+      oauthHash(exchangeCode),
     );
     assert.notEqual(exchangeRecord?.codeHash, exchangeCode);
     assert.equal(consumedAt instanceof Date, true);

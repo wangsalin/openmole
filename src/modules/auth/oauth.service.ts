@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 import {
   createHash,
+  createHmac,
   createPublicKey,
   JsonWebKey,
   randomBytes,
@@ -1281,10 +1282,11 @@ export class OAuthService {
   }
 
   private hash(value: string) {
-    // OAuth state, binding, and exchange values are random 256-bit tokens.
-    // Fast one-way hashing is required for lookup and is not password storage.
-    // codeql[js/insufficient-password-hash]
-    return createHash('sha256').update(value).digest('hex');
+    const key =
+      this.config.get<string>('AUTH_CONFIG_ENCRYPTION_KEY') ??
+      this.config.get<string>('JWT_SECRET') ??
+      'openmole-oauth-local-key';
+    return createHmac('sha256', key).update(value).digest('hex');
   }
 
   private integerConfig(

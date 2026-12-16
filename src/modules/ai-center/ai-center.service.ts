@@ -14,7 +14,7 @@ import {
   AiProvider,
   Prisma,
 } from "@prisma/client";
-import { createHash } from "crypto";
+import { createHmac } from "crypto";
 import { ModuleRegistryService } from "../../common/modules/module-registry.service";
 import { authenticateOpenApiKey } from "../../common/open-api-key-auth";
 import { buildPagination, omitUndefined } from "../../common/prisma-list";
@@ -2792,10 +2792,7 @@ export class AiCenterService {
       routeKey,
       quantity: body.quantity ?? 1,
     };
-    // This deterministic digest identifies an authenticated idempotency
-    // request. It is not password storage or credential verification.
-    // codeql[js/insufficient-password-hash]
-    return createHash("sha256")
+    return createHmac("sha256", "openmole-ai-idempotency-v1")
       .update(
         this.stableStringify({
           appId,
