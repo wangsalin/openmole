@@ -1960,8 +1960,6 @@ export class AiCenterService {
         kind,
         body,
         routeKey,
-        apiKey.appId,
-        tenantId,
       ),
       featureKey: "ai_text_generate",
       metric: "count",
@@ -2784,8 +2782,6 @@ export class AiCenterService {
     kind: "chat" | "generate",
     body: OpenAiRequestDto,
     routeKey: string,
-    appId: string,
-    tenantId: string,
   ) {
     const normalizedBody = {
       ...body,
@@ -2795,8 +2791,6 @@ export class AiCenterService {
     return createHmac("sha256", "openmole-ai-idempotency-v1")
       .update(
         this.stableStringify({
-          appId,
-          tenantId,
           kind,
           routeKey,
           body: normalizedBody,

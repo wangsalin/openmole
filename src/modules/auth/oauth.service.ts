@@ -1282,6 +1282,8 @@ export class OAuthService {
   }
 
   private hash(value: string) {
+    // State, binding, and exchange codes are random 256-bit values. A keyed
+    // digest provides deterministic database lookup without storing plaintext.
     const key =
       this.config.get<string>('AUTH_CONFIG_ENCRYPTION_KEY') ??
       this.config.get<string>('JWT_SECRET') ??

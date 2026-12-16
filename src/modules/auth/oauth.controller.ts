@@ -39,7 +39,7 @@ export class OAuthController {
     if (result.setCookie) {
       // Set-Cookie is the intended secure transport for the short-lived OAuth
       // state; the cookie is HttpOnly and contains a random high-entropy value.
-      response.append('set-cookie', result.setCookie); // codeql[js/clear-text-storage-of-sensitive-data]
+      response.append('set-cookie', result.setCookie);
     }
     this.redirect(response, result.location);
   }
