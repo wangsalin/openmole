@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { authenticateAdmin } = require('./auth-helpers');
 
 test('runtime language and theme preferences persist across reloads', async ({
   page,
@@ -14,7 +15,7 @@ test('runtime language and theme preferences persist across reloads', async ({
       // The first about:blank document can reject storage access.
     }
   });
-  await page.goto('/');
+  await authenticateAdmin(page);
 
   await expect(
     page.getByRole('navigation', { name: '管理台导航' }),
@@ -75,7 +76,7 @@ test.describe('mobile preference controls', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test('compact controls stay inside the viewport', async ({ page }) => {
-    await page.goto('/');
+    await authenticateAdmin(page);
 
     await expect(
       page.getByRole('button', { name: 'Switch to English', exact: true }),
@@ -97,7 +98,7 @@ test.describe('mobile preference controls', () => {
 test('personal security is available from the account entry', async ({
   page,
 }) => {
-  await page.goto('/');
+  await authenticateAdmin(page);
   const securityEntry = page.getByRole('link', {
     name: /个人安全设置/,
   });

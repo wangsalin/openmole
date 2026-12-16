@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { authenticateAdmin } = require('./auth-helpers');
 
 const consolePages = [
   {
@@ -79,7 +80,7 @@ test('dynamic navigation exposes the administration modules', async ({
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
-  await page.goto('/');
+  await authenticateAdmin(page);
   const navigation = page.getByRole('navigation', { name: '管理台导航' });
   await expect(navigation).toBeVisible();
 
@@ -120,6 +121,7 @@ test('core administration pages render without query failures', async ({
 }) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  await authenticateAdmin(page);
 
   for (const item of consolePages) {
     await openPage(page, item.path, item.heading);
@@ -137,6 +139,7 @@ test('core administration pages render without query failures', async ({
 test('a failed wallet query shows a recoverable error state', async ({
   page,
 }) => {
+  await authenticateAdmin(page);
   await page.route('**/admin/v1/wallets*', async (route) => {
     await route.fulfill({
       status: 503,
@@ -167,6 +170,7 @@ test.describe('mobile administration layout', () => {
   test('core pages do not create page-level horizontal overflow', async ({
     page,
   }) => {
+    await authenticateAdmin(page);
     for (const item of mobilePages) {
       await openPage(page, item.path, item.heading);
 

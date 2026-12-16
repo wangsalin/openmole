@@ -64,7 +64,12 @@ evaluation and community development.
 - Added MIME/signature/size validation and protected reads for verification
   materials.
 - Added recursive audit redaction and explicit secret-reference allowlists.
-- Added dependency, CodeQL, and security-reporting workflows.
+- Added dependency-review and CodeQL workflows, Dependabot configuration, and
+  private security reporting guidance.
+- Removed API-key-derived material from AI idempotency fingerprints and
+  replaced it with HMAC-SHA256.
+- Replaced stored OAuth state, binding, and exchange lookup values with
+  server-keyed HMAC digests.
 
 ### Deferred
 

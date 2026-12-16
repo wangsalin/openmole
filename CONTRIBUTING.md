@@ -157,11 +157,17 @@ npm run test:e2e
 ```
 
 The workspace isolation suite is intentionally destructive to test data. Run it
-against a dedicated Compose project, never against a production project:
+against a dedicated Compose project, never against a production project.
+PowerShell example:
 
-```bash
-COMPOSE_PROJECT_NAME=openmole-workspace-test
-E2E_BASE_URL=http://127.0.0.1:13012 npm run test:workspaces
+```powershell
+$env:COMPOSE_PROJECT_NAME = 'openmole-workspace-test-docs'
+$env:API_PORT = '13012'
+$env:ADMIN_PORT = '28082'
+docker compose -p openmole-workspace-test-docs up -d --build --wait
+docker compose -p openmole-workspace-test-docs exec -T api npm run prisma:seed
+$env:E2E_BASE_URL = 'http://127.0.0.1:13012'
+npm run test:workspaces
 ```
 
 ## Pull Request Workflow

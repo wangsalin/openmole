@@ -1,8 +1,10 @@
 # Admin UI E2E
 
 The Playwright suite verifies the deployed administration console through a real
-Chromium session. It reuses one authenticated storage state so the login rate
-limit is not consumed by every test.
+Chromium session. Each authenticated test creates a fresh browser context and
+logs in through the API, injecting only that context's HttpOnly refresh cookie.
+This preserves refresh-token rotation and avoids reusing a one-time cookie
+across tests. Login rate-limit responses are retried using `Retry-After`.
 
 ## Prerequisites
 
