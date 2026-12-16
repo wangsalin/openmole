@@ -2,14 +2,14 @@
 
 ## Supported Versions
 
-OpenMole is currently a late-alpha / verified-beta baseline. Until the first
-tagged release, security fixes target the `main` branch. After releases begin,
-the latest beta minor and the current stable minor are supported.
+OpenMole is currently in public beta (`v0.1.0-beta.0`). Security fixes target
+the latest published beta and the `main` development branch. Older prerelease
+tags are not supported.
 
 | Version                  | Security support                    |
 | ------------------------ | ----------------------------------- |
 | `main`                   | Supported during active development |
-| Latest tagged beta       | Supported when published            |
+| `v0.1.0-beta.0`           | Latest published beta               |
 | Older beta or alpha tags | Not supported                       |
 
 ## Reporting a Vulnerability
@@ -22,10 +22,6 @@ Use GitHub's private vulnerability reporting:
 ```text
 https://github.com/wangsalin/openmole/security/advisories/new
 ```
-
-If private reporting is unavailable, open a minimal public issue asking the
-maintainer for a confidential reporting channel. Do not include vulnerability
-details, credentials, customer data, or reproduction steps in that issue.
 
 Please include:
 

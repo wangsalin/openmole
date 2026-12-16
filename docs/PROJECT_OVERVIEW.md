@@ -50,18 +50,18 @@ OpenMole 的价值在于把 SaaS 产品重复建设的公共能力放进一套�
 
 ### 2.2 开源协作与发布准备度
 
-项目已经具备面向外部开发者的代码和文档基础，但公开 GitHub 仓库与本地开发基线之间仍存在提交和发布落差。协作成熟度应按以下方式持续提升：
+项目已发布首个公开 Beta，并把本地验证基线同步到公开 GitHub 仓库。2026-12-16 核对的远端状态如下：
 
-| 维度 | 当前本地基线 | 下一步 |
+| 维度 | 已验证状态 | 下一步 |
 |---|---|---|
-| 项目入口 | README、Contributing、Roadmap、Support、Security、Code of Conduct、Changelog 和文档索引已建立 | 提交并推送到公开 `main`，确保全新 clone 能复现 README 的能力和命令 |
-| 开发路径 | Node 22、Docker Compose、`docker-compose.dev.yml`、Mock 前端模式和宿主机 API 路径已有明确命令 | 用全新环境验证文档命令，修复平台差异和首次运行问题 |
-| CI 与供应链 | CI 覆盖 `verify`、Mock 浏览器回归、`full/core` Compose 烟雾、CodeQL、Dependency Review 和 Dependabot（npm/Actions） | 将 workflow 入库并设置为 `main` 的必需检查，处理或关闭陈旧依赖升级 PR |
-| 贡献流程 | Issue Forms、PR 模板、CODEOWNERS、Good First Issue 轨道和评审规则已建立 | 发布首批 5 至 10 个边界清晰的任务，回复早期贡献者问题并寻找领域共同维护者 |
-| 发布治理 | Changelog 与 SemVer 发布流程已建立 | 创建首个 beta tag、Release、升级说明和可验证的演示入口 |
-| 安全协作 | 私有漏洞报告入口、支持版本、响应目标、安全范围与敏感数据处理规则已明确 | 在 GitHub 仓库设置中启用 private vulnerability reporting、secret scanning、push protection 和 Dependabot security updates |
+| 项目入口 | README、Contributing、Roadmap、Support、Security、Code of Conduct、Changelog 和文档索引已同步到公开 `main` | 持续保持快速开始、能力说明和已知限制与代码一致 |
+| 开发路径 | Node 22、Docker Compose、`docker-compose.dev.yml`、Mock 前端模式和宿主机 API 路径已纳入仓库 | 用新的外部环境持续验证首次运行体验并修复平台差异 |
+| CI 与供应链 | PR 与 `main` 的 CI、Mock 浏览器回归、`full/core` Compose 烟雾、CodeQL、Dependency Review 和 Dependabot 已生效 | 处理剩余开发链依赖升级，并持续评估新增告警 |
+| 贡献流程 | Issue Forms、PR 模板、CODEOWNERS、领域标签、里程碑和 8 个 Good First/Help Wanted 任务已公开 | 回复贡献者、评审首批 PR，并逐步增加领域共同维护者 |
+| 发布治理 | `v0.1.0-beta.0` tag、GitHub Pre-release、升级/回滚说明和已知边界已发布 | 按 `v0.2.0` 里程碑推进 Beta 完整性与真实外部服务联调 |
+| 安全协作 | `main` Ruleset 已启用。Private vulnerability reporting、secret scanning、push protection、Dependabot alerts 与 security updates 已开启 | 持续处理安全报告；非 provider secret patterns 和 validity checks 当前由 GitHub 显示为 disabled |
 
-公开仓库尚未完成上述远端设置和推送前，不应把 Discussions、分支保护、CodeQL 或 Release 描述为已经生效。
+Discussions 已启用，Issue #8 已回复。GitHub 在 PR 合并后重新计算依赖告警，旧 `main` 的 82 条告警已下降，但仍保留 4 条开发依赖链中危告警，不能表述为“全部清零”。下一阶段重点是外部贡献者参与、真实身份/邮件服务联调、可观测性、性能和生产规模恢复验证。
 
 ## 3. 建设原则与产品边界
 

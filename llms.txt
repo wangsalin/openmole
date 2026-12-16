@@ -1,7 +1,7 @@
 # OpenMole
 
 OpenMole is an open-source, customizable, multi-tenant AI SaaS administration
-platform in a late-alpha / verified-beta baseline. It uses NestJS, TypeScript,
+platform in public beta (`v0.1.0-beta.0`). It uses NestJS, TypeScript,
 PostgreSQL/pgvector, Prisma, Redis/BullMQ, S3-compatible object storage and a
 React/Vite admin console. Its current source contains auth and RBAC, App/Tenant
 and platform member management, audit, billing, wallet and quota ledgers,

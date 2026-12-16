@@ -10,6 +10,7 @@
 [![ORM](https://img.shields.io/badge/ORM-Prisma-2D3748.svg)](https://www.prisma.io/)
 [![Queue](https://img.shields.io/badge/Queue-Redis_BullMQ-DC382D.svg)](https://bullmq.io/)
 [![LLMs.txt](https://img.shields.io/badge/LLMs.txt-supported-brightgreen.svg)](llms.txt)
+[![Release](https://img.shields.io/github/v/release/wangsalin/openmole?include_prereleases)](https://github.com/wangsalin/openmole/releases)
 
 </div>
 
@@ -22,7 +23,8 @@
 - [Documentation index](docs/README.md) — architecture, API, operations, UI, and maintainer guides.
 - [Support](SUPPORT.md) — where to ask questions and report bugs.
 - [Security policy](SECURITY.md) — private vulnerability reporting and security boundaries.
-- [Issues](https://github.com/wangsalin/openmole/issues) and [Releases](https://github.com/wangsalin/openmole/releases).
+- [Discussions](https://github.com/wangsalin/openmole/discussions) — questions, ideas, integrations, and community projects.
+- [Good first issues](https://github.com/wangsalin/openmole/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22), [Issues](https://github.com/wangsalin/openmole/issues), and [Releases](https://github.com/wangsalin/openmole/releases).
 
 ---
 
@@ -179,6 +181,13 @@ demo mode:
 - Redis + BullMQ
 - MinIO-compatible object storage
 - Modular monolith architecture
+
+## Prerequisites
+
+- Node.js 22 and npm 10 or newer for host development and verification.
+- Docker Desktop or Docker Engine with Compose v2 for container workflows.
+- Git and a supported modern shell. The documented commands work in PowerShell
+  and POSIX shells.
 
 ## Run the API on the Host
 
@@ -572,9 +581,11 @@ need real payment, email, or AI provider credentials to contribute:
   [GitHub community operations guide](docs/GITHUB_COMMUNITY.md) for maintainer
   workflows.
 
-Maintainers should use [docs/GITHUB_COMMUNITY.md](docs/GITHUB_COMMUNITY.md) to
-enable Discussions, branch protection, security features, and the first
-contributor campaign after authenticating to GitHub.
+The [Discussions](https://github.com/wangsalin/openmole/discussions), scoped
+contribution issues, and [`v0.1.0-beta.0`](https://github.com/wangsalin/openmole/releases/tag/v0.1.0-beta.0)
+pre-release are live. Maintainers use
+[docs/GITHUB_COMMUNITY.md](docs/GITHUB_COMMUNITY.md) for branch protection,
+security settings, release operations, and issue triage.
 
 ---
 

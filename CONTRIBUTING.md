@@ -4,10 +4,11 @@ OpenMole is an open-source, customizable multi-tenant AI SaaS administration
 platform. Contributions are welcome from developers, operators, designers,
 technical writers, translators, and integration partners.
 
-The project is currently a late-alpha / verified-beta baseline. The core
-control plane, AI Ops, RAG, FinOps, operations, and Docker deployment loops are
-usable for development and evaluation. Production hardening and external
-service integrations are tracked in [ROADMAP.md](ROADMAP.md).
+The project is currently in public beta (`v0.1.0-beta.0`). The core control
+plane, AI Ops, RAG, FinOps, operations, and Docker deployment loops are usable
+for development and evaluation. Production hardening and external service
+integrations are tracked in [ROADMAP.md](ROADMAP.md). Questions and design
+ideas are welcome in [GitHub Discussions](https://github.com/wangsalin/openmole/discussions).
 
 ## Ways to Contribute
 

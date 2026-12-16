@@ -10,24 +10,27 @@ It includes the core control plane, AI Ops, RAG, FinOps, operations, backup,
 developer APIs, and a responsive iOS-inspired admin console. Production
 hardening and ecosystem integrations remain active work.
 
-## Current Focus: Release Hardening
+## Completed: Release Hardening
 
-The first goal is to make the current implementation reproducible for external
-contributors.
+The first public baseline is now reproducible for external contributors.
 
-- Land the current development work in reviewable commits.
-- Make CI run on `main` and pull requests, including the `full` and `core`
+- Landed the development baseline in reviewable commits through pull request
+  #15.
+- Enabled CI on `main` and pull requests, including the `full` and `core`
   Compose profiles.
-- Protect `main` and make the required checks visible on every pull request.
-- Publish a clean-clone setup path for Docker, host development, and Mock mode.
-- Create the first tagged beta release with upgrade and rollback notes.
-- Turn well-scoped gaps into `good first issue` and `help wanted` tasks.
-- Add maintainer coverage for security-sensitive modules.
+- Protected `main` with a ruleset, required checks, linear history, and review
+  conversation resolution.
+- Published clean-clone paths for Docker, host development, and Mock mode.
+- Published `v0.1.0-beta.0` with upgrade, rollback, and known-boundary notes.
+- Created eight scoped `good first issue` and `help wanted` tasks.
+- Added CODEOWNERS coverage for security-sensitive modules.
 
-## Beta Completeness
+## Current Focus: Beta Completeness
 
 These items make the product easier to adopt and contribute to:
 
+- Expand maintainer coverage and keep the public issue and dependency queues
+  triaged.
 - Complete external SMTP, OAuth/OIDC, TOTP, and optional SMS provider validation.
 - Add Owner transfer and a broader write-operation RBAC browser matrix.
 - Finish bilingual UI coverage and consistent date, number, and currency

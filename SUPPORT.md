@@ -9,10 +9,10 @@ for vulnerability reports.
 | Need                            | Where to go                                                                                          |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Reproducible bug                | Open a [bug report](https://github.com/wangsalin/openmole/issues/new/choose)                         |
-| Feature or roadmap idea         | Open a feature request or join a design discussion                                                   |
+| Feature or roadmap idea         | Open a feature request or use [Ideas](https://github.com/wangsalin/openmole/discussions/categories/ideas) |
 | Integration or adapter proposal | Open an integration request                                                                          |
 | Documentation correction        | Open a documentation issue or submit a focused PR                                                    |
-| Setup question                  | Use the question issue form until Discussions is enabled                                             |
+| Setup question                  | Use [Q&A Discussions](https://github.com/wangsalin/openmole/discussions/categories/q-a)               |
 | Security vulnerability          | Use [private vulnerability reporting](https://github.com/wangsalin/openmole/security/advisories/new) |
 
 Do not include passwords, tokens, API keys, customer data, or production logs

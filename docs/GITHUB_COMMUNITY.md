@@ -141,10 +141,30 @@ before implementation.
 - Record major decisions in issues or discussions so contributors can
   understand why a boundary exists.
 
-## Remote Setup Status
+## Verified Remote State
 
-The repository's public `main` can lag the local development baseline until
-the maintainer authenticates, reviews, commits, and pushes. Applying the
-settings above is a separate authenticated step. Do not claim Discussions,
-branch protection, releases, or security features are active until they are
-verified in GitHub.
+The following state was verified in `wangsalin/openmole` on 2026-12-16 after
+pull request #15 was merged:
+
+- `main` points to the reviewed Beta baseline, and the post-merge CI and
+  CodeQL runs passed.
+- The active `Protect main` ruleset blocks deletion and force pushes, requires
+  linear history and pull requests, requires conversation resolution, and
+  requires the CI, Compose smoke, CodeQL, and dependency-review checks.
+- Only squash merge is enabled, and merged head branches are deleted
+  automatically.
+- Discussions is enabled with Announcements, General, Ideas, Polls, Q&A, and
+  Show and tell categories.
+- The repository description, documentation homepage, topics, domain labels,
+  triage labels, priority labels, and three roadmap milestones are configured.
+- Private vulnerability reporting, secret scanning, push protection,
+  Dependabot alerts, and Dependabot security updates are enabled.
+- `v0.1.0-beta.0` is published as a GitHub Pre-release.
+- Eight scoped contribution tasks were opened for the Beta milestone, and
+  Issue #8 received a public reply.
+
+GitHub reported non-provider secret patterns and validity checks as disabled
+after the settings update. Recheck those settings when repository plan or
+feature availability changes. Dependabot also still reports four
+medium-severity development-chain alerts after its post-merge rescan, so the
+dependency queue remains active work.
