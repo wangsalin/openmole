@@ -60,6 +60,120 @@ workflowAttribution
 
 Detail rows also return `currency`, `currencyMode`, `currencyNote`, and `aiEnabled`, with the same server-side App/Tenant scope.
 
+### Worked example: one tenant, two calls
+
+With billing enabled, use an authenticated session with `billing.provider_cost.read`.
+The following request filters one UTC day by provider, model and modality.
+Both date bounds are inclusive. All identifiers and amounts are synthetic.
+
+```http
+GET /admin/v1/finance/provider-costs/summary?from=2026-01-15T00:00:00Z&to=2026-01-15T23:59:59.999Z&providerKey=demo&modelKey=small&modality=text HTTP/1.1
+Host: admin.example.com
+Authorization: Bearer <access-token>
+X-App-Id: app-demo
+X-Tenant-Id: tenant-demo
+```
+
+Check `scope` in the response. For a tenant member, the server uses the
+authorized App and Tenant even if the query supplies different `appId` or
+`tenantId` values. An App-scoped member sees the App across tenants
+(`tenantId: null`). A super administrator can override the scope with those
+query parameters.
+
+```json
+{
+  "scope": { "appId": "app-demo", "tenantId": "tenant-demo" },
+  "period": { "from": "2026-01-15T00:00:00.000Z", "to": "2026-01-15T23:59:59.999Z" },
+  "currency": "UNSPECIFIED",
+  "currencyMode": "unspecified",
+  "currencyNote": "AiCallLog.costAmount does not persist a currency snapshot. Amounts are returned in their original unit without FX conversion; cost-rule currencies apply only to pricing governance.",
+  "aiEnabled": true,
+  "metrics": {
+    "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+    "failedCount": 1, "totalTokens": 100, "averageCallCost": 2
+  },
+  "dailyTrend": [
+    {
+      "date": "2026-01-15",
+      "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+      "failedCount": 1, "totalTokens": 100, "averageCallCost": 2
+    }
+  ],
+  "byProvider": [
+    {
+      "key": "demo", "label": "demo", "providerKey": "demo",
+      "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+      "failedCount": 1, "totalTokens": 100, "averageCallCost": 2, "sharePercent": 100
+    }
+  ],
+  "byModel": [
+    {
+      "key": "demo/small", "label": "demo / small",
+      "providerKey": "demo", "modelKey": "small", "modality": "text",
+      "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+      "failedCount": 1, "totalTokens": 100, "averageCallCost": 2, "sharePercent": 100
+    }
+  ],
+  "byModality": [
+    {
+      "key": "text", "label": "text", "modality": "text",
+      "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+      "failedCount": 1, "totalTokens": 100, "averageCallCost": 2, "sharePercent": 100
+    }
+  ],
+  "byWorkflow": [
+    {
+      "key": "workflow:wf-demo", "label": "Digest",
+      "workflowId": "wf-demo", "workflowKey": "digest", "workflowName": "Digest",
+      "attribution": "workflow", "runCount": 1,
+      "totalCost": 3, "failedSunkCost": 0, "callCount": 1,
+      "failedCount": 0, "totalTokens": 80, "averageCallCost": 3, "sharePercent": 75
+    },
+    {
+      "key": "unattributed", "label": "unattributed",
+      "workflowId": null, "workflowKey": null, "workflowName": null,
+      "attribution": "unattributed", "runCount": 0,
+      "totalCost": 1, "failedSunkCost": 1, "callCount": 1,
+      "failedCount": 1, "totalTokens": 20, "averageCallCost": 1, "sharePercent": 25
+    }
+  ],
+  "byRoutePrompt": [
+    {
+      "key": "route:notes|prompt:brief", "label": "notes / brief",
+      "routeKey": "notes", "promptKey": "brief", "attribution": "route_prompt",
+      "totalCost": 4, "failedSunkCost": 1, "callCount": 2,
+      "failedCount": 1, "totalTokens": 100, "averageCallCost": 2, "sharePercent": 100
+    }
+  ],
+  "workflowAttribution": {
+    "mode": "source_type_source_id",
+    "exactScenarioAttribution": false,
+    "attributedCallCount": 1, "attributedCost": 3,
+    "attributedCostSharePercent": 75, "attributedRunCount": 1,
+    "unattributedCallCount": 1, "unattributedCost": 1,
+    "unattributedCostSharePercent": 25,
+    "note": "Workflows are attributed through AiCallLog.sourceType=workflow_test_run and sourceId=WorkflowTestRun.id. Prompt scenarios do not store scenarioId, so routeKey/promptKey is reported as an entry-point dimension without inferring a specific scenario."
+  }
+}
+```
+
+- **Reconcile the cost.** One call belongs to a Digest run and costs 3.
+  The failed call has no matching run and costs 1. In `workflowAttribution`,
+  3 attributed (75%) plus 1 unattributed (25%) equals `metrics.totalCost`
+  of 4. That total already includes `failedSunkCost`.
+- **Compare breakdowns.** Both calls used the same route and prompt, so
+  `byRoutePrompt` groups them together. Each breakdown partitions the same
+  total. Adding the route cost to the workflow cost would count both calls twice.
+- **Display units.** With `currencyMode: "unspecified"`, show the recorded
+  amounts without a currency symbol. No FX conversion takes place.
+
+With `OPENMOLE_PROFILE=core` or `ai-center` disabled for this scope, the same
+authorized request returns `aiEnabled: false`. The scope, period and currency
+metadata remain. Metrics and attribution counts, costs and shares are zero,
+`dailyTrend` contains a zero-valued point for the requested day, and all five
+breakdown arrays are empty. Check `aiEnabled` to distinguish this case from
+an enabled workspace with no matching calls.
+
 ## Seed requirements
 
 Add these permission keys:
