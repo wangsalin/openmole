@@ -27,14 +27,30 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.js'],
+    files: ['scripts/**/*.js', 'playwright.config.js', 'tests/e2e/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
-      globals: globals.node,
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
       sourceType: 'commonjs',
     },
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
+    files: ['apps/admin-web/src/**/*.{ts,tsx}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: globals.browser,
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
+      sourceType: 'module',
     },
   },
 );

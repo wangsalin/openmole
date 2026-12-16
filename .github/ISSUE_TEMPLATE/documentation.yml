@@ -1,0 +1,42 @@
+name: Documentation issue
+description: Report missing, outdated, or unclear documentation.
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document or URL
+      placeholder: path, heading, or link
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or incorrect?
+      description: Quote the relevant section and explain what a reader cannot do.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: Include commands, examples, or links when possible.
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Contribution interest
+      options:
+        - I can submit a documentation pull request
+        - I can review a proposed change
+        - I am reporting the issue only
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Check
+      options:
+        - label: I removed secrets and personal data.
+          required: true

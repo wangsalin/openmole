@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/wangsalin/openmole/security/advisories/new
+    about: Report a suspected vulnerability privately. Do not include secrets or customer data.
+  - name: Contributing guide
+    url: https://github.com/wangsalin/openmole/blob/main/CONTRIBUTING.md
+    about: Setup, verification commands, pull-request workflow, and engineering rules.
+  - name: Roadmap
+    url: https://github.com/wangsalin/openmole/blob/main/ROADMAP.md
+    about: Current priorities, release phases, and Good First Issue tracks.
+  - name: Documentation index
+    url: https://github.com/wangsalin/openmole/blob/main/docs/README.md
+    about: Find architecture, API, operations, UI, and maintainer documentation.

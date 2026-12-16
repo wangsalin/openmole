@@ -1,0 +1,47 @@
+name: Setup or usage question
+description: Ask for help with setup, configuration, or usage.
+title: "[Question]: "
+labels:
+  - question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to accomplish, and where are you stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Include the commands, configuration shape, or documentation you followed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        Commit:
+        Node.js:
+        Docker:
+        Profile (core/full):
+        OS:
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Remove secrets, tokens, customer data, and private URLs.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Check
+      options:
+        - label: I searched the documentation and existing issues.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

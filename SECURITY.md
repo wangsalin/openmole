@@ -2,61 +2,118 @@
 
 ## Supported Versions
 
-OpenMole is currently in alpha. Security fixes target the `main` branch until stable releases are introduced.
+OpenMole is currently a late-alpha / verified-beta baseline. Until the first
+tagged release, security fixes target the `main` branch. After releases begin,
+the latest beta minor and the current stable minor are supported.
+
+| Version                  | Security support                    |
+| ------------------------ | ----------------------------------- |
+| `main`                   | Supported during active development |
+| Latest tagged beta       | Supported when published            |
+| Older beta or alpha tags | Not supported                       |
 
 ## Reporting a Vulnerability
 
-Please do not open a public issue for a suspected vulnerability.
+Do not open a public issue, discussion, or pull request for a suspected
+vulnerability.
 
-Use GitHub private vulnerability reporting if it is enabled for the repository. If it is not enabled yet, contact the repository owner and provide:
+Use GitHub's private vulnerability reporting:
 
-- A concise description of the issue.
-- Affected endpoints or modules.
-- Reproduction steps.
-- Impact assessment.
-- Any suggested mitigation.
+```text
+https://github.com/wangsalin/openmole/security/advisories/new
+```
+
+If private reporting is unavailable, open a minimal public issue asking the
+maintainer for a confidential reporting channel. Do not include vulnerability
+details, credentials, customer data, or reproduction steps in that issue.
+
+Please include:
+
+- A concise description of the issue and its impact.
+- Affected endpoints, modules, versions, or commits.
+- Reproduction steps or a minimal proof of concept.
+- Required configuration, including whether the issue affects the `core` or
+  `full` profile.
+- Any suggested mitigation or patch.
+
+Maintainers aim to acknowledge reports within 3 business days and provide an
+initial assessment within 7 business days. These are best-effort targets, not
+a contractual service-level agreement. Please allow time for a fix and
+coordinated disclosure before publishing details.
+
+## Scope
+
+Security reports are especially valuable for:
+
+- App, Tenant, platform, or role-boundary bypasses.
+- Authentication, session revocation, OAuth/OIDC, TOTP, and password-reset
+  flaws.
+- Missing RBAC checks, cross-tenant object access, or privilege escalation.
+- Payment webhook signature bypass, quota or ledger manipulation, and refund
+  authorization flaws.
+- SSRF, unsafe file upload or parsing, object-storage path traversal, and
+  secret leakage.
+- Audit-log redaction failures and sensitive data exposure.
+
+The following are generally out of scope:
+
+- Vulnerabilities in third-party services that cannot be reproduced in
+  OpenMole.
+- Missing production hardening in an explicitly local development or Mock
+  configuration.
+- Self-XSS, social engineering, denial of service caused only by unrealistic
+  resource exhaustion, or reports without a reproducible security impact.
+
+## Safe Research
+
+Good-faith research should avoid privacy violations, data destruction, service
+disruption, and interaction with other users' accounts or data. Stop testing
+and report the issue if you encounter real customer data or a production
+outage.
 
 ## Secret Handling
 
 Never commit:
 
-- `.env`
-- Real API keys
+- `.env` files
+- Real API keys or AI provider keys
 - Payment provider secrets
-- JWT production secrets
-- Object storage credentials
-- Webhook secrets
+- JWT or encryption secrets
+- Object-storage credentials
+- SMTP credentials or Webhook signing secrets
 - Private customer data
 
-Use `.env.example` and environment references such as:
+Use `.env.example` and approved environment references such as:
 
 ```text
 secretRef: env:OPENAI_API_KEY
 ```
 
-If a secret was accidentally exposed, rotate it immediately before opening a public issue or pull request.
+If a secret was exposed, rotate it immediately before opening a public issue or
+pull request.
 
 ## Security Design Priorities
 
-OpenMole is a multi-tenant SaaS backend. Security-sensitive changes must preserve:
+Security-sensitive changes must preserve:
 
-- Tenant data isolation
-- RBAC checks
-- API key hashing and scope checks
-- Payment webhook signature validation
-- Webhook signing
-- Audit logging for sensitive mutations
-- Bounded file parsing and queue retries
+- Tenant data isolation and server-resolved App/Tenant context.
+- RBAC checks and role-delegation boundaries.
+- Session revocation, refresh-token rotation, and MFA behavior.
+- API-key hashing, scope checks, and App/Tenant lifecycle checks.
+- Payment webhook signature validation and idempotency.
+- SSRF-safe outbound requests and bounded file parsing.
+- Audit logging and recursive redaction for sensitive mutations.
+- Bounded queue retries, timeouts, and response-size limits.
 
-## Recommended Production Hardening
+## Production Hardening
 
-Before production use, add or verify:
+Before production use, verify:
 
-- Strong `JWT_SECRET`
-- HTTPS-only deployment
-- CORS allowlist
-- Rate limits for auth, Open API, file parsing, and payment callbacks
-- Centralized logs with request IDs
-- Database backups
-- Queue failure monitoring
-- AI cost anomaly alerts
+- Strong `JWT_SECRET`, `AUTH_CONFIG_ENCRYPTION_KEY`, and administrator
+  credentials.
+- HTTPS-only deployment and an explicit `CORS_ORIGINS` allowlist.
+- Redis-backed rate limits, centralized logs, request IDs, and monitoring.
+- Database and object-storage backups with a tested restore procedure.
+- Queue, provider, payment, and backup failure alerts.
+- Dependency scanning, secret scanning, and a review of the deployment
+  topology.

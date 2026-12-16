@@ -1,0 +1,17 @@
+# Default maintainer while the contributor team is being established.
+* @wangsalin
+
+# Security-sensitive and high-impact areas. Add domain co-maintainers here as
+# they take ownership of a module.
+/.github/ @wangsalin
+/src/common/ @wangsalin
+/src/modules/auth/ @wangsalin
+/src/modules/identity/ @wangsalin
+/src/modules/permission/ @wangsalin
+/src/modules/tenancy/ @wangsalin
+/src/modules/billing/ @wangsalin
+/src/modules/usage/ @wangsalin
+/src/modules/developer/ @wangsalin
+/src/modules/knowledge/ @wangsalin
+/src/modules/ai-center/ @wangsalin
+/docs/ @wangsalin

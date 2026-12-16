@@ -1,0 +1,52 @@
+name: Integration or adapter request
+description: Propose a provider, storage, identity, notification, or payment adapter.
+title: "[Integration]: "
+labels:
+  - enhancement
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider or service
+      placeholder: e.g. an AI provider, object store, identity provider, or notification channel
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case
+      description: What product or deployment needs this integration?
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Proposed adapter boundary
+      description: Which module, capabilities, configuration, permissions, and failure modes should be covered?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints and credentials
+      description: Describe required APIs, rate limits, regional behavior, and whether a test/sandbox account is available. Do not paste secrets.
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Contribution interest
+      options:
+        - I can implement the adapter
+        - I can provide a test account or fixtures
+        - I can help review or document it
+        - I am requesting the integration only
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I did not include credentials, tokens, or customer data.
+          required: true
+        - label: I understand that real payment adapters are optional extensions.
+          required: false

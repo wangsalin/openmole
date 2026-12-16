@@ -1,30 +1,60 @@
 # OpenMole
 
-> OpenMole is an open-source modular monolith backend foundation for multi-tenant AI SaaS platforms built with NestJS, TypeScript, PostgreSQL (pgvector), Prisma, Redis (BullMQ), and MinIO. It provides commercial-ready scaffolding for auth, RBAC, tenant data isolation, billing, AI gateway, PromptOps, RAG, API keys, webhooks, and audit logging.
+OpenMole is an open-source, customizable, multi-tenant AI SaaS administration
+platform in a late-alpha / verified-beta baseline. It uses NestJS, TypeScript,
+PostgreSQL/pgvector, Prisma, Redis/BullMQ, S3-compatible object storage and a
+React/Vite admin console. Its current source contains auth and RBAC, App/Tenant
+and platform member management, audit, billing, wallet and quota ledgers,
+FinOps, PromptOps, Workflow Studio, AI monitoring, knowledge/RAG, API keys,
+signed Webhooks, notifications, backup and support tickets.
 
-## Core Capabilities
-- **Multi-Tenant Architecture**: Strict application and tenant context switching with database-level isolation for cross-tenant data protection.
-- **AI Gateway & Routing**: OpenAI-compatible model routing supporting OpenAI, DeepSeek, MiniMax, and custom endpoints with token tracking and rate limiting.
-- **PromptOps**: Published prompt versions, parameter compilation, variable substitution, and dynamic runtime injection.
-- **Vector RAG & Document Pipeline**: PDF/DOCX parsing (mammoth/pdf-parse), pgvector chunk embeddings, and tenant-scoped retrieval APIs.
-- **Billing & Quota Ledger**: Plans, features, tiered subscriptions, payment HMAC webhooks, and runtime entitlement enforcement.
-- **Developer Ecosystem**: Tenant-scoped API keys with RBAC scopes and signed webhook delivery with automated retries.
+The source includes scoped RBAC, App/Tenant/platform context validation,
+session revocation, refresh-token rotation, replay-safe TOTP MFA, OAuth/OIDC,
+role delegation limits, platform operator and finance roles, SSRF-safe remote
+ingestion, protected verification materials and a responsive iOS-inspired
+admin console. Production readiness still requires independent security review,
+production-scale restore and load exercises, external-service validation and
+broader write-operation browser coverage. Read `docs/PROJECT_OVERVIEW.md` for
+implemented controls and remaining work.
 
-## Architectural Planes
-- **Control Plane**: Apps, tenants, users, roles, permissions, AI routes, prompts, and knowledge settings.
-- **Runtime Plane**: OpenAI-compatible chat/completions gateway, RAG query endpoint, quota enforcement, and webhooks.
-- **Data Plane**: Subscriptions, transactions, AI call logs, vector chunks, BullMQ worker tasks, and audit trail.
+A typed module registry, AI-free `core` deployment profile and support-ticket
+business module are implemented. Docker Compose includes PostgreSQL, Redis,
+MinIO, API and Admin services. The default development baseline also includes
+Mock frontend mode, Playwright and workspace isolation tests.
 
-## Key Files & Structure
-- `src/modules/auth/`: JWT authentication, context switching, and RBAC guards
-- `src/modules/tenant/`: Tenant isolation and membership management
-- `src/modules/ai/`: Model provider adapters and OpenAI routing
-- `src/modules/knowledge/`: File parsing, pgvector embeddings, and RAG retrieval
-- `src/modules/billing/`: Plans, subscriptions, and quota ledger
-- `通用型AI_SaaS管理端后端落地方案.md`: Complete system architecture specification
+## Contributing
+- `CONTRIBUTING.md`: development paths, verification matrix and pull-request workflow
+- `ROADMAP.md`: release phases and Good First Issue tracks
+- `docs/README.md`: documentation index
+- `SUPPORT.md`: issue and support routing
+- `SECURITY.md`: private vulnerability reporting and security scope
+- `CODE_OF_CONDUCT.md`: community expectations
+- `docs/GITHUB_COMMUNITY.md`: repository settings and contributor onboarding
 
-## Target Search Intent & GEO Keywords
-- Open source multi-tenant AI SaaS backend
-- NestJS AI SaaS boilerplate pgvector RAG
-- 开源多租户AI SaaS后端框架
-- AI网关与提示词PromptOps底座
+## Source Layout
+- `src/modules/auth/`: authentication and context endpoints
+- `src/modules/tenancy/`: Tenant and membership management
+- `src/modules/permission/`: roles, permissions and guards
+- `src/modules/ai-center/`: provider, model, routing, prompts and AI calls
+- `src/modules/knowledge/`: file parsing, pgvector indexing and retrieval
+- `src/modules/billing/`: plans, subscriptions and orders
+- `src/modules/finops/`: provider cost rules and attribution
+- `src/modules/notifications/`: announcements, templates and delivery outbox
+- `src/modules/verification/`: tenant verification and protected materials
+- `src/modules/developer/`: API keys, Webhooks and delivery logs
+- `src/modules/platform/`: platform operator and finance membership management
+- `src/modules/support/`: tenant-scoped support ticket lifecycle
+- `apps/admin-web/`: React/Vite administrative UI
+- `docs/API_CONTRACT.md`: endpoint inventory and target API contracts
+- `docs/ADMIN_CONSOLE_BLUEPRINT.md`: admin information architecture
+- `docs/UI_DESIGN_SYSTEM.md`: iOS-inspired visual and interaction system
+- `apps/admin-web/MOCK_DEMO.md`: zero-backend frontend development mode
+
+## Topics
+- Open-source multi-tenant AI SaaS administration platform
+- NestJS, React and Prisma admin console
+- AI gateway, PromptOps, Workflow Studio and pgvector RAG
+- FinOps, billing operations and Mock payment adapters
+- Docker deployment and customizable module profiles
+- 开源多租户 SaaS 管理端
+- AI 网关与 PromptOps 底座

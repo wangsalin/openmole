@@ -1,0 +1,108 @@
+name: Bug report
+description: Report a reproducible problem in OpenMole.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve OpenMole. Remove secrets, tokens, customer data, and personal information before posting logs or screenshots.
+
+        For suspected security vulnerabilities, use private vulnerability reporting instead of this form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is broken, and what is the user impact?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Authentication or RBAC
+        - App, Tenant, or platform isolation
+        - Billing, quota, or FinOps
+        - AI Ops, Prompt, or Workflow
+        - Knowledge or RAG
+        - Developer API or Webhook
+        - Admin UI or accessibility
+        - Docker, backup, or operations
+        - Documentation or tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reliable sequence, including seed data or Mock mode if relevant.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the exact error code or message when available.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      placeholder: commit SHA, branch, or package version
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Deployment profile
+      options:
+        - full
+        - core
+        - Mock frontend mode
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js, npm, Docker, browser, and database details.
+      placeholder: |
+        OS:
+        Node.js:
+        npm:
+        Docker:
+        Browser:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove secrets, tokens, customer data, and private URLs.
+      render: shell
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched existing issues and documentation.
+          required: true
+        - label: I removed secrets and personal data from this report.
+          required: true
+        - label: I can help test a fix or submit a focused pull request.
+          required: false
