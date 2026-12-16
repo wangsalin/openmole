@@ -181,7 +181,8 @@ async function main() {
   try {
     const auth = await login(server.baseUrl);
     const apps = await requestOk(server.baseUrl, 'GET', '/admin/v1/apps', null, auth);
-    const app = apps.find((item) => item.appKey === 'default') ?? apps[0];
+    const app =
+      apps.items.find((item) => item.appKey === 'default') ?? apps.items[0];
     if (!app) throw new Error('No app found. Run npm run prisma:seed first.');
 
     const marker = `payment-${Date.now().toString(36)}`;

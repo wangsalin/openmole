@@ -1,0 +1,16 @@
+.git
+.github
+.workbuddy
+.npm-cache
+**/node_modules
+**/dist
+**/coverage
+**/.auth
+**/test-results
+**/playwright-report
+**/.env
+**/.env.*
+**/*.log
+**/*.tsbuildinfo
+apps/admin-web/vite.config.js
+apps/admin-web/vite.config.d.ts

@@ -196,7 +196,8 @@ async function login(baseUrl) {
 
 async function defaultApp(baseUrl, auth) {
   const apps = await requestOk(baseUrl, 'GET', '/admin/v1/apps', null, auth);
-  const app = apps.find((item) => item.appKey === 'default') ?? apps[0];
+  const app =
+    apps.items.find((item) => item.appKey === 'default') ?? apps.items[0];
   if (!app) throw new Error('No app found. Run npm run prisma:seed first.');
   return app;
 }

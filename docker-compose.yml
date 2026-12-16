@@ -1,44 +1,198 @@
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: ai-saas-admin-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: ai_saas_admin
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_saas_admin}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d ai_saas_admin"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
 
   redis:
     image: redis:8-alpine
-    container_name: ai-saas-admin-redis
-    ports:
-      - "6379:6379"
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
 
   minio:
-    image: minio/minio:latest
-    container_name: ai-saas-admin-minio
+    image: cgr.dev/chainguard/minio@sha256:3d31f083d667321d205e35b7aa3cb924677b65428b52843d158a38c2a204070a
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin
-    ports:
-      - "9000:9000"
-      - "9001:9001"
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-minioadmin}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:-minioadmin}"
+    entrypoint: ["/usr/bin/minio"]
     command: ["server", "/data", "--console-address", ":9001"]
     volumes:
       - minio_data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "/usr/bin/mc",
+          "ready",
+          "local",
+        ]
+      interval: 5s
+      timeout: 15s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      NODE_ENV: production
+      OPENMOLE_PROFILE: "${OPENMOLE_PROFILE:-full}"
+      AI_ALLOW_INSECURE_HTTP: "${AI_ALLOW_INSECURE_HTTP:-false}"
+      PORT: 3000
+      DATABASE_URL: "${COMPOSE_DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-ai_saas_admin}?schema=public}"
+      JWT_SECRET: "${JWT_SECRET:-}"
+      JWT_EXPIRES_IN: "${JWT_EXPIRES_IN:-7d}"
+      AUTH_ACCESS_TOKEN_TTL_SECONDS: "${AUTH_ACCESS_TOKEN_TTL_SECONDS:-900}"
+      AUTH_CONFIG_ENCRYPTION_KEY: "${AUTH_CONFIG_ENCRYPTION_KEY:-}"
+      OAUTH_CALLBACK_BASE_URL: "${OAUTH_CALLBACK_BASE_URL:-}"
+      OAUTH_WEB_CALLBACK_URL: "${OAUTH_WEB_CALLBACK_URL:-/#/auth/oauth/callback}"
+      OAUTH_STATE_TTL_SECONDS: "${OAUTH_STATE_TTL_SECONDS:-600}"
+      OAUTH_EXCHANGE_CODE_TTL_SECONDS: "${OAUTH_EXCHANGE_CODE_TTL_SECONDS:-60}"
+      OAUTH_REQUEST_TIMEOUT_MS: "${OAUTH_REQUEST_TIMEOUT_MS:-8000}"
+      MFA_TOTP_ISSUER: "${MFA_TOTP_ISSUER:-OpenMole}"
+      ADMIN_WEB_URL: "${ADMIN_WEB_URL:-}"
+      MAIL_BRAND_NAME: "${MAIL_BRAND_NAME:-OpenMole}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_SECURE: "${SMTP_SECURE:-false}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      SMTP_CONNECTION_TIMEOUT_MS: "${SMTP_CONNECTION_TIMEOUT_MS:-10000}"
+      SMTP_GREETING_TIMEOUT_MS: "${SMTP_GREETING_TIMEOUT_MS:-10000}"
+      SMTP_SOCKET_TIMEOUT_MS: "${SMTP_SOCKET_TIMEOUT_MS:-15000}"
+      MAIL_OUTBOX_DIR: "${MAIL_OUTBOX_DIR:-.mail-outbox}"
+      PASSWORD_RESET_TTL_MINUTES: "${PASSWORD_RESET_TTL_MINUTES:-30}"
+      EMAIL_VERIFICATION_TTL_HOURS: "${EMAIL_VERIFICATION_TTL_HOURS:-24}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-}"
+      BODY_LIMIT: "${BODY_LIMIT:-1mb}"
+      METRICS_ENABLED: "${METRICS_ENABLED:-false}"
+      METRICS_TOKEN: "${METRICS_TOKEN:-}"
+      METRICS_ALLOW_UNAUTHENTICATED: "${METRICS_ALLOW_UNAUTHENTICATED:-false}"
+      TRUST_PROXY: "${TRUST_PROXY:-172.30.0.10}"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_URL: "${REDIS_URL:-}"
+      REDIS_PASSWORD: "${REDIS_PASSWORD:-}"
+      REDIS_DB: "${REDIS_DB:-0}"
+      RATE_LIMIT_BACKEND: "${RATE_LIMIT_BACKEND:-redis}"
+      RATE_LIMIT_FAILURE_MODE: "${RATE_LIMIT_FAILURE_MODE:-closed}"
+      RATE_LIMIT_REDIS_PREFIX: "${RATE_LIMIT_REDIS_PREFIX:-openmole:rate-limit}"
+      RATE_LIMIT_REDIS_CONNECT_TIMEOUT_MS: "${RATE_LIMIT_REDIS_CONNECT_TIMEOUT_MS:-1000}"
+      RATE_LIMIT_REDIS_COMMAND_TIMEOUT_MS: "${RATE_LIMIT_REDIS_COMMAND_TIMEOUT_MS:-750}"
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_REGION: "${MINIO_REGION:-us-east-1}"
+      MINIO_USE_SSL: "false"
+      MINIO_BUCKET: "${MINIO_BUCKET:-openmole-media}"
+      MINIO_ACCESS_KEY: "${MINIO_ROOT_USER:-minioadmin}"
+      MINIO_SECRET_KEY: "${MINIO_ROOT_PASSWORD:-minioadmin}"
+      STORAGE_ALLOWED_PRIVATE_HOSTS: "${STORAGE_ALLOWED_PRIVATE_HOSTS:-minio}"
+      S3_ACCESS_KEY: "${S3_ACCESS_KEY:-}"
+      S3_SECRET_KEY: "${S3_SECRET_KEY:-}"
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+      STORAGE_ACCESS_KEY: "${STORAGE_ACCESS_KEY:-}"
+      STORAGE_SECRET_KEY: "${STORAGE_SECRET_KEY:-}"
+      BACKUP_DIR: /app/backups
+      BACKUP_MINIO_SOURCE: "${BACKUP_MINIO_SOURCE:-backup/}"
+      BACKUP_DATABASE_TIMEOUT_MS: "${BACKUP_DATABASE_TIMEOUT_MS:-900000}"
+      BACKUP_OBJECT_TIMEOUT_MS: "${BACKUP_OBJECT_TIMEOUT_MS:-1800000}"
+      BACKUP_ARCHIVE_TIMEOUT_MS: "${BACKUP_ARCHIVE_TIMEOUT_MS:-900000}"
+      BACKUP_VERIFY_TIMEOUT_MS: "${BACKUP_VERIFY_TIMEOUT_MS:-300000}"
+      BACKUP_REMOTE_TIMEOUT_MS: "${BACKUP_REMOTE_TIMEOUT_MS:-1800000}"
+      USAGE_CLEANUP_ENABLED: "${USAGE_CLEANUP_ENABLED:-true}"
+      USAGE_CLEANUP_INTERVAL_MS: "${USAGE_CLEANUP_INTERVAL_MS:-60000}"
+      USAGE_CLEANUP_STARTUP_DELAY_MS: "${USAGE_CLEANUP_STARTUP_DELAY_MS:-5000}"
+      USAGE_CLEANUP_BATCH_SIZE: "${USAGE_CLEANUP_BATCH_SIZE:-100}"
+      DEFAULT_SUPER_ADMIN_EMAIL: "${DEFAULT_SUPER_ADMIN_EMAIL:-admin@example.com}"
+      DEFAULT_SUPER_ADMIN_PASSWORD: "${DEFAULT_SUPER_ADMIN_PASSWORD:-ChangeMe123!}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      MINIMAX_API_KEY: "${MINIMAX_API_KEY:-}"
+      KNOWLEDGE_EMBEDDING_ROUTE_KEY: "${KNOWLEDGE_EMBEDDING_ROUTE_KEY:-embedding}"
+      KNOWLEDGE_MAX_PARSE_BYTES: "${KNOWLEDGE_MAX_PARSE_BYTES:-10485760}"
+      KNOWLEDGE_STORAGE_TIMEOUT_MS: "${KNOWLEDGE_STORAGE_TIMEOUT_MS:-15000}"
+      KNOWLEDGE_FETCH_TIMEOUT_MS: "${KNOWLEDGE_FETCH_TIMEOUT_MS:-10000}"
+      KNOWLEDGE_PARSE_TIMEOUT_MS: "${KNOWLEDGE_PARSE_TIMEOUT_MS:-20000}"
+      KNOWLEDGE_QUEUE_ATTEMPTS: "${KNOWLEDGE_QUEUE_ATTEMPTS:-3}"
+      KNOWLEDGE_QUEUE_BACKOFF_MS: "${KNOWLEDGE_QUEUE_BACKOFF_MS:-5000}"
+      PAYMENT_WEBHOOK_SECRET: "${PAYMENT_WEBHOOK_SECRET:-}"
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    volumes:
+      - backup_data:/app/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin-web/Dockerfile
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:-}"
+    networks:
+      default:
+        ipv4_address: "${ADMIN_PROXY_IP:-172.30.0.10}"
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-18080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
 
 volumes:
   postgres_data:
   redis_data:
   minio_data:
+  backup_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: "${COMPOSE_SUBNET:-172.30.0.0/24}"
