@@ -1,0 +1,2430 @@
+/*
+ * Page-level iOS refinements for finance, billing, wallet, and FinOps screens.
+ * All surfaces derive from the global --ios-* token layer.
+ */
+
+html body .finance-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+html body .finance-page > .page-header {
+  align-items: flex-end;
+  gap: 16px;
+}
+
+html body .finance-page > .page-header h1 {
+  color: var(--ios-label);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+html body .finance-page > .page-header p {
+  max-width: 760px;
+  margin: 6px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html body .finance-page .page-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .finance-page .panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 24px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .finance-page .panel-heading {
+  min-height: 40px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+html body .finance-page .panel-heading h2,
+html body .finance-page .panel-heading h3 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .finance-page .panel-heading p {
+  margin: 4px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .finance-page .filter-bar {
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .finance-page .filter-bar label {
+  gap: 6px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .finance-page .filter-bar input,
+html body .finance-page .filter-bar select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .finance-page .filter-actions {
+  gap: 8px;
+  min-height: 42px;
+}
+
+html body .finance-page .filter-actions .primary-button,
+html body .finance-page .filter-actions .ghost-button {
+  min-height: 42px;
+}
+
+html body .finance-page .finance-period-switch,
+html body .finance-page .finops-period-switch,
+html body .finance-page .finops-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+}
+
+html body .finance-page .finance-period-switch button,
+html body .finance-page .finops-period-switch button,
+html body .finance-page .finops-tabs button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .finance-page .finance-period-switch button:hover,
+html body .finance-page .finops-period-switch button:hover,
+html body .finance-page .finops-tabs button:hover {
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 52%, transparent);
+}
+
+html body .finance-page .finance-period-switch button.active,
+html body .finance-page .finops-period-switch button.active,
+html body .finance-page .finops-tabs button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .finance-page .finance-period-switch button:active,
+html body .finance-page .finops-period-switch button:active,
+html body .finance-page .finops-tabs button:active {
+  transform: scale(0.97);
+}
+
+html body .finance-page .list-pagination,
+html body .finance-page .pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .finance-page .pagination-bar {
+  justify-content: space-between;
+}
+
+html body .finance-page .pagination-bar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+html body .finance-page .list-pagination select,
+html body .finance-page .list-pagination .ghost-button,
+html body .finance-page .pagination-bar button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .finance-page .pagination-bar button:disabled,
+html body .finance-page .list-pagination .ghost-button:disabled {
+  opacity: 0.45;
+}
+
+html body .finance-page .empty-state {
+  min-height: 190px;
+  padding: 24px 16px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .finance-page .empty-state strong {
+  color: var(--ios-label);
+}
+
+html body .finance-page .finance-skeleton {
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    var(--ios-fill) 20%,
+    color-mix(in srgb, var(--ios-card) 80%, var(--ios-fill)) 42%,
+    var(--ios-fill) 64%
+  );
+  background-size: 240% 100%;
+}
+
+html body .finance-page .finance-live-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid color-mix(in srgb, var(--ios-green) 24%, transparent);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html body .finance-page .permission-note {
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html body .finance-page .danger-zone {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 24%, var(--ios-separator));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ios-red) 8%, var(--ios-card));
+}
+
+html body .finance-page .modal-card {
+  border-radius: 22px;
+}
+
+/* Finance overview */
+
+html body .finance-overview-page .finance-kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+html body .finance-overview-page .finance-kpi-card {
+  --finance-tone: var(--ios-accent);
+  position: relative;
+  min-width: 0;
+  min-height: 132px;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-top: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--finance-tone) 10%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .finance-overview-page .finance-kpi-warning {
+  --finance-tone: var(--ios-orange);
+}
+
+html body .finance-overview-page .finance-kpi-danger {
+  --finance-tone: var(--ios-red);
+}
+
+html body .finance-overview-page .finance-kpi-subscription {
+  --finance-tone: var(--ios-blue);
+}
+
+html body .finance-overview-page .finance-kpi-neutral {
+  --finance-tone: var(--ios-secondary-label);
+}
+
+html body .finance-overview-page .finance-kpi-head {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 9px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .finance-overview-page .finance-kpi-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: var(--finance-tone);
+  background: color-mix(in srgb, var(--finance-tone) 13%, transparent);
+}
+
+html body .finance-overview-page .finance-kpi-head small {
+  padding: 3px 8px;
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+html body .finance-overview-page .finance-kpi-card > strong {
+  color: var(--ios-label);
+  font-size: clamp(22px, 2.1vw, 29px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+html body .finance-overview-page .finance-kpi-card > strong.finance-kpi-unavailable {
+  color: var(--ios-tertiary-label);
+  font-size: 20px;
+}
+
+html body .finance-overview-page .finance-kpi-card p {
+  margin: 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html body .finance-overview-page .finance-content-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+html body .finance-overview-page .finance-trend-panel {
+  min-height: 420px;
+}
+
+html body .finance-overview-page .finance-side-stack {
+  min-width: 0;
+  gap: 16px;
+}
+
+html body .finance-overview-page .finance-trend-chart {
+  gap: 4px;
+}
+
+html body .finance-overview-page .finance-trend-row {
+  min-height: 112px;
+  padding: 10px 0;
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .finance-overview-page .finance-trend-label span {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .finance-overview-page .finance-trend-label strong {
+  color: var(--ios-label);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .finance-overview-page .finance-trend-label small,
+html body .finance-overview-page .finance-trend-dates {
+  color: var(--ios-tertiary-label);
+}
+
+html body .finance-overview-page .finance-trend-gridline {
+  stroke: var(--ios-separator);
+}
+
+html body .finance-overview-page .finance-trend-plot circle {
+  fill: var(--ios-card);
+}
+
+html body .finance-overview-page .finance-trend-refunds {
+  color: var(--ios-red);
+}
+
+html body .finance-overview-page .finance-trend-orders {
+  color: var(--ios-blue);
+}
+
+html body .finance-overview-page .finance-alert-list {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .finance-overview-page .finance-alert {
+  min-height: 60px;
+  grid-template-columns: 8px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ios-separator);
+  border-radius: 0;
+  background: transparent;
+}
+
+html body .finance-overview-page .finance-alert:last-child {
+  border-bottom: 0;
+}
+
+html body .finance-overview-page .finance-alert > span {
+  margin-top: 0;
+  background: var(--ios-blue);
+}
+
+html body .finance-overview-page .finance-alert-warning > span {
+  background: var(--ios-orange);
+}
+
+html body .finance-overview-page .finance-alert-danger > span {
+  background: var(--ios-red);
+}
+
+html body .finance-overview-page .finance-alert strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html body .finance-overview-page .finance-alert p {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html body .finance-overview-page .finance-alert a {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+html body .finance-overview-page .finance-alert a:hover {
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .finance-overview-page .finance-clear-state {
+  min-height: 160px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .finance-overview-page .finance-clear-state strong {
+  color: var(--ios-label);
+}
+
+html body .finance-overview-page .finance-quick-grid {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .finance-overview-page .finance-quick-link {
+  min-height: 60px;
+  grid-template-columns: 36px minmax(0, 1fr) 18px;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--ios-separator);
+  border-radius: 0;
+  color: var(--ios-label);
+  background: transparent;
+}
+
+html body .finance-overview-page .finance-quick-link:last-child {
+  border-bottom: 0;
+}
+
+html body .finance-overview-page .finance-quick-link:hover {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+html body .finance-overview-page .finance-quick-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .finance-overview-page .finance-quick-link strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html body .finance-overview-page .finance-quick-link small {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+}
+
+html body .finance-overview-page .finance-empty-banner {
+  padding: 13px 15px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .finance-overview-page .finance-empty-banner strong {
+  color: var(--ios-label);
+}
+
+/* FinOps and provider costs */
+
+html body .provider-costs-page .finops-tabs {
+  margin: 0;
+}
+
+html body .provider-costs-page .finops-filter-panel {
+  grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) minmax(140px, 0.7fr) auto;
+  align-items: end;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .provider-costs-page .finops-filter-panel label,
+html body .provider-costs-page .finops-rule-form label {
+  gap: 6px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .provider-costs-page .finops-filter-panel input,
+html body .provider-costs-page .finops-filter-panel select,
+html body .provider-costs-page .finops-rule-form input,
+html body .provider-costs-page .finops-rule-form select,
+html body .provider-costs-page .finops-rule-form textarea,
+html body .provider-costs-page .finops-table-tools select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .provider-costs-page .finops-filter-panel .ghost-button {
+  min-height: 42px;
+}
+
+html body .provider-costs-page .finops-currency-notice {
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 26%, transparent);
+  border-radius: 14px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html body .provider-costs-page .finops-currency-notice strong {
+  color: inherit;
+}
+
+html body .provider-costs-page .finops-kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+html body .provider-costs-page .finops-kpi {
+  min-width: 0;
+  min-height: 132px;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 9%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .provider-costs-page .finops-kpi::after {
+  right: -30px;
+  bottom: -44px;
+  width: 120px;
+  height: 120px;
+  background: color-mix(in srgb, var(--ios-accent) 8%, transparent);
+}
+
+html body .provider-costs-page .finops-kpi-danger {
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-red) 10%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+}
+
+html body .provider-costs-page .finops-kpi-danger::after {
+  background: color-mix(in srgb, var(--ios-red) 9%, transparent);
+}
+
+html body .provider-costs-page .finops-kpi span,
+html body .provider-costs-page .finops-kpi small {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .provider-costs-page .finops-kpi strong {
+  color: var(--ios-label);
+  font-size: clamp(22px, 2.1vw, 29px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+html body .provider-costs-page .finops-kpi-danger strong {
+  color: var(--ios-danger-text);
+}
+
+html body .provider-costs-page .finops-modality-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+html body .provider-costs-page .finops-modality-grid article {
+  min-width: 0;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-modality-grid article > span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .provider-costs-page .finops-modality-grid article strong {
+  color: var(--ios-label);
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+html body .provider-costs-page .finops-modality-grid article small {
+  color: var(--ios-tertiary-label);
+  font-size: 11px;
+}
+
+html body .provider-costs-page .finops-section-head {
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+html body .provider-costs-page .finops-section-head h2,
+html body .provider-costs-page .finops-breakdown-grid h2 {
+  margin: 0 0 4px;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .provider-costs-page .finops-section-head p {
+  margin: 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .provider-costs-page .finops-unit-chip,
+html body .provider-costs-page .finops-coverage-chip,
+html body .provider-costs-page .finops-alert-chip {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ios-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .provider-costs-page .finops-unit-chip {
+  border-color: color-mix(in srgb, var(--ios-accent) 20%, transparent);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .provider-costs-page .finops-coverage-chip {
+  border-color: color-mix(in srgb, var(--ios-green) 24%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+}
+
+html body .provider-costs-page .finops-coverage-chip.finops-coverage-muted {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-alert-chip {
+  border-color: color-mix(in srgb, var(--ios-red) 24%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 11%, transparent);
+}
+
+html body .provider-costs-page .finops-trend-bars {
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .provider-costs-page .finops-trend-total {
+  background: var(--ios-accent);
+}
+
+html body .provider-costs-page .finops-trend-failed {
+  background: var(--ios-red);
+}
+
+html body .provider-costs-page .finops-trend-column small,
+html body .provider-costs-page .finops-chart-legend {
+  color: var(--ios-secondary-label);
+}
+
+html body .provider-costs-page .finops-chart-legend i {
+  background: var(--ios-accent);
+}
+
+html body .provider-costs-page .finops-chart-legend i.failed {
+  background: var(--ios-red);
+}
+
+html body .provider-costs-page .finops-distribution-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+html body .provider-costs-page .finops-distribution-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-distribution-head h3 {
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+html body .provider-costs-page .finops-distribution-head span,
+html body .provider-costs-page .finops-distribution-row small {
+  color: var(--ios-secondary-label);
+}
+
+html body .provider-costs-page .finops-stack-bar,
+html body .provider-costs-page .finops-share-track {
+  background: var(--ios-fill-strong);
+}
+
+html body .provider-costs-page .finops-share-track i {
+  background: var(--ios-accent);
+}
+
+html body .provider-costs-page .finops-distribution-label {
+  color: var(--ios-label);
+}
+
+html body .provider-costs-page .finops-tone-0 {
+  background: var(--ios-blue);
+}
+
+html body .provider-costs-page .finops-tone-1 {
+  background: var(--ios-green);
+}
+
+html body .provider-costs-page .finops-tone-2 {
+  background: var(--ios-orange);
+}
+
+html body .provider-costs-page .finops-tone-3 {
+  background: var(--ios-purple);
+}
+
+html body .provider-costs-page .finops-tone-4 {
+  background: var(--ios-red);
+}
+
+html body .provider-costs-page .finops-tone-5 {
+  background: var(--ios-secondary-label);
+}
+
+html body .provider-costs-page .finops-ranking-grid,
+html body .provider-costs-page .finops-breakdown-grid {
+  gap: 16px;
+}
+
+html body .provider-costs-page .finops-ranking-panel,
+html body .provider-costs-page .finops-model-detail-panel,
+html body .provider-costs-page .finops-chart-panel,
+html body .provider-costs-page .finops-distribution-panel {
+  margin: 0;
+}
+
+html body .provider-costs-page .finops-table-scroll,
+html body .provider-costs-page .table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .provider-costs-page .finops-table-scroll table,
+html body .provider-costs-page .table-wrap table {
+  color: var(--ios-label);
+}
+
+html body .provider-costs-page .finops-table-scroll th,
+html body .provider-costs-page .table-wrap th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html body .provider-costs-page .finops-table-scroll td,
+html body .provider-costs-page .table-wrap td {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+html body .provider-costs-page .finops-table-scroll tbody tr:last-child td,
+html body .provider-costs-page .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .provider-costs-page .finops-table-scroll tbody tr:hover,
+html body .provider-costs-page .table-wrap tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+}
+
+html body .provider-costs-page .finops-unattributed-row td {
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-subline,
+html body .provider-costs-page .finops-muted {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+}
+
+html body .provider-costs-page .finops-danger-text {
+  color: var(--ios-danger-text);
+  font-weight: 600;
+}
+
+html body .provider-costs-page .finops-status {
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--ios-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .provider-costs-page .finops-status-draft {
+  border-color: color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+}
+
+html body .provider-costs-page .finops-status-active {
+  border-color: color-mix(in srgb, var(--ios-green) 24%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+}
+
+html body .provider-costs-page .finops-status-retired {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-status-rejected {
+  border-color: color-mix(in srgb, var(--ios-red) 24%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 11%, transparent);
+}
+
+html body .provider-costs-page .finops-rule-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-rule-form textarea {
+  padding: 10px 12px;
+}
+
+html body .provider-costs-page .finops-form-actions,
+html body .provider-costs-page .finops-row-actions,
+html body .provider-costs-page .finops-table-tools {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .provider-costs-page .finops-table-tools {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+html body .provider-costs-page .finops-table-tools label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .provider-costs-page .finops-disabled-state {
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background: var(--ios-fill);
+}
+
+html body .provider-costs-page .finops-disabled-state svg {
+  color: var(--ios-accent);
+}
+
+html body .provider-costs-page .finops-disabled-state h2 {
+  color: var(--ios-label);
+  font-size: 17px;
+}
+
+html body .provider-costs-page .finops-disabled-state p {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Pricing studio */
+
+html body .pricing-page .pricing-plan-section,
+html body .pricing-page .pricing-matrix-panel,
+html body .pricing-page .recharge-packages-section {
+  margin: 0;
+  padding: 20px;
+  border-radius: 24px;
+}
+
+html body .pricing-page .pricing-plan-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+html body .pricing-page .pricing-plan-card {
+  min-width: 0;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .pricing-page .pricing-plan-card:hover,
+html body .pricing-page .pricing-plan-card:focus-visible {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  box-shadow: var(--ios-shadow-sm);
+  transform: translateY(-1px);
+}
+
+html body .pricing-page .pricing-plan-card.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 44%, var(--ios-separator));
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--ios-accent) 8%, var(--ios-card)),
+      var(--ios-card)
+    );
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 12%, transparent);
+}
+
+html body .pricing-page .pricing-plan-card:active {
+  transform: scale(0.985);
+}
+
+html body .pricing-page .pricing-plan-card-top strong {
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+html body .pricing-page .pricing-plan-card-top small,
+html body .pricing-page .pricing-plan-prices small,
+html body .pricing-page .pricing-plan-meta span {
+  color: var(--ios-secondary-label);
+}
+
+html body .pricing-page .pricing-plan-prices strong {
+  color: var(--ios-label);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+html body .pricing-page .pricing-plan-meta {
+  gap: 8px;
+  padding-top: 12px;
+  border-top-color: var(--ios-separator);
+}
+
+html body .pricing-page .pricing-plan-meta span {
+  padding: 3px 8px;
+  border-radius: var(--ios-radius-pill);
+  background: var(--ios-fill);
+  font-size: 11px;
+}
+
+html body .pricing-page .pricing-workbench-grid {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  margin: 0;
+}
+
+html body .pricing-page .pricing-feature-search {
+  width: min(260px, 100%);
+}
+
+html body .pricing-page .pricing-feature-search input {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .pricing-page .pricing-matrix-wrap {
+  max-width: 100%;
+  margin: 0;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .pricing-page .pricing-matrix-table {
+  min-width: 920px;
+  color: var(--ios-label);
+}
+
+html body .pricing-page .pricing-matrix-table th {
+  height: 42px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .pricing-page .pricing-matrix-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ios-separator);
+  vertical-align: middle;
+}
+
+html body .pricing-page .pricing-matrix-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .pricing-page .pricing-matrix-table tr.is-dirty {
+  background: color-mix(in srgb, var(--ios-orange) 7%, var(--ios-card));
+}
+
+html body .pricing-page .pricing-matrix-table input,
+html body .pricing-page .pricing-matrix-table textarea {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: none;
+}
+
+html body .pricing-page .pricing-matrix-table input {
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+html body .pricing-page .pricing-matrix-table textarea {
+  padding: 9px 10px;
+}
+
+html body .pricing-page .pricing-matrix-table input.is-invalid {
+  border-color: color-mix(in srgb, var(--ios-red) 58%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-red) 8%, var(--ios-card));
+}
+
+html body .pricing-page .pricing-matrix-table input:disabled,
+html body .pricing-page .pricing-matrix-table textarea:disabled {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .pricing-page .pricing-feature-name strong,
+html body .pricing-page .pricing-quota-cell strong {
+  color: var(--ios-label);
+  font-weight: 600;
+}
+
+html body .pricing-page .pricing-feature-name small,
+html body .pricing-page .pricing-quota-cell small {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+}
+
+html body .pricing-page .pricing-workbench-grid > .pre-save-checklist {
+  top: 84px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .pricing-page .recharge-package-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+html body .pricing-page .recharge-package-card {
+  min-width: 0;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .pricing-page .recharge-package-card.is-enabled {
+  border-color: color-mix(in srgb, var(--ios-accent) 28%, var(--ios-separator));
+}
+
+html body .pricing-page .recharge-package-card header > div > span {
+  color: var(--ios-accent);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+html body .pricing-page .recharge-package-card header strong {
+  color: var(--ios-label);
+  font-weight: 650;
+}
+
+html body .pricing-page .recharge-package-points {
+  gap: 8px;
+  padding: 13px;
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .pricing-page .recharge-package-points strong {
+  color: var(--ios-label);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .pricing-page .recharge-package-points span,
+html body .pricing-page .recharge-package-card dt,
+html body .pricing-page .recharge-package-card > p {
+  color: var(--ios-secondary-label);
+}
+
+html body .pricing-page .recharge-package-card dd {
+  color: var(--ios-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .pricing-page .plan-pricing-annual-note,
+html body .pricing-page .recharge-preview {
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .pricing-page .plan-pricing-annual-note strong,
+html body .pricing-page .recharge-preview strong {
+  color: var(--ios-label);
+}
+
+html body .pricing-page .recharge-preview {
+  border-color: color-mix(in srgb, var(--ios-accent) 24%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+}
+
+/* Wallets */
+
+html body .wallets-page .wallet-kpi-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+html body .wallets-page .wallet-kpi-card {
+  min-width: 0;
+  min-height: 112px;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 8%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .wallets-page .wallet-kpi-warning {
+  border-color: color-mix(in srgb, var(--ios-orange) 26%, var(--ios-separator));
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-orange) 11%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+}
+
+html body .wallets-page .wallet-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .wallets-page .wallet-kpi-warning .wallet-kpi-icon {
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+}
+
+html body .wallets-page .wallet-kpi-card > div > span,
+html body .wallets-page .wallet-kpi-card small {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .wallets-page .wallet-kpi-card strong {
+  color: var(--ios-label);
+  font-size: clamp(24px, 2.6vw, 31px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+html body .wallets-page .wallet-list-panel {
+  padding: 20px;
+}
+
+html body .wallets-page .wallet-list-heading {
+  margin: 2px 0 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+}
+
+html body .wallets-page .wallet-list-heading h2 {
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .wallets-page .wallet-list-heading p {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .wallets-page .wallet-table {
+  color: var(--ios-label);
+}
+
+html body .wallets-page .wallet-table th {
+  height: 42px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .wallets-page .wallet-table td {
+  height: 54px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ios-separator);
+  font-size: 13px;
+}
+
+html body .wallets-page .wallet-table tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+}
+
+html body .wallets-page .wallet-tenant-cell strong,
+html body .wallets-page .wallet-transaction-time strong,
+html body .wallets-page .wallet-transaction-note strong,
+html body .wallets-page .wallet-balance-breakdown strong {
+  color: var(--ios-label);
+  font-weight: 600;
+}
+
+html body .wallets-page .wallet-tenant-cell small,
+html body .wallets-page .wallet-transaction-time span,
+html body .wallets-page .wallet-transaction-note small,
+html body .wallets-page .wallet-balance-breakdown small {
+  color: var(--ios-secondary-label);
+}
+
+html body .wallets-page .wallet-points-delta {
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+html body .wallets-page .wallet-points-delta.is-positive {
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+}
+
+html body .wallets-page .wallet-points-delta.is-negative {
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+}
+
+html body .wallets-page .wallet-drawer-body {
+  gap: 18px;
+  padding: 20px;
+}
+
+html body .wallets-page .wallet-balance-card {
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 24%, var(--ios-separator));
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 13%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+}
+
+html body .wallets-page .wallet-balance-card.is-low {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-orange) 14%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+}
+
+html body .wallets-page .wallet-balance-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #ffffff;
+  background: var(--ios-accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ios-accent) 24%, transparent);
+}
+
+html body .wallets-page .wallet-balance-card.is-low .wallet-balance-icon {
+  background: var(--ios-orange);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ios-orange) 24%, transparent);
+}
+
+html body .wallets-page .wallet-balance-card > div:nth-child(2) > span,
+html body .wallets-page .wallet-balance-card small {
+  color: var(--ios-secondary-label);
+}
+
+html body .wallets-page .wallet-balance-card > div:nth-child(2) > strong {
+  color: var(--ios-label);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+html body .wallets-page .wallet-adjustment-panel,
+html body .wallets-page .wallet-ledger-panel {
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .wallets-page .wallet-adjustment-panel .panel-heading h3,
+html body .wallets-page .wallet-ledger-panel .panel-heading h3 {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .wallets-page .wallet-adjustment-panel .panel-heading p,
+html body .wallets-page .wallet-ledger-panel .panel-heading p {
+  color: var(--ios-secondary-label);
+}
+
+html body .wallets-page .wallet-adjustment-form > label,
+html body .wallets-page .wallet-adjustment-form legend,
+html body .wallets-page .wallet-adjustment-form .form-grid > label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .wallets-page .wallet-adjustment-form input,
+html body .wallets-page .wallet-adjustment-form textarea {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: none;
+}
+
+html body .wallets-page .wallet-adjustment-form textarea {
+  padding: 10px 12px;
+}
+
+html body .wallets-page .direction-option {
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+}
+
+html body .wallets-page .direction-option.active {
+  border-color: color-mix(in srgb, var(--ios-accent) 40%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-accent) 11%, transparent);
+}
+
+html body .wallets-page .direction-option small,
+html body .wallets-page .wallet-projected-balance span,
+html body .wallets-page .wallet-adjustment-actions > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .wallets-page .wallet-projected-balance {
+  border: 1px dashed var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .wallets-page .wallet-projected-balance strong {
+  color: var(--ios-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .wallets-page .wallet-transactions-table {
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Orders and subscriptions */
+
+html body .orders-page .orders-workbench,
+html body .subscriptions-page .orders-workbench {
+  padding: 20px;
+}
+
+html body .orders-page .orders-list-heading,
+html body .subscriptions-page .orders-list-heading {
+  margin: 0 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .orders-page .orders-list-heading strong,
+html body .subscriptions-page .orders-list-heading strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .orders-page .orders-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .orders-page .orders-table {
+  color: var(--ios-label);
+}
+
+html body .orders-page .orders-table th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .orders-page .orders-table td {
+  height: 56px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .orders-page .orders-table tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+}
+
+html body .orders-page .order-primary-cell strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html body .orders-page .order-primary-cell small {
+  color: var(--ios-tertiary-label);
+  font-size: 10px;
+}
+
+html body .orders-page .order-detail-link {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 20%, var(--ios-separator));
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .orders-page .order-detail-link:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-accent) 17%, var(--ios-card));
+}
+
+html body .orders-page .order-detail-body {
+  gap: 18px;
+  padding: 20px;
+}
+
+html body .orders-page .order-detail-hero {
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  border-radius: 22px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      20rem 12rem at 100% 0%,
+      rgba(255, 255, 255, 0.16),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--ios-accent) 82%, #000000),
+      color-mix(in srgb, var(--ios-accent) 68%, #000000)
+    );
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--ios-accent) 24%, transparent);
+}
+
+html body .orders-page .order-detail-eyebrow {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html body .orders-page .order-detail-section {
+  padding-top: 16px;
+  border-top-color: var(--ios-separator);
+}
+
+html body .orders-page .order-detail-section-title h3 {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .orders-page .order-detail-section-title span {
+  color: var(--ios-secondary-label);
+}
+
+html body .orders-page .order-transaction-card {
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+  box-shadow: none;
+}
+
+html body .orders-page .order-transaction-card dt,
+html body .orders-page .order-timeline p,
+html body .orders-page .order-timeline time {
+  color: var(--ios-secondary-label);
+}
+
+html body .orders-page .order-transaction-card dd,
+html body .orders-page .order-timeline strong {
+  color: var(--ios-label);
+}
+
+html body .orders-page .order-timeline li {
+  border-color: var(--ios-separator);
+}
+
+html body .orders-page .order-timeline li:not(:last-child)::before {
+  background: var(--ios-separator);
+}
+
+html body .orders-page .order-timeline li > span {
+  border-color: var(--ios-card);
+  background: var(--ios-accent);
+}
+
+html body .orders-page .order-refund-form,
+html body .subscriptions-page .subscription-renew-form {
+  gap: 12px;
+}
+
+html body .orders-page .order-refund-form input,
+html body .orders-page .order-refund-form textarea,
+html body .subscriptions-page .subscription-renew-form select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .orders-page .order-refund-form textarea {
+  padding: 10px 12px;
+}
+
+html body .orders-page .order-refund-warning,
+html body .orders-page .payment-form-warning {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  border-radius: 14px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 11%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .orders-page .order-refund-complete {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-green) 24%, transparent);
+  border-radius: 14px;
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 11%, transparent);
+  font-size: 13px;
+}
+
+html body .subscriptions-page .subscriptions-table {
+  min-width: 920px;
+  color: var(--ios-label);
+}
+
+html body .subscriptions-page .subscriptions-table th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .subscriptions-page .subscriptions-table td {
+  height: 56px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  font-size: 13px;
+}
+
+html body .subscriptions-page .subscription-expiring-row {
+  background: color-mix(in srgb, var(--ios-orange) 7%, var(--ios-card));
+}
+
+html body .subscriptions-page .subscription-period small {
+  color: var(--ios-secondary-label);
+}
+
+html body .subscriptions-page .subscription-period em {
+  padding: 3px 8px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+html body .subscriptions-page .subscription-drawer-body {
+  gap: 16px;
+  padding: 20px;
+}
+
+html body .subscriptions-page .subscription-hero {
+  gap: 10px;
+}
+
+html body .subscriptions-page .subscription-hero > div {
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .subscriptions-page .subscription-hero span,
+html body .subscriptions-page .subscription-kv dt {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .subscriptions-page .subscription-hero strong {
+  color: var(--ios-label);
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .subscriptions-page .subscription-kv dd {
+  color: var(--ios-label);
+  font-weight: 550;
+}
+
+html body .subscriptions-page .subscription-toggle {
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .subscriptions-page .subscription-toggle small {
+  color: var(--ios-secondary-label);
+}
+
+html body .subscriptions-page .subscription-renew-preview {
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .subscriptions-page .subscription-section {
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+/* Payment channels */
+
+html body .payment-channels-page .payment-channel-workbench {
+  gap: 16px;
+  padding: 20px;
+}
+
+html body .payment-channels-page .payment-channel-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+html body .payment-channels-page .payment-channel-card {
+  min-width: 0;
+  min-height: 310px;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .payment-channels-page .payment-channel-card:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 28%, var(--ios-separator));
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .payment-channels-page .payment-channel-card.is-enabled {
+  border-color: color-mix(in srgb, var(--ios-accent) 28%, var(--ios-separator));
+}
+
+html body .payment-channels-page .payment-channel-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .payment-channels-page .payment-channel-title strong {
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+html body .payment-channels-page .payment-channel-title span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .payment-channels-page .payment-channel-status-row {
+  gap: 7px;
+}
+
+html body .payment-channels-page .payment-channel-status-row > span,
+html body .payment-channels-page .payment-status-good,
+html body .payment-channels-page .payment-status-warn {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--ios-radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .payment-channels-page .payment-status-good {
+  border-color: color-mix(in srgb, var(--ios-green) 24%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+}
+
+html body .payment-channels-page .payment-status-warn {
+  border-color: color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+}
+
+html body .payment-channels-page .payment-missing-list {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  border-radius: 14px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .payment-channels-page .payment-webhook-box {
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .payment-channels-page .payment-webhook-box code {
+  color: var(--ios-secondary-label);
+}
+
+html body .payment-channels-page .payment-check-result > span {
+  color: var(--ios-tertiary-label);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+html body .payment-channels-page .payment-check-result strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html body .payment-channels-page .payment-check-result small {
+  color: var(--ios-secondary-label);
+}
+
+html body .payment-channels-page .payment-channel-card > footer {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top-color: var(--ios-separator);
+}
+
+html body .payment-channels-page .payment-channel-card > footer button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+html body .payment-channels-page .payment-channel-empty {
+  min-height: 260px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .payment-channels-page .payment-channel-form {
+  gap: 16px;
+  padding: 0 20px 24px;
+}
+
+html body .payment-channels-page .payment-form-section,
+html body .payment-channels-page .subscription-section {
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .payment-channels-page .payment-form-section h3,
+html body .payment-channels-page .subscription-section h3 {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .payment-channels-page .payment-form-grid label,
+html body .payment-channels-page .payment-config-editor,
+html body .payment-channels-page .order-refund-form > label,
+html body .payment-channels-page .subscription-renew-form > label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .payment-channels-page .payment-form-grid input,
+html body .payment-channels-page .payment-form-grid select,
+html body .payment-channels-page .payment-config-editor textarea {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .payment-channels-page .payment-config-editor textarea {
+  padding: 10px 12px;
+}
+
+html body .payment-channels-page .payment-form-grid small,
+html body .payment-channels-page .payment-form-hint {
+  color: var(--ios-secondary-label);
+  line-height: 1.5;
+}
+
+html body .payment-channels-page .payment-inline-check,
+html body .payment-channels-page .payment-danger-check {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .payment-channels-page .payment-danger-check {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 24%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-red) 8%, var(--ios-card));
+}
+
+html body .payment-channels-page .payment-drawer-actions,
+html body .orders-page .order-refund-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .payment-channels-page .payment-permission-note {
+  color: var(--ios-danger-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  html body .finance-overview-page .finance-kpi-grid,
+  html body .provider-costs-page .finops-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .provider-costs-page .finops-modality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .finance-overview-page .finance-content-grid,
+  html body .pricing-page .pricing-workbench-grid,
+  html body .provider-costs-page .finops-distribution-grid,
+  html body .provider-costs-page .finops-ranking-grid,
+  html body .provider-costs-page .finops-breakdown-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .pricing-page .pricing-workbench-grid > .pre-save-checklist {
+    position: static;
+  }
+
+  html body .provider-costs-page .finops-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  html body .wallets-page .wallet-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .provider-costs-page .finops-rule-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  html body .wallets-page .wallet-table,
+  html body .wallets-page .wallet-transactions-table {
+    min-width: 0;
+  }
+
+  html body .wallets-page .wallet-table thead,
+  html body .wallets-page .wallet-transactions-table thead {
+    display: none;
+  }
+
+  html body .wallets-page .wallet-table tbody,
+  html body .wallets-page .wallet-transactions-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  html body .wallets-page .wallet-table tr,
+  html body .wallets-page .wallet-transactions-table tr {
+    display: grid;
+    padding: 12px;
+    border: 1px solid var(--ios-separator);
+    border-radius: 16px;
+    background: var(--ios-card);
+  }
+
+  html body .wallets-page .wallet-table td,
+  html body .wallets-page .wallet-transactions-table td {
+    display: grid;
+    height: auto;
+    grid-template-columns: minmax(95px, 0.42fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border: 0;
+  }
+
+  html body .wallets-page .wallet-table td::before,
+  html body .wallets-page .wallet-transactions-table td::before {
+    color: var(--ios-secondary-label);
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 760px) {
+  html body .payment-channels-page .payment-channel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .payment-channels-page .payment-form-grid,
+  html body .orders-page .order-refund-form,
+  html body .subscriptions-page .subscription-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .payment-channels-page .payment-form-wide,
+  html body .payment-channels-page .payment-config-editor,
+  html body .orders-page .order-refund-reason {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  html body .finance-page {
+    gap: 14px;
+  }
+
+  html body .finance-page .panel,
+  html body .pricing-page .pricing-plan-section,
+  html body .pricing-page .pricing-matrix-panel,
+  html body .pricing-page .recharge-packages-section,
+  html body .wallets-page .wallet-list-panel,
+  html body .orders-page .orders-workbench,
+  html body .subscriptions-page .orders-workbench,
+  html body .payment-channels-page .payment-channel-workbench {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  html body .finance-page > .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  html body .finance-page .finance-period-switch,
+  html body .finance-page .finops-period-switch,
+  html body .finance-page .finops-tabs {
+    width: 100%;
+  }
+
+  html body .finance-page .finance-period-switch button,
+  html body .finance-page .finops-period-switch button,
+  html body .finance-page .finops-tabs button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+  }
+
+  html body .finance-page .filter-bar,
+  html body .provider-costs-page .finops-filter-panel,
+  html body .provider-costs-page .finops-rule-form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  html body .finance-page .filter-actions {
+    width: 100%;
+    min-height: 0;
+  }
+
+  html body .finance-page .filter-actions .primary-button,
+  html body .finance-page .filter-actions .ghost-button,
+  html body .provider-costs-page .finops-filter-panel .ghost-button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .finance-page .finance-period-switch button,
+  html body .finance-page .finops-tabs button,
+  html body .finance-page .list-pagination select,
+  html body .finance-page .list-pagination .ghost-button,
+  html body .finance-page .pagination-bar button,
+  html body .orders-page .order-detail-link,
+  html body .payment-channels-page .payment-channel-card > footer button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .finance-overview-page .finance-kpi-grid,
+  html body .provider-costs-page .finops-kpi-grid,
+  html body .provider-costs-page .finops-modality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html body .finance-overview-page .finance-kpi-card,
+  html body .provider-costs-page .finops-kpi {
+    min-height: 116px;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .finance-overview-page .finance-kpi-head {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  html body .finance-overview-page .finance-kpi-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+
+  html body .finance-overview-page .finance-kpi-head small {
+    display: none;
+  }
+
+  html body .finance-overview-page .finance-kpi-card > strong,
+  html body .provider-costs-page .finops-kpi strong {
+    font-size: clamp(19px, 5vw, 24px);
+  }
+
+  html body .finance-overview-page .finance-kpi-card p,
+  html body .provider-costs-page .finops-kpi small {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  html body .provider-costs-page .finops-modality-grid article {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  html body .provider-costs-page .finops-section-head,
+  html body .provider-costs-page .finops-table-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .provider-costs-page .finops-unit-chip,
+  html body .provider-costs-page .finops-coverage-chip,
+  html body .provider-costs-page .finops-alert-chip {
+    align-self: flex-start;
+  }
+
+  html body .provider-costs-page .finops-trend-bars {
+    height: 180px;
+  }
+
+  html body .pricing-page .pricing-plan-grid,
+  html body .pricing-page .recharge-package-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .pricing-page .pricing-plan-section .panel-heading,
+  html body .pricing-page .pricing-matrix-panel .panel-heading,
+  html body .pricing-page .recharge-packages-section .panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .pricing-page .pricing-feature-search {
+    width: 100%;
+  }
+
+  html body .wallets-page .wallet-drawer-body,
+  html body .orders-page .order-detail-body,
+  html body .subscriptions-page .subscription-drawer-body,
+  html body .payment-channels-page .payment-channel-form {
+    padding: 14px;
+  }
+
+  html body .wallets-page .wallet-balance-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .wallets-page .wallet-balance-card > .status-badge {
+    grid-column: 2;
+    width: max-content;
+  }
+
+  html body .wallets-page .wallet-balance-card > .icon-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  html body .wallets-page .wallet-adjustment-form fieldset,
+  html body .wallets-page .form-grid.two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .wallets-page .wallet-adjustment-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .wallets-page .wallet-adjustment-actions .primary-button {
+    justify-content: center;
+  }
+
+  html body .orders-page .orders-list-heading,
+  html body .subscriptions-page .orders-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  html body .orders-page .order-detail-hero {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  html body .subscriptions-page .subscription-kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  html body .subscriptions-page .subscription-kv dt:not(:first-child) {
+    margin-top: 7px;
+  }
+
+  html body .orders-page .order-refund-entry {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .payment-channels-page .payment-channel-card {
+    min-height: 0;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  html body .payment-channels-page .payment-channel-card > footer {
+    justify-content: flex-start;
+  }
+
+  html body .payment-channels-page .payment-channel-card > footer button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  html body .finance-page .list-pagination {
+    justify-content: flex-start;
+  }
+
+  html body .finance-page .list-pagination > span {
+    width: 100%;
+  }
+
+  html body .finance-page .pagination-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .finance-page .pagination-bar > div {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .finance-overview-page .finance-kpi-grid,
+  html body .provider-costs-page .finops-kpi-grid,
+  html body .provider-costs-page .finops-modality-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .finance-overview-page .finance-kpi-head {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+  }
+
+  html body .finance-overview-page .finance-kpi-head small {
+    display: inline-flex;
+  }
+}

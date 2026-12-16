@@ -1,0 +1,543 @@
+/*
+ * Developer center iOS visual layer.
+ *
+ * Keeps API key, webhook, delivery, scope selection and one-time secret
+ * interactions intact while aligning cards, sheets, code blocks and status
+ * feedback with the shared iOS tokens.
+ */
+
+/* Page shell and segmented navigation */
+
+html body .developer-tabs {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  margin: 0 0 18px;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+  scrollbar-width: thin;
+}
+
+html body .developer-tabs button {
+  min-height: 36px;
+  gap: 7px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .developer-tabs button:hover {
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 56%, transparent);
+}
+
+html body .developer-tabs button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .developer-tabs button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+html body .developer-workbench {
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-lg);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .developer-workbench .panel-heading p {
+  margin-top: 3px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .developer-workbench .filter-bar {
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .developer-workbench .filter-bar label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .developer-workbench .filter-bar input,
+html body .developer-workbench .filter-bar select {
+  min-height: 40px;
+  border-radius: 11px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+html body .developer-workbench .table-wrap {
+  max-width: 100%;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .developer-workbench .table-wrap th {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .developer-workbench .table-wrap td {
+  border-bottom-color: var(--ios-separator);
+  color: var(--ios-label);
+}
+
+html body .developer-workbench .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .developer-workbench .data-table-toolbar {
+  padding: 0;
+}
+
+/* Notices, chips and row actions */
+
+html body .developer-context-notice,
+html body .developer-secret-warning {
+  gap: 11px;
+  margin-bottom: 0;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 16px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+  line-height: 1.55;
+}
+
+html body .developer-context-notice svg,
+html body .developer-secret-warning > svg {
+  flex: 0 0 auto;
+  color: var(--ios-warning-text);
+}
+
+html body .developer-secret-warning strong {
+  color: var(--ios-label);
+}
+
+html body .developer-secret-warning p {
+  color: var(--ios-secondary-label);
+}
+
+html body .developer-secret-warning code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .developer-chip-list,
+html body .developer-row-actions {
+  gap: 6px;
+}
+
+html body .developer-row-actions {
+  min-width: 0;
+}
+
+html body .developer-chip,
+html body .developer-choice-card code {
+  padding: 3px 8px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+html body .developer-row-button {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+html body .developer-delivery-toolbar {
+  grid-template-columns: minmax(0, 620px);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .developer-delivery-toolbar .field {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .developer-delivery-toolbar .field select {
+  min-height: 42px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+/* Sheets and shared drawer stacks */
+
+html body .drawer-panel.developer-sheet {
+  width: min(580px, 100vw);
+}
+
+html body .drawer-panel.developer-sheet.drawer-panel-wide {
+  width: min(780px, 100vw);
+}
+
+html body .developer-form-stack,
+html body .developer-detail-stack {
+  gap: 18px;
+  padding: 20px 22px 28px;
+  background: var(--ios-card);
+}
+
+html body .developer-form-stack .field,
+html body .developer-delivery-toolbar .field {
+  gap: 7px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .developer-form-stack .field input,
+html body .developer-form-stack .field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: none;
+}
+
+html body .developer-form-stack .field input:focus,
+html body .developer-form-stack .field select:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 72%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 13%, transparent);
+}
+
+html body .developer-form-stack .field small,
+html body .developer-field-help {
+  color: var(--ios-secondary-label);
+  font-weight: 450;
+  line-height: 1.5;
+}
+
+html body .developer-form-grid {
+  gap: 14px;
+}
+
+html body .developer-check-fieldset {
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .developer-check-fieldset legend {
+  padding: 0 6px;
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html body .developer-choice-grid {
+  gap: 10px;
+}
+
+html body .developer-choice-card {
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .developer-choice-card:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+html body .developer-choice-card:active {
+  transform: scale(0.99);
+}
+
+html body .developer-choice-card:has(input:checked) {
+  border-color: color-mix(in srgb, var(--ios-accent) 54%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-accent) 10%, transparent);
+}
+
+html body .developer-choice-card:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+html body .developer-choice-card input {
+  width: 17px;
+  min-width: 17px;
+  height: 17px;
+  accent-color: var(--ios-accent);
+}
+
+html body .developer-choice-card strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .developer-choice-card small {
+  color: var(--ios-secondary-label);
+  line-height: 1.5;
+}
+
+html body .developer-inline-check {
+  gap: 8px;
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+}
+
+html body .developer-inline-check input {
+  accent-color: var(--ios-accent);
+}
+
+html body .developer-event-groups {
+  gap: 18px;
+}
+
+html body .developer-event-groups h3 {
+  margin-bottom: 9px;
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+html body .developer-secret-value {
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .developer-secret-value > svg {
+  flex: 0 0 auto;
+  color: var(--ios-accent);
+}
+
+html body .developer-secret-value code {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+html body .developer-inline-error {
+  color: var(--ios-danger-text);
+}
+
+html body .developer-form-stack .drawer-actions,
+html body .developer-detail-stack .drawer-actions {
+  padding-top: 14px;
+  border-top: 1px solid var(--ios-separator);
+}
+
+/* Delivery detail */
+
+html body .developer-detail-summary {
+  gap: 10px;
+}
+
+html body .developer-detail-summary > div {
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .developer-detail-summary span {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .developer-detail-summary strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .developer-detail-stack section {
+  gap: 10px;
+}
+
+html body .developer-detail-stack h3 {
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html body .developer-code-block {
+  max-height: 320px;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html body .developer-response-block {
+  min-height: 72px;
+  background: var(--ios-card);
+}
+
+/* Touch targets, focus and compact layouts */
+
+@media (max-width: 920px), (pointer: coarse) {
+  html body .developer-tabs button,
+  html body .developer-row-button,
+  html body .developer-workbench .filter-bar button,
+  html body .developer-form-stack .drawer-actions button,
+  html body .developer-detail-stack .drawer-actions button,
+  html body .developer-choice-card {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .developer-workbench .filter-bar input,
+  html body .developer-workbench .filter-bar select,
+  html body .developer-delivery-toolbar .field select {
+    min-height: var(--ios-touch-target);
+  }
+}
+
+@media (max-width: 760px) {
+  html body .developer-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  html body .developer-tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+
+  html body .developer-workbench {
+    gap: 14px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .developer-form-stack,
+  html body .developer-detail-stack {
+    padding: 16px;
+  }
+
+  html body .developer-check-fieldset {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  html body .developer-form-stack .drawer-actions,
+  html body .developer-detail-stack .drawer-actions {
+    flex-direction: column-reverse;
+  }
+
+  html body .developer-form-stack .drawer-actions button,
+  html body .developer-detail-stack .drawer-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .developer-tabs button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  html body .developer-workbench .filter-bar {
+    padding: 10px;
+  }
+
+  html body .developer-secret-value {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  html body .developer-secret-value code {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .developer-tabs button,
+  html body .developer-choice-card {
+    transition: none;
+  }
+
+  html body .developer-choice-card:active {
+    transform: none;
+  }
+}

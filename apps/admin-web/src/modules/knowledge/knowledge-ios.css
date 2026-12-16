@@ -1,0 +1,1378 @@
+/*
+ * Knowledge, RAG and public knowledge workbench iOS visual layer.
+ *
+ * Loaded after the legacy page styles. Layout, selectors and API-backed state
+ * stay in the feature components; this file only aligns surfaces, controls,
+ * code blocks, sheets and feedback with the shared iOS design tokens.
+ */
+
+/* Shared workbench surfaces and segmented tabs */
+
+html body .knowledge-files-panel,
+html body .knowledge-assets-panel,
+html body .knowledge-integrity-panel,
+html body .knowledge-index-panel,
+html body .rag-layout,
+html body .rag-test-panel,
+html body .rag-result-panel,
+html body .knowledge-filter-panel,
+html body .public-base-workspace-head,
+html body .public-doc-panel {
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-lg);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-filter-panel,
+html body .knowledge-files-panel,
+html body .knowledge-assets-panel,
+html body .knowledge-integrity-panel,
+html body .knowledge-index-panel,
+html body .rag-layout,
+html body .rag-test-panel,
+html body .rag-result-panel,
+html body .public-base-workspace-head,
+html body .public-doc-panel {
+  padding: 18px;
+}
+
+html body .knowledge-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  margin: 0 0 14px;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+  box-shadow: none;
+  scrollbar-width: thin;
+}
+
+html body .knowledge-tabs button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .knowledge-tabs button:hover {
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 56%, transparent);
+}
+
+html body .knowledge-tabs button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-tabs button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+html body .knowledge-page-actions,
+html body .knowledge-row-actions,
+html body .knowledge-upload-actions,
+html body .public-base-actions,
+html body .public-doc-actions {
+  gap: 8px;
+}
+
+html body .knowledge-row-actions,
+html body .public-base-actions {
+  min-width: 0;
+}
+
+/* Filters and inputs */
+
+html body .knowledge-filter-row,
+html body .knowledge-date-fields,
+html body .knowledge-search-form {
+  gap: 10px;
+}
+
+html body .knowledge-filter-row > label,
+html body .knowledge-date-fields label,
+html body .knowledge-search-form label,
+html body .rag-select-field,
+html body .rag-test-form > label,
+html body .knowledge-upload-form > label,
+html body .public-base-form > label,
+html body .public-document-form > label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .knowledge-filter-row input,
+html body .knowledge-filter-row select,
+html body .knowledge-date-fields input,
+html body .knowledge-search-form input,
+html body .rag-select-field select,
+html body .rag-test-form textarea,
+html body .knowledge-upload-form select,
+html body .knowledge-upload-form textarea,
+html body .public-base-form input,
+html body .public-base-form select,
+html body .public-base-form textarea,
+html body .public-document-form input,
+html body .public-document-form select,
+html body .public-document-form textarea {
+  min-height: 42px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: none;
+}
+
+html body .knowledge-filter-row input:focus,
+html body .knowledge-filter-row select:focus,
+html body .knowledge-date-fields input:focus,
+html body .knowledge-search-form input:focus,
+html body .rag-select-field select:focus,
+html body .rag-test-form textarea:focus,
+html body .knowledge-upload-form select:focus,
+html body .knowledge-upload-form textarea:focus,
+html body .public-base-form input:focus,
+html body .public-base-form select:focus,
+html body .public-base-form textarea:focus,
+html body .public-document-form input:focus,
+html body .public-document-form select:focus,
+html body .public-document-form textarea:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 72%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 13%, transparent);
+}
+
+html body .rag-test-form textarea,
+html body .knowledge-upload-form textarea,
+html body .public-base-form textarea,
+html body .public-document-form textarea {
+  padding: 11px 12px;
+}
+
+html body .public-base-form textarea.code-textarea,
+html body .public-document-form .public-document-content-input,
+html body .knowledge-error-note pre,
+html body .knowledge-index-error pre,
+html body .public-doc-content-preview,
+html body .public-version-content {
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Tables inside knowledge workbenches */
+
+html body .knowledge-files-panel .table-wrap,
+html body .knowledge-assets-panel .table-wrap,
+html body .knowledge-integrity-panel .table-wrap,
+html body .public-doc-panel .table-wrap {
+  max-width: 100%;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .knowledge-files-panel .table-wrap th,
+html body .knowledge-assets-panel .table-wrap th,
+html body .knowledge-integrity-panel .table-wrap th,
+html body .public-doc-panel .table-wrap th {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .knowledge-files-panel .table-wrap td,
+html body .knowledge-assets-panel .table-wrap td,
+html body .knowledge-integrity-panel .table-wrap td,
+html body .public-doc-panel .table-wrap td {
+  border-bottom-color: var(--ios-separator);
+  color: var(--ios-label);
+}
+
+html body .knowledge-files-panel .table-wrap tbody tr:last-child td,
+html body .knowledge-assets-panel .table-wrap tbody tr:last-child td,
+html body .knowledge-integrity-panel .table-wrap tbody tr:last-child td,
+html body .public-doc-panel .table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .knowledge-row-danger {
+  background: color-mix(in srgb, var(--ios-red) 9%, transparent);
+}
+
+html body .knowledge-row-warning {
+  background: color-mix(in srgb, var(--ios-orange) 9%, transparent);
+}
+
+/* Upload sheet and batch queue */
+
+html body .drawer-panel.knowledge-upload-drawer {
+  width: min(640px, 100vw);
+}
+
+html body .drawer-panel.knowledge-file-drawer,
+html body .drawer-panel.knowledge-media-drawer {
+  width: min(720px, 100vw);
+}
+
+html body .knowledge-upload-form {
+  gap: 16px;
+  padding: 20px 22px 28px;
+  background: var(--ios-card);
+}
+
+html body .knowledge-file-picker {
+  min-height: 146px;
+  padding: 24px;
+  border: 1px dashed var(--ios-separator-strong);
+  border-radius: 18px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .knowledge-file-picker:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 44%, var(--ios-separator));
+  background: var(--ios-fill-strong);
+}
+
+html body .knowledge-file-picker.has-files,
+html body .knowledge-file-picker.has-file {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+}
+
+html body .knowledge-file-picker.is-dragging {
+  border-color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+}
+
+html body .knowledge-file-picker > svg {
+  color: var(--ios-accent);
+}
+
+html body .knowledge-file-picker strong {
+  color: var(--ios-label);
+  font-size: 14px;
+}
+
+html body .knowledge-file-picker span,
+html body .knowledge-upload-field-hint {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-file-picker:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+html body .knowledge-upload-queue {
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .knowledge-upload-summary {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+html body .knowledge-upload-summary strong,
+html body .knowledge-upload-item-main strong {
+  color: var(--ios-label);
+}
+
+html body .knowledge-upload-summary span,
+html body .knowledge-upload-item-main > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-upload-item {
+  padding: 12px 14px;
+  border-bottom-color: var(--ios-separator);
+  background: var(--ios-card);
+}
+
+html body .knowledge-upload-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .knowledge-upload-item.status-created .knowledge-upload-item-icon {
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 14%, transparent);
+}
+
+html body .knowledge-upload-item.status-rejected .knowledge-upload-item-icon,
+html body .knowledge-upload-item.status-failed .knowledge-upload-item-icon,
+html body .knowledge-upload-item.status-cancelled .knowledge-upload-item-icon {
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+}
+
+html body .knowledge-upload-item.status-uploading .knowledge-upload-item-icon {
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .knowledge-upload-item-main p {
+  color: var(--ios-danger-text);
+}
+
+html body .knowledge-upload-item-actions .icon-button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+}
+
+/* File detail, chunk cards and media assets */
+
+html body .knowledge-detail-body {
+  gap: 18px;
+  padding: 20px 22px 28px;
+}
+
+html body .knowledge-detail-body section {
+  gap: 11px;
+}
+
+html body .knowledge-detail-body h3 {
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html body .knowledge-kv {
+  grid-template-columns: minmax(110px, 0.36fr) minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+  font-size: 12px;
+}
+
+html body .knowledge-kv > span,
+html body .knowledge-kv > strong {
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ios-separator);
+  overflow-wrap: anywhere;
+}
+
+html body .knowledge-kv > :nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+html body .knowledge-kv > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-kv > strong {
+  color: var(--ios-label);
+}
+
+html body .knowledge-error-note,
+html body .knowledge-inline-warning,
+html body .knowledge-index-error {
+  border: 1px solid color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+  border-radius: 14px;
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 10%, transparent);
+}
+
+html body .knowledge-error-note {
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+html body .knowledge-chunk-list {
+  gap: 10px;
+}
+
+html body .knowledge-chunk-card {
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-chunk-head strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .knowledge-chunk-card p {
+  color: var(--ios-label);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+html body .knowledge-chunk-card small {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-media-grid {
+  gap: 12px;
+}
+
+html body .knowledge-media-card {
+  gap: 12px 14px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-media-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .knowledge-media-icon.knowledge-media-video {
+  color: var(--ios-purple);
+  background: color-mix(in srgb, var(--ios-purple) 13%, transparent);
+}
+
+html body .knowledge-media-icon.knowledge-media-audio {
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+}
+
+html body .knowledge-media-card-copy strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .knowledge-media-card-copy span,
+html body .knowledge-media-card-copy small {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-media-preview {
+  min-height: 240px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background-color: var(--ios-fill);
+  background-image:
+    linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--ios-card) 72%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--ios-card) 72%, transparent) 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 75%,
+      color-mix(in srgb, var(--ios-card) 72%, transparent) 75%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 75%,
+      color-mix(in srgb, var(--ios-card) 72%, transparent) 75%
+    );
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+  background-size: 16px 16px;
+}
+
+html body .knowledge-integrity-counts {
+  gap: 10px;
+}
+
+html body .knowledge-integrity-counts > div {
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .knowledge-integrity-counts span {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+}
+
+html body .knowledge-integrity-counts strong {
+  color: var(--ios-label);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* RAG tuning and recall test */
+
+html body .rag-layout {
+  display: grid;
+  gap: 16px;
+}
+
+html body .rag-scope-grid {
+  gap: 12px;
+}
+
+html body .rag-scope-card {
+  gap: 5px 9px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+  color: var(--ios-label);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .rag-scope-card:hover:not(.disabled) {
+  border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+html body .rag-scope-card.selected {
+  border-color: color-mix(in srgb, var(--ios-accent) 56%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-accent) 10%, transparent);
+}
+
+html body .rag-scope-card:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+html body .rag-scope-card strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .rag-scope-card span {
+  color: var(--ios-secondary-label);
+  line-height: 1.5;
+}
+
+html body .rag-context-note {
+  gap: 6px 12px;
+  margin-top: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .rag-context-note strong {
+  color: var(--ios-label);
+}
+
+html body .rag-select-field {
+  max-width: 480px;
+  margin-top: 0;
+}
+
+html body .rag-effective-summary {
+  gap: 8px 14px;
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .rag-controls-grid {
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .rag-slider-field {
+  gap: 7px;
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .rag-slider-row {
+  gap: 10px;
+}
+
+html body .rag-slider-row input[type="range"] {
+  accent-color: var(--ios-accent);
+}
+
+html body .rag-slider-row input[type="number"] {
+  width: 82px;
+  min-height: 38px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 10px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+html body .rag-toggle-field {
+  align-self: stretch;
+  padding: 11px 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+html body .rag-toggle-field small {
+  color: var(--ios-secondary-label);
+  font-weight: 450;
+}
+
+html body .rag-test-panel .panel-heading p,
+html body .rag-test-actions,
+html body .knowledge-integrity-panel .panel-heading p {
+  color: var(--ios-secondary-label);
+}
+
+html body .rag-test-form {
+  gap: 14px;
+}
+
+html body .rag-test-actions {
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+}
+
+html body .rag-answer {
+  gap: 6px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-green) 26%, var(--ios-separator));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ios-green) 8%, var(--ios-card));
+}
+
+html body .rag-answer strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .rag-answer p {
+  color: var(--ios-label);
+  line-height: 1.68;
+}
+
+html body .rag-citation-list {
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+html body .rag-citation-chip {
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 24%, var(--ios-separator));
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-secondary-label);
+  background: var(--ios-accent-soft);
+  font-size: 12px;
+}
+
+html body .rag-citation-chip b {
+  color: var(--ios-accent);
+}
+
+html body .rag-hit-list {
+  gap: 12px;
+}
+
+html body .rag-hit-card {
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .rag-hit-head {
+  color: var(--ios-label);
+}
+
+html body .rag-hit-content {
+  color: var(--ios-label);
+  line-height: 1.65;
+}
+
+html body .rag-source-meta {
+  color: var(--ios-secondary-label);
+  line-height: 1.5;
+}
+
+/* Index rebuild history */
+
+html body .knowledge-index-panel {
+  display: grid;
+  gap: 16px;
+}
+
+html body .knowledge-index-heading h2 {
+  color: var(--ios-label);
+}
+
+html body .knowledge-index-summary {
+  gap: 12px;
+}
+
+html body .knowledge-index-summary-card {
+  gap: 6px;
+  padding: 15px 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .knowledge-index-summary-card > span,
+html body .knowledge-index-summary-card > small {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-index-summary-card > strong {
+  color: var(--ios-label);
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+html body .knowledge-index-filter {
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .knowledge-index-filter label {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .knowledge-index-filter select {
+  min-height: 40px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+html body .knowledge-index-filter > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-index-list {
+  gap: 10px;
+}
+
+html body .knowledge-index-card {
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-index-card-head strong {
+  color: var(--ios-label);
+}
+
+html body .knowledge-index-card-head span:not(.status-badge),
+html body .knowledge-index-meta span,
+html body .knowledge-index-task {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-index-meta b {
+  color: var(--ios-label);
+}
+
+html body .knowledge-index-error {
+  gap: 4px;
+  padding: 11px 13px;
+}
+
+/* Knowledge usage analytics */
+
+html body .knowledge-filter-panel .finance-period-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+  box-shadow: none;
+}
+
+html body .knowledge-filter-panel .finance-period-switch button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+html body .knowledge-filter-panel .finance-period-switch button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .knowledge-sample-warning,
+html body .public-document-warning {
+  gap: 4px;
+  margin-bottom: 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 14px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+  font-size: 12px;
+}
+
+html body .knowledge-kpi-grid {
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+html body .knowledge-kpi-card {
+  min-height: 112px;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 9%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .knowledge-kpi-card > div > span {
+  color: var(--ios-secondary-label);
+  font-weight: 550;
+}
+
+html body .knowledge-kpi-card strong {
+  color: var(--ios-label);
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .knowledge-kpi-card small {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .knowledge-split-grid {
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+html body .knowledge-rank-list,
+html body .knowledge-cold-list,
+html body .knowledge-miss-list {
+  gap: 10px;
+  margin-top: 0;
+}
+
+html body .knowledge-rank-item span {
+  color: var(--ios-secondary-label);
+}
+
+html body .knowledge-rank-track {
+  height: 7px;
+  background: var(--ios-fill-strong);
+}
+
+html body .knowledge-rank-fill {
+  background: linear-gradient(90deg, var(--ios-accent), var(--ios-teal));
+}
+
+html body .knowledge-cold-list > div {
+  gap: 3px;
+  padding: 10px 0;
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .knowledge-cold-list strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .knowledge-cold-list span {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .knowledge-miss-list article {
+  gap: 5px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--ios-orange);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--ios-orange) 8%, var(--ios-card));
+}
+
+html body .knowledge-miss-list p {
+  color: var(--ios-label);
+  line-height: 1.55;
+}
+
+html body .knowledge-miss-list span {
+  color: var(--ios-secondary-label);
+}
+
+/* Public knowledge workspace, documents and versions */
+
+html body .public-base-workspace-head {
+  gap: 12px;
+  margin-bottom: 12px;
+  background:
+    radial-gradient(
+      24rem 12rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 8%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+}
+
+html body .public-back-button {
+  min-height: 36px;
+}
+
+html body .public-base-workspace-title .public-base-name h2 {
+  color: var(--ios-label);
+}
+
+html body .public-base-name {
+  gap: 10px;
+  color: var(--ios-accent);
+}
+
+html body .public-base-name strong {
+  color: var(--ios-label);
+}
+
+html body .public-base-name span,
+html body .public-base-workspace-meta {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-doc-panel .panel-heading p,
+html body .public-usage-panel .panel-heading p {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-doc-title {
+  gap: 4px;
+}
+
+html body .public-doc-title strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .public-doc-title span {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .public-doc-title small,
+html body .public-doc-version span {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-doc-version strong {
+  color: var(--ios-label);
+}
+
+html body .public-doc-actions .ghost-button,
+html body .public-doc-actions .primary-button,
+html body .public-doc-actions .danger-button,
+html body .public-base-actions .ghost-button,
+html body .public-base-actions .primary-button,
+html body .public-base-actions .danger-button {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+html body .public-knowledge-inline-note,
+html body .public-document-note {
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html body .public-base-form,
+html body .public-document-form {
+  gap: 16px;
+  padding: 20px 22px 28px;
+}
+
+html body .public-base-form .drawer-actions,
+html body .public-document-form .drawer-actions {
+  padding-top: 14px;
+  border-top: 1px solid var(--ios-separator);
+}
+
+html body .public-document-meta {
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .public-document-meta span {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-document-meta strong {
+  color: var(--ios-label);
+}
+
+html body .public-document-summary,
+html body .public-usage-footnote {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-doc-content-preview,
+html body .public-version-content {
+  max-height: 55vh;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html body .public-version-content {
+  max-height: 200px;
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+
+html body .public-version-list {
+  gap: 10px;
+}
+
+html body .public-version-card {
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .public-version-card h4 {
+  color: var(--ios-label);
+}
+
+html body .public-version-card p,
+html body .public-version-head > span,
+html body .public-version-footer > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-version-footer .ghost-button {
+  min-height: 36px;
+}
+
+html body .public-usage-rank,
+html body .public-usage-hit-list {
+  gap: 10px;
+  margin-top: 0;
+}
+
+html body .public-usage-rank-head strong {
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .public-usage-rank-head small,
+html body .public-usage-rank-head > span,
+html body .public-usage-hit-meta {
+  color: var(--ios-secondary-label);
+}
+
+html body .public-usage-hit-list article {
+  gap: 5px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--ios-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--ios-fill);
+}
+
+html body .public-usage-hit-list p {
+  color: var(--ios-label);
+  line-height: 1.55;
+}
+
+html body .drawer-panel.public-document-drawer {
+  width: min(760px, 100vw);
+}
+
+/* Dark compatibility for legacy public knowledge rules. */
+
+:root[data-theme="dark"] body .public-base-scope-note {
+  border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+  color: var(--ios-accent-text);
+  background: var(--ios-accent-soft);
+}
+
+:root[data-theme="dark"] body .public-document-warning {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+}
+
+:root[data-theme="dark"] body .public-base-workspace-head + .knowledge-tabs {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .public-base-workspace-head + .knowledge-tabs button {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .public-base-workspace-head + .knowledge-tabs button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+/* Touch targets, focus and reduced motion */
+
+@media (max-width: 920px), (pointer: coarse) {
+  html body .knowledge-tabs button,
+  html body .knowledge-page-actions button,
+  html body .knowledge-row-actions button,
+  html body .knowledge-upload-actions button,
+  html body .knowledge-upload-item-actions button,
+  html body .knowledge-filter-panel .finance-period-switch button,
+  html body .rag-test-actions button,
+  html body .rag-scope-card,
+  html body .public-base-actions button,
+  html body .public-doc-actions button,
+  html body .public-version-footer button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .knowledge-filter-row input,
+  html body .knowledge-filter-row select,
+  html body .knowledge-date-fields input,
+  html body .knowledge-search-form input,
+  html body .rag-select-field select,
+  html body .rag-slider-row input[type="number"],
+  html body .knowledge-index-filter select,
+  html body .knowledge-upload-form select,
+  html body .public-base-form input,
+  html body .public-base-form select,
+  html body .public-document-form input,
+  html body .public-document-form select {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .knowledge-upload-item-actions .icon-button {
+    width: var(--ios-touch-target);
+    height: var(--ios-touch-target);
+  }
+}
+
+@media (max-width: 760px) {
+  html body .knowledge-files-panel,
+  html body .knowledge-assets-panel,
+  html body .knowledge-integrity-panel,
+  html body .knowledge-index-panel,
+  html body .rag-layout,
+  html body .rag-test-panel,
+  html body .rag-result-panel,
+  html body .knowledge-filter-panel,
+  html body .public-base-workspace-head,
+  html body .public-doc-panel {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .knowledge-tabs {
+    display: flex;
+    width: 100%;
+  }
+
+  html body .knowledge-tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  html body .knowledge-detail-body,
+  html body .knowledge-upload-form,
+  html body .public-base-form,
+  html body .public-document-form {
+    padding: 16px;
+  }
+
+  html body .knowledge-kv {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  html body .knowledge-kv > span {
+    padding: 9px 0 2px;
+    border-bottom: 0;
+  }
+
+  html body .knowledge-kv > strong {
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--ios-separator);
+  }
+
+  html body .knowledge-kv > strong:nth-last-child(1) {
+    border-bottom: 0;
+  }
+
+  html body .rag-controls-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  html body .knowledge-kpi-card {
+    min-height: 96px;
+    padding: 15px;
+  }
+
+  html body .public-doc-actions,
+  html body .public-base-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  html body .public-doc-actions button,
+  html body .public-base-actions button {
+    width: 100%;
+  }
+
+  html body .knowledge-upload-summary {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  html body .knowledge-upload-summary-note {
+    flex-basis: auto;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .knowledge-tabs button {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+
+  html body .knowledge-upload-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 11px;
+  }
+
+  html body .knowledge-upload-item-actions {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+
+  html body .knowledge-upload-item-main strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html body .public-doc-actions,
+  html body .public-base-actions {
+    min-width: 0;
+  }
+
+  html body .knowledge-index-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .knowledge-tabs button,
+  html body .knowledge-file-picker,
+  html body .rag-scope-card,
+  html body .knowledge-upload-item,
+  html body .knowledge-index-card,
+  html body .knowledge-kpi-card {
+    transition: none;
+  }
+}

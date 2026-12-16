@@ -1,0 +1,2833 @@
+/*
+ * OpenMole iOS-inspired administration theme.
+ *
+ * This layer is imported after the legacy stylesheet and intentionally uses
+ * token overrides plus scoped component rules so lazy-loaded page styles keep
+ * their layout while inheriting one consistent visual language.
+ */
+
+:root {
+  --ios-canvas: #f5f5f7;
+  --ios-canvas-elevated: #ffffff;
+  --ios-card: #ffffff;
+  --ios-card-translucent: rgba(255, 255, 255, 0.82);
+  --ios-glass: rgba(255, 255, 255, 0.72);
+  --ios-glass-strong: rgba(255, 255, 255, 0.88);
+  --ios-field: rgba(118, 118, 128, 0.1);
+  --ios-field-hover: rgba(118, 118, 128, 0.14);
+  --ios-fill: rgba(118, 118, 128, 0.12);
+  --ios-fill-strong: rgba(118, 118, 128, 0.2);
+  --ios-separator: rgba(60, 60, 67, 0.14);
+  --ios-separator-strong: rgba(60, 60, 67, 0.24);
+  --ios-label: #1d1d1f;
+  --ios-secondary-label: rgba(60, 60, 67, 0.72);
+  --ios-tertiary-label: rgba(60, 60, 67, 0.48);
+  --ios-blue: #007aff;
+  --ios-green: #34c759;
+  --ios-orange: #ff9500;
+  --ios-red: #ff3b30;
+  --ios-purple: #af52de;
+  --ios-teal: #5ac8fa;
+  --ios-success-text: #248a3d;
+  --ios-warning-text: #b25000;
+  --ios-danger-text: #d70015;
+  --ios-accent: var(--accent-primary, var(--ios-blue));
+  --ios-accent-text: var(--ios-accent);
+  --ios-accent-soft: color-mix(
+    in srgb,
+    var(--ios-accent) 13%,
+    transparent
+  );
+  --ios-radius-xs: 8px;
+  --ios-radius-sm: 11px;
+  --ios-radius-md: 14px;
+  --ios-radius-lg: 20px;
+  --ios-radius-xl: 28px;
+  --ios-radius-pill: 999px;
+  --ios-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ios-shadow-sm:
+    0 8px 24px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  --ios-shadow-md:
+    0 24px 64px rgba(15, 23, 42, 0.16),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+  --ios-blur: 24px;
+  --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ios-duration-fast: 160ms;
+  --ios-duration: 260ms;
+  --ios-touch-target: 44px;
+  --ios-system-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Helvetica Neue", "Segoe UI", sans-serif;
+
+  /* Semantic aliases for page-level migrations and external themes. */
+  --ios-surface: var(--ios-card);
+  --ios-surface-elevated: var(--ios-canvas-elevated);
+  --ios-surface-glass: var(--ios-glass);
+  --ios-border: var(--ios-separator);
+  --ios-text: var(--ios-label);
+  --ios-text-secondary: var(--ios-secondary-label);
+  --ios-success: var(--ios-green);
+  --ios-warning: var(--ios-orange);
+  --ios-danger: var(--ios-red);
+
+  /* Keep legacy components aligned with the new token layer. */
+  --surface: var(--ios-card);
+  --surface-color: var(--ios-card);
+  --subtle-background: var(--ios-fill);
+  --muted-color: var(--ios-secondary-label);
+  --primary-soft-color: var(--ios-accent-soft);
+  --primary-color: var(--ios-accent-text);
+  --surface-canvas: var(--ios-canvas);
+  --surface-card: var(--ios-card);
+  --surface-muted: var(--ios-fill);
+  --border-subtle: var(--ios-separator);
+  --border: var(--ios-separator);
+  --border-color: var(--ios-separator);
+  --text-primary: var(--ios-label);
+  --text-secondary: var(--ios-secondary-label);
+  --card-radius: var(--ios-radius-lg);
+}
+
+:root[data-theme="dark"] {
+  --ios-canvas: #000000;
+  --ios-canvas-elevated: #1c1c1e;
+  --ios-card: #1c1c1e;
+  --ios-card-translucent: rgba(28, 28, 30, 0.84);
+  --ios-glass: rgba(28, 28, 30, 0.72);
+  --ios-glass-strong: rgba(28, 28, 30, 0.88);
+  --ios-field: rgba(118, 118, 128, 0.24);
+  --ios-field-hover: rgba(118, 118, 128, 0.3);
+  --ios-fill: rgba(118, 118, 128, 0.18);
+  --ios-fill-strong: rgba(118, 118, 128, 0.28);
+  --ios-separator: rgba(84, 84, 88, 0.65);
+  --ios-separator-strong: rgba(99, 99, 102, 0.8);
+  --ios-label: #f5f5f7;
+  --ios-secondary-label: rgba(235, 235, 245, 0.64);
+  --ios-tertiary-label: rgba(235, 235, 245, 0.38);
+  --ios-blue: #0a84ff;
+  --ios-green: #30d158;
+  --ios-orange: #ff9f0a;
+  --ios-red: #ff453a;
+  --ios-purple: #bf5af2;
+  --ios-teal: #64d2ff;
+  --ios-success-text: #30d158;
+  --ios-warning-text: #ff9f0a;
+  --ios-danger-text: #ff6961;
+  --ios-accent-text: color-mix(in srgb, var(--ios-accent) 64%, #ffffff);
+  --ios-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --ios-shadow-sm:
+    0 10px 28px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  --ios-shadow-md:
+    0 28px 72px rgba(0, 0, 0, 0.48),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+
+  --surface-canvas: var(--ios-canvas);
+  --surface-card: var(--ios-card);
+  --surface-muted: var(--ios-fill);
+  --border-subtle: var(--ios-separator);
+  --border: var(--ios-separator);
+  --border-color: var(--ios-separator);
+  --text-primary: var(--ios-label);
+  --text-secondary: var(--ios-secondary-label);
+}
+
+html {
+  min-height: 100%;
+  background: var(--ios-canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      70rem 42rem at 8% -8%,
+      color-mix(in srgb, var(--ios-accent) 9%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      58rem 36rem at 100% 0%,
+      color-mix(in srgb, var(--ios-teal) 8%, transparent),
+      transparent 58%
+    ),
+    var(--ios-canvas);
+  background-attachment: fixed;
+  font-family: var(--ios-system-font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+select,
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+input[type="file"] {
+  touch-action: manipulation;
+}
+
+::selection {
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-accent) 24%, transparent);
+}
+
+html body button:focus-visible,
+html body a:focus-visible,
+html body select:focus-visible,
+html body textarea:focus-visible,
+html body input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 34%, transparent);
+  outline-offset: 2px;
+}
+
+/* Shell */
+
+html body .app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  grid-template-columns: 264px minmax(0, 1fr);
+  background: transparent;
+  transition: grid-template-columns var(--ios-duration) var(--ios-ease);
+}
+
+html body .app-shell.sidebar-collapsed {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+html body .sidebar {
+  color: var(--ios-label);
+  border-right: 1px solid var(--ios-separator);
+  background: var(--ios-glass);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  padding: 18px 14px;
+}
+
+@media (min-width: 921px) {
+  html body .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+html body .sidebar-brand {
+  min-height: 62px;
+  height: auto;
+  margin-bottom: 8px;
+  padding: 4px 8px 16px;
+  border-bottom: 1px solid var(--ios-separator);
+}
+
+html body .brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--ios-accent) 82%, #ffffff),
+      var(--ios-accent)
+    );
+  box-shadow:
+    0 8px 20px color-mix(in srgb, var(--ios-accent) 26%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html body .sidebar-brand strong {
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .sidebar-brand span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .nav-list {
+  gap: 16px;
+  margin-top: 10px;
+}
+
+html body .nav-group {
+  gap: 3px;
+}
+
+html body .nav-group-title {
+  padding: 4px 12px 6px;
+  color: var(--ios-tertiary-label);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html body .nav-list a {
+  min-height: 42px;
+  height: auto;
+  gap: 11px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .nav-list a svg {
+  color: var(--ios-tertiary-label);
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-spring);
+}
+
+html body .nav-list a.active {
+  color: var(--ios-accent);
+  background: color-mix(in srgb, var(--ios-accent) 13%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ios-accent) 16%, transparent),
+    var(--ios-shadow-xs);
+  font-weight: 650;
+}
+
+html body .nav-list a.active svg {
+  color: var(--ios-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .nav-list a:hover {
+    color: var(--ios-label);
+    background: var(--ios-fill);
+    transform: translateX(2px);
+  }
+
+  html body .nav-list a:hover svg {
+    color: var(--ios-label);
+    transform: scale(1.06);
+  }
+
+  html body .nav-list a.active:hover {
+    color: var(--ios-accent);
+    background: color-mix(in srgb, var(--ios-accent) 16%, transparent);
+  }
+}
+
+html body .nav-list a:active {
+  transform: scale(0.975);
+}
+
+html body .app-shell.sidebar-collapsed .sidebar {
+  padding-inline: 12px;
+}
+
+html body .app-shell.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+html body .app-shell.sidebar-collapsed .nav-list a {
+  width: 46px;
+  min-height: 44px;
+  margin-inline: auto;
+  border-radius: 14px;
+}
+
+html body .app-shell.sidebar-collapsed .nav-group + .nav-group {
+  border-top-color: var(--ios-separator);
+}
+
+html body .main-column {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
+  background: transparent;
+}
+
+html body .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  min-width: 0;
+  height: 64px;
+  gap: 12px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--ios-separator);
+  background: var(--ios-glass);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+}
+
+html body .breadcrumbs {
+  gap: 5px;
+  color: var(--ios-tertiary-label);
+  font-size: 13px;
+}
+
+html body .breadcrumb-root,
+html body .breadcrumb-group {
+  color: var(--ios-secondary-label);
+  font-weight: 550;
+}
+
+html body .breadcrumb-page {
+  color: var(--ios-label);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+html body .breadcrumb-root:hover {
+  color: var(--ios-accent);
+}
+
+html body .topbar-right {
+  flex: 0 1 auto;
+  gap: 8px;
+}
+
+html body .workspace-context-label {
+  color: var(--ios-tertiary-label);
+  font-size: 12px;
+}
+
+html body .workspace-context-label strong {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .user-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .content {
+  min-width: 0;
+  padding: 24px 28px 48px;
+  gap: 20px;
+}
+
+html body .content .page-header {
+  align-items: flex-end;
+  gap: 18px;
+}
+
+html body .page-header h1 {
+  color: var(--ios-label);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+html body .page-header p,
+html body .brand-row p {
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html body .page-actions {
+  gap: 8px;
+}
+
+/* Shared surfaces */
+
+html body :is(
+    .panel,
+    .metric-tile,
+    .todo-card,
+    .entity-card,
+    .module-toggle-card,
+    .finance-card,
+    .workbench-card,
+    .operation-result,
+    .summary-kv-card,
+    .platform-member-intro,
+    .auth-toggle-card,
+    .mfa-panel-card,
+    .storage-summary-card,
+    .backup-overview-card,
+    .order-transaction-card,
+    .verification-material-card,
+    .wallet-kpi-card,
+    .knowledge-kpi-card,
+    .site-settings-preview-card
+  ) {
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-lg);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .content :is(
+    .panel,
+    .metric-tile,
+    .todo-card,
+    .entity-card,
+    .module-toggle-card,
+    .finance-card,
+    .workbench-card,
+    .operation-result,
+    .summary-kv-card,
+    .platform-member-intro,
+    .auth-toggle-card,
+    .mfa-panel-card,
+    .storage-summary-card,
+    .backup-overview-card,
+    .order-transaction-card,
+    .verification-material-card,
+    .wallet-kpi-card,
+    .knowledge-kpi-card,
+    .site-settings-preview-card
+  ) {
+  background:
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--ios-card) 96%, #ffffff),
+      var(--ios-card)
+    );
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .panel {
+  overflow: clip;
+}
+
+html body .panel-heading {
+  min-height: 40px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+html body .panel-heading h2 {
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .metric-tile {
+  min-height: 108px;
+  padding: 18px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      18rem 10rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 10%, transparent),
+      transparent 65%
+    ),
+    var(--ios-card);
+}
+
+html body .metric-tile span {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+html body .metric-tile strong {
+  color: var(--ios-label);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .runtime-item {
+  border-color: var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .runtime-item span,
+html body .runtime-caption {
+  color: var(--ios-secondary-label);
+}
+
+/* Buttons and toolbar controls */
+
+html body .primary-button,
+html body .secondary-button,
+html body .ghost-button,
+html body .danger-button,
+html body .icon-button,
+html body .preference-button,
+html body .command-trigger,
+html body .context-select,
+html body .user-chip {
+  border-radius: var(--ios-radius-pill);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease),
+    filter var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .primary-button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 76%, #000000);
+  color: #ffffff;
+  background: var(--ios-accent);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--ios-accent) 24%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+html body .primary-button:hover:not(:disabled) {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--ios-accent) 88%, #000000);
+  filter: saturate(1.06);
+}
+
+html body .secondary-button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 18%, transparent);
+  color: var(--ios-accent);
+  background: color-mix(in srgb, var(--ios-accent) 12%, var(--ios-card));
+}
+
+html body .secondary-button:hover:not(:disabled) {
+  color: var(--ios-accent);
+  background: color-mix(in srgb, var(--ios-accent) 17%, var(--ios-card));
+}
+
+html body .ghost-button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-weight: 550;
+}
+
+html body .ghost-button:hover:not(:disabled) {
+  border-color: var(--ios-separator-strong);
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+html body .danger-button {
+  border: 1px solid color-mix(in srgb, var(--ios-red) 42%, transparent);
+  background: var(--ios-red);
+  box-shadow:
+    0 5px 14px color-mix(in srgb, var(--ios-red) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html body .icon-button {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+html body .icon-button:hover:not(:disabled) {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+html body .preference-button {
+  height: 36px;
+  min-width: 36px;
+  border-color: transparent;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .preference-button:hover {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+html body .ui-preferences.is-compact .preference-button span {
+  display: none;
+}
+
+html body .command-trigger {
+  min-height: 40px;
+  min-width: 190px;
+  padding: 0 13px;
+  border: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .command-trigger:hover {
+  border-color: var(--ios-separator-strong);
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+html body .command-kbd {
+  padding: 3px 7px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 7px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-card-translucent);
+  font-family: var(--ios-system-font);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .context-select {
+  height: 40px;
+  min-height: 40px;
+  max-width: 230px;
+  padding: 0 32px 0 13px;
+  border: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  background-color: var(--ios-fill);
+  font-weight: 550;
+}
+
+html body .context-select:hover {
+  background-color: var(--ios-fill-strong);
+}
+
+html body .user-chip {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-weight: 550;
+}
+
+html body .user-chip-link:hover,
+html body .user-chip-link:focus-visible {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .mock-runtime-badge,
+html body .mock-login-badge {
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 26%, transparent);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .primary-button:hover:not(:disabled),
+  html body .secondary-button:hover:not(:disabled),
+  html body .ghost-button:hover:not(:disabled),
+  html body .icon-button:hover:not(:disabled),
+  html body .preference-button:hover,
+  html body .command-trigger:hover {
+    transform: translateY(-1px);
+  }
+}
+
+html body .primary-button:active:not(:disabled),
+html body .secondary-button:active:not(:disabled),
+html body .ghost-button:active:not(:disabled),
+html body .danger-button:active:not(:disabled),
+html body .icon-button:active:not(:disabled),
+html body .preference-button:active:not(:disabled),
+html body .command-trigger:active:not(:disabled),
+html body .user-chip:active,
+html body .mock-role-option:active,
+html body .login-oauth-button:active:not(:disabled),
+html body .storage-summary-card:active,
+html body .todo-card:active,
+html body .entity-card:active,
+html body .module-toggle-card:active {
+  transform: scale(0.97);
+}
+
+/* Forms and fields */
+
+html body input[type="text"],
+html body input[type="search"],
+html body input[type="email"],
+html body input[type="password"],
+html body input[type="number"],
+html body input[type="tel"],
+html body input[type="url"],
+html body input[type="date"],
+html body input[type="datetime-local"],
+html body input[type="month"],
+html body input[type="week"],
+html body input[type="time"],
+html body input:not([type]),
+html body select,
+html body textarea {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.025);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body input[type="text"]:hover:not(:disabled),
+html body input[type="search"]:hover:not(:disabled),
+html body input[type="email"]:hover:not(:disabled),
+html body input[type="password"]:hover:not(:disabled),
+html body input[type="number"]:hover:not(:disabled),
+html body input[type="tel"]:hover:not(:disabled),
+html body input[type="url"]:hover:not(:disabled),
+html body select:hover:not(:disabled),
+html body textarea:hover:not(:disabled) {
+  background: var(--ios-field-hover);
+}
+
+html body input[type="text"]:focus,
+html body input[type="search"]:focus,
+html body input[type="email"]:focus,
+html body input[type="password"]:focus,
+html body input[type="number"]:focus,
+html body input[type="tel"]:focus,
+html body input[type="url"]:focus,
+html body input[type="date"]:focus,
+html body input[type="datetime-local"]:focus,
+html body input[type="month"]:focus,
+html body input[type="week"]:focus,
+html body input[type="time"]:focus,
+html body input:not([type]):focus,
+html body select:focus,
+html body textarea:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 72%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+  outline: none;
+}
+
+html body input::placeholder,
+html body textarea::placeholder {
+  color: var(--ios-tertiary-label);
+  opacity: 1;
+}
+
+html body .login-form input,
+html body .filter-bar input,
+html body .filter-bar select,
+html body .inline-form input,
+html body .inline-form select,
+html body .drawer-form input,
+html body .drawer-form select,
+html body .modal-field input,
+html body .modal-field select,
+html body .knowledge-filter-row input,
+html body .knowledge-filter-row select,
+html body .ai-toolbar input,
+html body .ai-toolbar select,
+html body .ai-monitor-filter-grid input,
+html body .ai-monitor-filter-grid select,
+html body .ai-prompt-filter-field input,
+html body .ai-prompt-filter-field select,
+html body .workflow-library-filters input,
+html body .workflow-library-filters select {
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+html body .drawer-form textarea,
+html body .modal-field textarea,
+html body .ai-form textarea,
+html body .ai-drawer-content textarea {
+  padding: 11px 12px;
+}
+
+html body .search-box {
+  min-height: 40px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  background: var(--ios-fill);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .search-box:focus-within {
+  border-color: color-mix(in srgb, var(--ios-accent) 62%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 13%, transparent);
+}
+
+html body .search-box input,
+html body .scenario-search input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html body .search-box input:focus,
+html body .scenario-search input:focus {
+  background: transparent;
+  box-shadow: none;
+}
+
+html body .filter-bar label,
+html body .drawer-form label,
+html body .inline-form label,
+html body .modal-field,
+html body .login-form label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .field-help {
+  color: var(--ios-secondary-label);
+  font-weight: 450;
+}
+
+html body input[type="checkbox"],
+html body input[type="radio"] {
+  accent-color: var(--ios-accent);
+}
+
+/* Tables and data operations */
+
+html body .table-wrap,
+html body .orders-table-wrap,
+html body .announcement-table-wrap {
+  border-radius: 14px;
+  scrollbar-width: thin;
+}
+
+html body .content table {
+  color: var(--ios-label);
+}
+
+html body .content th {
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html body .content th,
+html body .content td {
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .content tbody tr {
+  transition: background var(--ios-duration-fast) var(--ios-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .content tbody tr:hover {
+    background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+  }
+}
+
+html body .data-table-toolbar {
+  gap: 10px;
+}
+
+html body .data-table-toolbar-main,
+html body .data-table-toolbar-actions {
+  gap: 8px;
+}
+
+html body .data-table-compact-button,
+html body .data-table-icon-button {
+  min-height: 36px;
+  border-radius: var(--ios-radius-pill);
+}
+
+html body .data-table-view-select {
+  min-height: 36px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .data-table-popover {
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+html body .data-table-column-count,
+html body .data-table-selection-count,
+html body .data-table-popover-hint,
+html body .list-pagination {
+  color: var(--ios-secondary-label);
+}
+
+html body .list-pagination select {
+  min-height: 36px;
+  border-radius: 11px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .table-actions button {
+  color: var(--ios-accent);
+  font-weight: 600;
+}
+
+html body .table-actions .danger-link {
+  color: var(--ios-danger-text);
+}
+
+/* Segmented controls, tabs and badges */
+
+html body .status-tabs,
+html body .overview-page .segmented-control,
+html body .developer-tabs,
+html body .knowledge-tabs,
+html body .workflow-inspector-tabs {
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+}
+
+html body .status-tab,
+html body .overview-page .segmented-control button,
+html body .developer-tabs button,
+html body .knowledge-tabs button,
+html body .workflow-inspector-tabs button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font-weight: 600;
+  box-shadow: none;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .status-tab.active,
+html body .overview-page .segmented-control button.active,
+html body .developer-tabs button.active,
+html body .knowledge-tabs button.active,
+html body .workflow-inspector-tabs button.is-active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .tab-list {
+  gap: 8px;
+}
+
+html body .tab-button {
+  min-height: 36px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-weight: 600;
+}
+
+html body .tab-button.active {
+  border-color: color-mix(in srgb, var(--ios-accent) 24%, transparent);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .view-toggle {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .view-toggle button.active {
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .status-badge,
+html body .status-pill,
+html body .ai-badge,
+html body .workflow-count-badge,
+html body .workflow-run-badge,
+html body .workflow-node-test-badge,
+html body .backup-stage-chip,
+html body .developer-chip,
+html body .ai-filter-chip,
+html body .ai-variable-chip,
+html body .ai-prompt-meta-chip,
+html body .verification-file-chip,
+html body .verification-template-chip {
+  border-radius: var(--ios-radius-pill);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html body .status-badge,
+html body .status-pill,
+html body .ai-badge,
+html body .workflow-count-badge,
+html body .workflow-run-badge,
+html body .workflow-node-test-badge,
+html body .backup-stage-chip,
+html body .developer-chip,
+html body .ai-prompt-meta-chip,
+html body .verification-file-chip {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .badge-success,
+html body .status-pill,
+html body .ai-badge.success,
+html body .workflow-run-badge.is-succeeded,
+html body .workflow-node-test-badge.is-succeeded,
+html body .backup-stage-chip.is-passed {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+}
+
+html body .badge-warning,
+html body .ai-badge.warning,
+html body .workflow-run-badge.is-queued,
+html body .workflow-run-badge.is-running,
+html body .workflow-run-badge.is-blocked,
+html body .backup-stage-chip.is-skipped {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+}
+
+html body .badge-danger,
+html body .ai-badge.danger,
+html body .ai-badge.is-error,
+html body .workflow-run-badge.is-failed,
+html body .workflow-run-badge.is-cancelled,
+html body .workflow-node-test-badge.is-failed,
+html body .workflow-node-test-badge.is-rejected,
+html body .backup-stage-chip.is-failed {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+}
+
+html body .badge-neutral,
+html body .status-tab-count,
+html body .command-item-group {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .ai-filter-chip:hover,
+html body .ai-filter-chip:focus-visible,
+html body .verification-template-chip:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, transparent);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+/* Overview hero and widgets */
+
+html body .hero-banner {
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-xl);
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      34rem 20rem at 92% -12%,
+      color-mix(in srgb, var(--ios-accent) 24%, transparent),
+      transparent 66%
+    ),
+    linear-gradient(
+      145deg,
+      var(--ios-card),
+      color-mix(in srgb, var(--ios-accent) 5%, var(--ios-card))
+    );
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .hero-heading h1 {
+  color: var(--ios-label);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+html body .hero-description {
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html body .hero-eyebrow {
+  color: var(--ios-accent);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+html body .hero-status {
+  border: 1px solid var(--ios-separator);
+  font-weight: 600;
+}
+
+html body .hero-status-normal {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+}
+
+html body .hero-status-attention {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+}
+
+html body .hero-status-critical {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+}
+
+html body .hero-kpi {
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 82%, transparent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .hero-kpi-clickable:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+html body .hero-kpi.active {
+  border-color: color-mix(in srgb, var(--ios-accent) 44%, transparent);
+  background: var(--ios-accent-soft);
+}
+
+html body .hero-kpi-label {
+  color: var(--ios-secondary-label);
+}
+
+html body .hero-kpi-value {
+  color: var(--ios-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .hero-kpi-hint {
+  color: var(--ios-tertiary-label);
+}
+
+html body .hero-kpi-warning .hero-kpi-value {
+  color: var(--ios-warning-text);
+}
+
+html body .hero-kpi-danger .hero-kpi-value {
+  color: var(--ios-danger-text);
+}
+
+html body .hero-kpi-success .hero-kpi-value {
+  color: var(--ios-success-text);
+}
+
+html body .hero-banner .ghost-button {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+html body .hero-banner .ghost-button:hover {
+  background: var(--ios-fill-strong);
+}
+
+html body .todo-card {
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .todo-card:hover,
+  html body .entity-card:hover,
+  html body .module-toggle-card:hover,
+  html body .finance-card:hover,
+  html body .workbench-card:hover,
+  html body .storage-summary-card:hover {
+    border-color: color-mix(in srgb, var(--ios-accent) 30%, var(--ios-separator));
+    box-shadow: var(--ios-shadow-sm);
+    transform: translateY(-1px);
+  }
+}
+
+/* Login and account lifecycle pages */
+
+html body .login-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(16px, 4vw, 48px);
+  background:
+    radial-gradient(
+      42rem 30rem at 16% 8%,
+      color-mix(in srgb, var(--ios-accent) 18%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      38rem 26rem at 88% 88%,
+      color-mix(in srgb, var(--ios-teal) 15%, transparent),
+      transparent 62%
+    ),
+    var(--ios-canvas);
+}
+
+html body .login-panel {
+  width: min(440px, 100%);
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-xl);
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+}
+
+html body .brand-row {
+  gap: 13px;
+}
+
+html body .brand-row h1 {
+  color: var(--ios-label);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+html body .login-form {
+  gap: 15px;
+  margin-top: 26px;
+}
+
+html body .login-form input {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+html body .login-form .primary-button {
+  min-height: 48px;
+  border-radius: 15px;
+  font-size: 15px;
+}
+
+html body .login-password-hint,
+html body .login-oauth-note,
+html body .login-section-divider {
+  color: var(--ios-secondary-label);
+}
+
+html body .login-section-divider::before,
+html body .login-section-divider::after {
+  background: var(--ios-separator);
+}
+
+html body .login-oauth-button {
+  min-height: 50px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-card-translucent);
+}
+
+html body .login-oauth-button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ios-accent) 28%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+html body .login-oauth-mark {
+  border-radius: 10px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .mock-login-panel,
+html body .login-config-state,
+html body .login-config-warning,
+html body .login-config-error,
+html body .auth-status-card {
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .mock-login-panel {
+  border-color: color-mix(in srgb, var(--ios-accent) 22%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-accent) 6%, var(--ios-card));
+}
+
+html body .mock-role-option {
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-card-translucent);
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .mock-role-option:hover,
+html body .mock-role-option:focus-visible {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+html body .mock-role-option.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 42%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ios-accent) 18%, transparent);
+}
+
+html body .mock-role-option strong,
+html body .mock-role-option span,
+html body .mock-role-option small,
+html body .mock-login-heading strong,
+html body .mock-login-heading p {
+  color: inherit;
+}
+
+html body .mock-role-option span,
+html body .mock-login-heading p {
+  color: var(--ios-secondary-label);
+}
+
+html body .login-config-disabled {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+}
+
+html body .login-config-warning {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+}
+
+html body .login-config-error,
+html body .auth-status-card.is-danger {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+}
+
+html body .auth-status-card.is-success {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 12%, transparent);
+}
+
+/* Sheets, drawers, modals and command palette */
+
+html body .drawer-backdrop,
+html body .modal-backdrop,
+html body .command-palette-backdrop,
+html body .sidebar-backdrop {
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+html body .drawer-panel {
+  border-left: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-md);
+  animation: ios-drawer-in var(--ios-duration) var(--ios-ease) both;
+}
+
+html body .drawer-header {
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .drawer-header h2 {
+  color: var(--ios-label);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .drawer-header p {
+  color: var(--ios-secondary-label);
+}
+
+html body .modal-card,
+html body .command-palette-modal {
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  animation: ios-pop-in var(--ios-duration) var(--ios-ease) both;
+}
+
+html body .modal-header,
+html body .modal-footer,
+html body .command-palette-input-row,
+html body .command-palette-footer {
+  border-color: var(--ios-separator);
+  background: transparent;
+}
+
+html body .modal-header h3 {
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .modal-body {
+  padding: 18px 20px;
+}
+
+html body .modal-footer {
+  padding: 14px 20px;
+}
+
+html body .command-palette-backdrop {
+  padding: 10vh 16px 24px;
+}
+
+html body .command-palette-input-row {
+  gap: 11px;
+  padding: 13px 18px;
+}
+
+html body .command-palette-input-row input {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ios-label);
+  background: transparent;
+  box-shadow: none;
+  font-size: 17px;
+}
+
+html body .command-palette-input-row input:focus {
+  background: transparent;
+  box-shadow: none;
+}
+
+html body .command-esc-btn {
+  padding: 4px 9px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 8px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .command-palette-list {
+  gap: 3px;
+  padding: 8px;
+}
+
+html body .command-palette-item {
+  min-height: 42px;
+  border-radius: 11px;
+}
+
+html body .command-palette-item.selected,
+html body .command-palette-item:hover,
+html body .menu-search-results li:hover,
+html body .menu-search-results li[aria-selected="true"] {
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+html body .command-item-group {
+  border-radius: var(--ios-radius-pill);
+}
+
+html body .command-item-right,
+html body .command-palette-empty,
+html body .command-palette-footer {
+  color: var(--ios-secondary-label);
+}
+
+html body .menu-search-panel {
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+html body .menu-search-results li {
+  border-radius: 10px;
+}
+
+html body .notification-bell {
+  position: relative;
+}
+
+html body .notification-bell-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--ios-card);
+  border-radius: var(--ios-radius-pill);
+  color: #ffffff;
+  background: var(--ios-red);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ios-red) 32%, transparent);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Feedback and empty states */
+
+html body .form-error,
+html body .error-banner,
+html body .success-banner,
+html body .inline-warning,
+html body .recovery-banner,
+html body .maintenance-banner {
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+html body .form-error,
+html body .error-banner {
+  border-color: color-mix(in srgb, var(--ios-red) 26%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 11%, transparent);
+}
+
+html body .success-banner {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 11%, transparent);
+}
+
+html body .inline-warning,
+html body .recovery-banner,
+html body .maintenance-banner {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+}
+
+html body .empty-state,
+html body .page-loading {
+  color: var(--ios-secondary-label);
+}
+
+html body .unregistered-component-diagnostics {
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+/* Compact desktop toolbar */
+
+@media (max-width: 1499px) {
+  html body .workspace-context-label {
+    display: none;
+  }
+
+  html body .command-trigger {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  html body .command-trigger-label,
+  html body .command-kbd {
+    display: none;
+  }
+
+  html body .user-chip {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  html body .user-chip span {
+    display: none;
+  }
+
+  html body .context-select {
+    max-width: 190px;
+  }
+}
+
+@media (max-width: 1280px) {
+  html body .breadcrumbs {
+    display: none;
+  }
+
+  html body .topbar-right {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  html body .context-select {
+    max-width: 170px;
+  }
+}
+
+@media (min-width: 921px) and (max-width: 1180px) {
+  html body .mock-runtime-badge {
+    display: none;
+  }
+}
+
+/* Mobile sheets and touch targets */
+
+@media (max-width: 920px) {
+  html body .app-shell,
+  html body .app-shell.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .main-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .sidebar {
+    width: min(300px, 86vw);
+    padding: 20px 14px calc(20px + env(safe-area-inset-bottom));
+    border-right: 1px solid var(--ios-separator);
+    background: var(--ios-glass-strong);
+    box-shadow: 18px 0 48px rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    transition: transform var(--ios-duration) var(--ios-ease);
+  }
+
+  html body .sidebar.mobile-open {
+    box-shadow: 18px 0 48px rgba(15, 23, 42, 0.22);
+  }
+}
+
+@media (max-width: 760px) {
+  html body .main-column {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  html body .topbar {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  }
+
+  html body .topbar-right {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  html body .context-select {
+    flex: 1 1 150px;
+    max-width: 210px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  html body .main-column {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  html body .topbar {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  }
+
+  html body .topbar-right {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  html body .context-select {
+    flex: 1 1 150px;
+    max-width: 210px;
+    min-width: 0;
+  }
+
+  html body .content {
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+    gap: 16px;
+  }
+
+  html body .content .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  html body .page-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  html body .primary-button,
+  html body .secondary-button,
+  html body .ghost-button,
+  html body .danger-button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .icon-button {
+    width: var(--ios-touch-target);
+    height: var(--ios-touch-target);
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .preference-button {
+    width: var(--ios-touch-target);
+    min-width: var(--ios-touch-target);
+    height: var(--ios-touch-target);
+  }
+
+  html body .nav-list a,
+  html body .status-tab,
+  html body .tab-button,
+  html body .overview-page .segmented-control button,
+  html body .developer-tabs button,
+  html body .knowledge-tabs button,
+  html body .workflow-inspector-tabs button,
+  html body .view-toggle button,
+  html body .ai-filter-chip,
+  html body .command-palette-item,
+  html body .menu-search-results li,
+  html body .list-pagination button,
+  html body .pagination-bar button,
+  html body .table-actions button,
+  html body .data-table-compact-button,
+  html body .data-table-icon-button,
+  html body .data-table-view-select,
+  html body .login-oauth-button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .command-trigger,
+  html body .context-select {
+    min-height: var(--ios-touch-target);
+    height: var(--ios-touch-target);
+  }
+
+  html body .login-form input,
+  html body .filter-bar input,
+  html body .filter-bar select,
+  html body .inline-form input,
+  html body .inline-form select,
+  html body .drawer-form input,
+  html body .drawer-form select,
+  html body .modal-field input,
+  html body .modal-field select,
+  html body .knowledge-filter-row input,
+  html body .knowledge-filter-row select,
+  html body .ai-toolbar input,
+  html body .ai-toolbar select,
+  html body .ai-monitor-filter-grid input,
+  html body .ai-monitor-filter-grid select,
+  html body .ai-prompt-filter-field input,
+  html body .ai-prompt-filter-field select,
+  html body .workflow-library-filters input,
+  html body .workflow-library-filters select {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .drawer-backdrop {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  html body .drawer-panel,
+  html body .wide-drawer,
+  html body .drawer-panel-wide {
+    width: 100vw;
+    min-height: 0;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border: 0;
+    border-top: 1px solid var(--ios-separator);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -18px 48px rgba(15, 23, 42, 0.2);
+    animation: ios-sheet-up var(--ios-duration) var(--ios-ease) both;
+  }
+
+  html body .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  html body .modal-card {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border: 0;
+    border-top: 1px solid var(--ios-separator);
+    border-radius: 24px 24px 0 0;
+    animation: ios-sheet-up var(--ios-duration) var(--ios-ease) both;
+  }
+
+  html body .modal-footer {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  html body .command-palette-backdrop {
+    align-items: flex-start;
+    padding: max(12px, env(safe-area-inset-top)) 10px 10px;
+  }
+
+  html body .command-palette-modal {
+    width: 100%;
+    border-radius: 22px;
+  }
+
+  html body .hero-banner {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  html body .metric-tile {
+    min-height: 96px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  html body .topbar-right {
+    gap: 6px;
+  }
+
+  html body .content {
+    padding-inline: 12px;
+  }
+
+  html body .login-screen {
+    padding: 12px;
+  }
+
+  html body .login-panel {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  html body .brand-row h1 {
+    font-size: 22px;
+  }
+}
+
+/* Dark theme compatibility
+ *
+ * The legacy stylesheet contains several high-specificity dark selectors.
+ * Prefixing this layer with :root[data-theme="dark"] body keeps the iOS token
+ * values authoritative without using !important or breaking lazy page CSS.
+ */
+
+:root[data-theme="dark"] body {
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      70rem 42rem at 8% -8%,
+      color-mix(in srgb, var(--ios-accent) 11%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      58rem 36rem at 100% 0%,
+      color-mix(in srgb, var(--ios-teal) 7%, transparent),
+      transparent 58%
+    ),
+    var(--ios-canvas);
+  background-attachment: fixed;
+}
+
+:root[data-theme="dark"] body .login-screen {
+  background:
+    radial-gradient(
+      42rem 30rem at 16% 8%,
+      color-mix(in srgb, var(--ios-accent) 16%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      38rem 26rem at 88% 88%,
+      color-mix(in srgb, var(--ios-teal) 10%, transparent),
+      transparent 62%
+    ),
+    var(--ios-canvas);
+}
+
+:root[data-theme="dark"] body .sidebar {
+  border-right-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-glass);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme="dark"] body .topbar {
+  border-bottom-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-glass);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme="dark"] body :is(
+    .panel,
+    .metric-tile,
+    .todo-card,
+    .entity-card,
+    .module-toggle-card,
+    .finance-card,
+    .workbench-card,
+    .operation-result,
+    .summary-kv-card,
+    .platform-member-intro,
+    .auth-toggle-card,
+    .mfa-panel-card,
+    .storage-summary-card,
+    .backup-overview-card,
+    .order-transaction-card,
+    .verification-material-card,
+    .wallet-kpi-card,
+    .knowledge-kpi-card,
+    .site-settings-preview-card
+  ) {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+:root[data-theme="dark"] body .content :is(
+    .panel,
+    .metric-tile,
+    .todo-card,
+    .entity-card,
+    .module-toggle-card,
+    .finance-card,
+    .workbench-card,
+    .operation-result,
+    .summary-kv-card,
+    .platform-member-intro,
+    .auth-toggle-card,
+    .mfa-panel-card,
+    .storage-summary-card,
+    .backup-overview-card,
+    .order-transaction-card,
+    .verification-material-card,
+    .wallet-kpi-card,
+    .knowledge-kpi-card,
+    .site-settings-preview-card
+  ) {
+  background:
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--ios-card) 96%, #ffffff),
+      var(--ios-card)
+    );
+  box-shadow: var(--ios-shadow-sm);
+}
+
+:root[data-theme="dark"] body .metric-tile {
+  background:
+    radial-gradient(
+      18rem 10rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 12%, transparent),
+      transparent 65%
+    ),
+    var(--ios-card);
+}
+
+:root[data-theme="dark"] body .login-panel,
+:root[data-theme="dark"] body .drawer-panel {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-md);
+}
+
+:root[data-theme="dark"] body .login-panel,
+:root[data-theme="dark"] body .modal-card,
+:root[data-theme="dark"] body .command-palette-modal,
+:root[data-theme="dark"] body .menu-search-panel,
+:root[data-theme="dark"] body .data-table-popover {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+}
+
+:root[data-theme="dark"] body .hero-banner {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      34rem 20rem at 92% -12%,
+      color-mix(in srgb, var(--ios-accent) 22%, transparent),
+      transparent 66%
+    ),
+    linear-gradient(
+      145deg,
+      var(--ios-card),
+      color-mix(in srgb, var(--ios-accent) 7%, var(--ios-card))
+    );
+  box-shadow: var(--ios-shadow-sm);
+}
+
+:root[data-theme="dark"] body .hero-kpi {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 86%, transparent);
+}
+
+:root[data-theme="dark"] body .hero-kpi-clickable:hover {
+  background: var(--ios-canvas-elevated);
+}
+
+:root[data-theme="dark"] body .drawer-header,
+:root[data-theme="dark"] body .detail-tabs-header,
+:root[data-theme="dark"] body .modal-header,
+:root[data-theme="dark"] body .explicit-save-header,
+:root[data-theme="dark"] body .inline-form,
+:root[data-theme="dark"] body .entity-card-actions {
+  border-color: var(--ios-separator);
+}
+
+:root[data-theme="dark"] body .breadcrumbs,
+:root[data-theme="dark"] body .breadcrumb-root,
+:root[data-theme="dark"] body .breadcrumb-group,
+:root[data-theme="dark"] body .breadcrumb-sep,
+:root[data-theme="dark"] body .workspace-context-label,
+:root[data-theme="dark"] body .brand-row p,
+:root[data-theme="dark"] body .page-header p,
+:root[data-theme="dark"] body .runtime-caption,
+:root[data-theme="dark"] body .runtime-item span,
+:root[data-theme="dark"] body .metric-tile span,
+:root[data-theme="dark"] body .todo-card-top,
+:root[data-theme="dark"] body .todo-card-sub,
+:root[data-theme="dark"] body .trend-legend,
+:root[data-theme="dark"] body .exception-item-meta,
+:root[data-theme="dark"] body .entity-card-meta,
+:root[data-theme="dark"] body .module-toggle-desc,
+:root[data-theme="dark"] body .module-toggle-meta,
+:root[data-theme="dark"] body .finance-card-sub,
+:root[data-theme="dark"] body .workbench-list-item small,
+:root[data-theme="dark"] body .detail-row span,
+:root[data-theme="dark"] body .field-help,
+:root[data-theme="dark"] body .drawer-header p,
+:root[data-theme="dark"] body .explicit-save-description,
+:root[data-theme="dark"] body .pre-save-header p,
+:root[data-theme="dark"] body .pre-save-item-body p,
+:root[data-theme="dark"] body .command-palette-empty,
+:root[data-theme="dark"] body .command-palette-footer,
+:root[data-theme="dark"] body .command-item-right,
+:root[data-theme="dark"] body .empty-state,
+:root[data-theme="dark"] body .page-loading {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .breadcrumb-page,
+:root[data-theme="dark"] body .workspace-context-label strong,
+:root[data-theme="dark"] body .filter-bar label,
+:root[data-theme="dark"] body .drawer-form label,
+:root[data-theme="dark"] body .checkbox-row,
+:root[data-theme="dark"] body .detail-row strong,
+:root[data-theme="dark"] body .todo-card strong,
+:root[data-theme="dark"] body .app-member-table-head strong,
+:root[data-theme="dark"] body .app-member-identity strong,
+:root[data-theme="dark"] body .summary-kv-card strong,
+:root[data-theme="dark"] body .finance-card-value,
+:root[data-theme="dark"] body .workbench-list-item,
+:root[data-theme="dark"] body .ticket-comment p,
+:root[data-theme="dark"] body .modal-field,
+:root[data-theme="dark"] body .danger-confirm-desc {
+  color: var(--ios-label);
+}
+
+:root[data-theme="dark"] body .sidebar-brand span {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .nav-group-title {
+  color: var(--ios-tertiary-label);
+}
+
+:root[data-theme="dark"] body .nav-list a.active,
+:root[data-theme="dark"] body .nav-list a.active svg,
+:root[data-theme="dark"] body .table-actions button,
+:root[data-theme="dark"] body .secondary-button,
+:root[data-theme="dark"] body .tab-button.active,
+:root[data-theme="dark"] body .hero-eyebrow,
+:root[data-theme="dark"] body .finops-unit-chip {
+  color: var(--ios-accent-text);
+}
+
+:root[data-theme="dark"] body input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+:root[data-theme="dark"] body select,
+:root[data-theme="dark"] body textarea {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-field);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] body input::placeholder,
+:root[data-theme="dark"] body textarea::placeholder {
+  color: var(--ios-tertiary-label);
+  opacity: 1;
+}
+
+:root[data-theme="dark"] body input:focus,
+:root[data-theme="dark"] body select:focus,
+:root[data-theme="dark"] body textarea:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 72%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 18%, transparent);
+}
+
+:root[data-theme="dark"] body .context-select,
+:root[data-theme="dark"] body .user-chip,
+:root[data-theme="dark"] body .ghost-button,
+:root[data-theme="dark"] body .icon-button,
+:root[data-theme="dark"] body .tab-button,
+:root[data-theme="dark"] body .view-toggle,
+:root[data-theme="dark"] body .command-trigger,
+:root[data-theme="dark"] body .command-kbd,
+:root[data-theme="dark"] body .command-esc-btn,
+:root[data-theme="dark"] body .data-table-view-select {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .command-kbd,
+:root[data-theme="dark"] body .command-trigger {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .command-kbd {
+  background: var(--ios-card-translucent);
+}
+
+:root[data-theme="dark"] body .ghost-button:hover:not(:disabled),
+:root[data-theme="dark"] body .icon-button:hover:not(:disabled),
+:root[data-theme="dark"] body .tab-button:hover,
+:root[data-theme="dark"] body .command-trigger:hover {
+  border-color: var(--ios-separator-strong);
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+:root[data-theme="dark"] body .tab-button.active {
+  border-color: color-mix(in srgb, var(--ios-accent) 24%, transparent);
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+:root[data-theme="dark"] body .search-box {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .search-box:focus-within {
+  border-color: color-mix(in srgb, var(--ios-accent) 62%, var(--ios-separator));
+  background: var(--ios-card);
+}
+
+:root[data-theme="dark"] body .command-palette-input-row,
+:root[data-theme="dark"] body .command-palette-footer,
+:root[data-theme="dark"] body .modal-footer,
+:root[data-theme="dark"] body .detail-tabs-header {
+  border-color: var(--ios-separator);
+  background: transparent;
+}
+
+:root[data-theme="dark"] body .pre-save-checklist,
+:root[data-theme="dark"] body .pre-save-item,
+:root[data-theme="dark"] body .detail-json,
+:root[data-theme="dark"] body .exception-item,
+:root[data-theme="dark"] body .ticket-comment,
+:root[data-theme="dark"] body .workbench-sidebar,
+:root[data-theme="dark"] body .workbench-list-item,
+:root[data-theme="dark"] body .operation-form,
+:root[data-theme="dark"] body .platform-member-form,
+:root[data-theme="dark"] body .plan-feature-form,
+:root[data-theme="dark"] body .plan-feature-form-vertical,
+:root[data-theme="dark"] body .app-member-empty-roles {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .status-tabs,
+:root[data-theme="dark"] body .overview-page .segmented-control,
+:root[data-theme="dark"] body .developer-tabs,
+:root[data-theme="dark"] body .knowledge-tabs,
+:root[data-theme="dark"] body .workflow-inspector-tabs,
+:root[data-theme="dark"] body .view-toggle {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .status-tab,
+:root[data-theme="dark"] body .overview-page .segmented-control button,
+:root[data-theme="dark"] body .developer-tabs button,
+:root[data-theme="dark"] body .knowledge-tabs button,
+:root[data-theme="dark"] body .workflow-inspector-tabs button {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .status-tab.active,
+:root[data-theme="dark"] body .overview-page .segmented-control button.active,
+:root[data-theme="dark"] body .developer-tabs button.active,
+:root[data-theme="dark"] body .knowledge-tabs button.active,
+:root[data-theme="dark"] body .workflow-inspector-tabs button.is-active,
+:root[data-theme="dark"] body .view-toggle button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+:root[data-theme="dark"] body .command-palette-item.selected,
+:root[data-theme="dark"] body .command-palette-item:hover,
+:root[data-theme="dark"] body .menu-search-results li:hover,
+:root[data-theme="dark"] body .menu-search-results li[aria-selected="true"] {
+  color: var(--ios-label);
+  background: var(--ios-fill-strong);
+}
+
+:root[data-theme="dark"] body .workbench-list-item.active {
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+:root[data-theme="dark"] body .content table {
+  color: var(--ios-label);
+}
+
+:root[data-theme="dark"] body .content th {
+  color: var(--ios-secondary-label);
+  background: transparent;
+}
+
+:root[data-theme="dark"] body .content th,
+:root[data-theme="dark"] body .content td,
+:root[data-theme="dark"] body .detail-row {
+  border-color: var(--ios-separator);
+}
+
+:root[data-theme="dark"] body .content tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 6%, transparent);
+}
+
+:root[data-theme="dark"] body .status-badge,
+:root[data-theme="dark"] body .status-pill,
+:root[data-theme="dark"] body .ai-badge,
+:root[data-theme="dark"] body .workflow-count-badge,
+:root[data-theme="dark"] body .workflow-run-badge,
+:root[data-theme="dark"] body .workflow-node-test-badge,
+:root[data-theme="dark"] body .backup-stage-chip,
+:root[data-theme="dark"] body .developer-chip,
+:root[data-theme="dark"] body .ai-prompt-meta-chip,
+:root[data-theme="dark"] body .verification-file-chip {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .badge-success,
+:root[data-theme="dark"] body .status-pill,
+:root[data-theme="dark"] body .ai-badge.success,
+:root[data-theme="dark"] body .workflow-run-badge.is-succeeded,
+:root[data-theme="dark"] body .workflow-node-test-badge.is-succeeded,
+:root[data-theme="dark"] body .backup-stage-chip.is-passed {
+  border-color: color-mix(in srgb, var(--ios-green) 28%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .badge-warning,
+:root[data-theme="dark"] body .ai-badge.warning,
+:root[data-theme="dark"] body .workflow-run-badge.is-queued,
+:root[data-theme="dark"] body .workflow-run-badge.is-running,
+:root[data-theme="dark"] body .workflow-run-badge.is-blocked,
+:root[data-theme="dark"] body .backup-stage-chip.is-skipped {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 15%, transparent);
+}
+
+:root[data-theme="dark"] body .badge-danger,
+:root[data-theme="dark"] body .ai-badge.danger,
+:root[data-theme="dark"] body .ai-badge.is-error,
+:root[data-theme="dark"] body .workflow-run-badge.is-failed,
+:root[data-theme="dark"] body .workflow-run-badge.is-cancelled,
+:root[data-theme="dark"] body .workflow-node-test-badge.is-failed,
+:root[data-theme="dark"] body .workflow-node-test-badge.is-rejected,
+:root[data-theme="dark"] body .backup-stage-chip.is-failed {
+  border-color: color-mix(in srgb, var(--ios-red) 30%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .badge-neutral,
+:root[data-theme="dark"] body .status-tab-count,
+:root[data-theme="dark"] body .command-item-group,
+:root[data-theme="dark"] body .finance-unit-tag {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .form-error,
+:root[data-theme="dark"] body .error-banner,
+:root[data-theme="dark"] body .login-config-error,
+:root[data-theme="dark"] body .auth-status-card.is-danger {
+  border-color: color-mix(in srgb, var(--ios-red) 30%, transparent);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+}
+
+:root[data-theme="dark"] body .success-banner,
+:root[data-theme="dark"] body .login-config-disabled,
+:root[data-theme="dark"] body .auth-status-card.is-success {
+  border-color: color-mix(in srgb, var(--ios-green) 28%, transparent);
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+}
+
+:root[data-theme="dark"] body .login-config-state {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .login-config-warning,
+:root[data-theme="dark"] body .inline-warning,
+:root[data-theme="dark"] body .site-settings-preview-note,
+:root[data-theme="dark"] body .recovery-banner,
+:root[data-theme="dark"] body .maintenance-banner {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, transparent);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .login-config-state small,
+:root[data-theme="dark"] body .login-config-warning small,
+:root[data-theme="dark"] body .login-config-error small,
+:root[data-theme="dark"] body .login-oauth-button small,
+:root[data-theme="dark"] body .login-oauth-note,
+:root[data-theme="dark"] body .login-section-divider {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .login-oauth-button {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-card-translucent);
+}
+
+:root[data-theme="dark"] body .login-oauth-button:disabled {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .platform-member-intro {
+  border-color: color-mix(in srgb, var(--ios-accent) 22%, var(--ios-separator));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ios-accent) 10%, var(--ios-card)),
+      var(--ios-card)
+    );
+}
+
+:root[data-theme="dark"] body .platform-member-intro strong,
+:root[data-theme="dark"] body .platform-member-kpis strong {
+  color: var(--ios-label);
+}
+
+:root[data-theme="dark"] body .platform-member-intro p,
+:root[data-theme="dark"] body .platform-member-kpis span {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .platform-member-kpis span {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .danger-zone {
+  border-color: color-mix(in srgb, var(--ios-red) 32%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-red) 10%, var(--ios-card));
+}
+
+:root[data-theme="dark"] body .danger-zone-head h3,
+:root[data-theme="dark"] body .danger-zone-head p {
+  color: var(--ios-danger-text);
+}
+
+:root[data-theme="dark"] body .drawer-backdrop,
+:root[data-theme="dark"] body .modal-backdrop,
+:root[data-theme="dark"] body .command-palette-backdrop,
+:root[data-theme="dark"] body .sidebar-backdrop {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme="dark"] body .brand-logo,
+:root[data-theme="dark"] body .site-settings-preview-brand > img {
+  background: #ffffff;
+}
+
+/* Neutralize page-specific dark palettes so they inherit the iOS surface. */
+
+:root[data-theme="dark"] body .knowledge-file-picker.has-files,
+:root[data-theme="dark"] body .knowledge-upload-queue,
+:root[data-theme="dark"] body .knowledge-upload-summary,
+:root[data-theme="dark"] body .knowledge-upload-item {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .knowledge-file-picker.is-dragging {
+  border-color: color-mix(in srgb, var(--ios-accent) 64%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .knowledge-upload-summary strong,
+:root[data-theme="dark"] body .knowledge-upload-item-main strong {
+  color: var(--ios-label);
+}
+
+:root[data-theme="dark"] body .knowledge-upload-field-hint,
+:root[data-theme="dark"] body .knowledge-upload-summary span,
+:root[data-theme="dark"] body .knowledge-upload-item-main > span {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .knowledge-upload-item-icon {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill-strong);
+}
+
+:root[data-theme="dark"] body .knowledge-upload-item-main p {
+  color: var(--ios-danger-text);
+}
+
+:root[data-theme="dark"] body .workflow-workspace {
+  background: var(--ios-canvas);
+}
+
+:root[data-theme="dark"] body .workflow-canvas-scroll {
+  background-color: #0b0b0d;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 5.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5.5%) 1px, transparent 1px),
+    radial-gradient(
+      circle at 30% 20%,
+      color-mix(in srgb, var(--ios-accent) 11%, transparent),
+      transparent 34%
+    );
+}
+
+:root[data-theme="dark"] body .workflow-toolbar,
+:root[data-theme="dark"] body .workflow-canvas-toolbar {
+  border-color: var(--ios-separator);
+  background: color-mix(in srgb, var(--ios-card) 88%, transparent);
+}
+
+:root[data-theme="dark"] body .workflow-node-palette button,
+:root[data-theme="dark"] body .workflow-canvas-controls button {
+  border-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .workflow-minimap {
+  border-color: var(--ios-separator);
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-md);
+}
+
+:root[data-theme="dark"] body .workflow-minimap-surface {
+  background-color: var(--ios-fill);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 6%) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] body .order-primary-cell strong {
+  color: var(--ios-label);
+}
+
+:root[data-theme="dark"] body .order-primary-cell small {
+  color: var(--ios-secondary-label);
+}
+
+:root[data-theme="dark"] body .order-detail-link {
+  border-color: var(--ios-separator);
+  color: var(--ios-accent-text);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .order-detail-link:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 42%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+}
+
+:root[data-theme="dark"] body .subscription-expiring-row {
+  background: color-mix(in srgb, var(--ios-orange) 8%, transparent);
+}
+
+:root[data-theme="dark"] body .subscription-period em {
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 16%, transparent);
+}
+
+:root[data-theme="dark"] body .payment-permission-note {
+  color: var(--ios-danger-text);
+}
+
+:root[data-theme="dark"] body .payment-channel-card {
+  border-color: var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+:root[data-theme="dark"] body .payment-channel-card.is-enabled {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+}
+
+:root[data-theme="dark"] body .payment-status-good,
+:root[data-theme="dark"] body .finops-coverage-chip {
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .payment-status-warn,
+:root[data-theme="dark"] body .finops-status-draft {
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 15%, transparent);
+}
+
+:root[data-theme="dark"] body .payment-missing-list,
+:root[data-theme="dark"] body .finops-currency-notice {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+}
+
+:root[data-theme="dark"] body .finops-currency-notice strong {
+  color: var(--ios-warning-text);
+}
+
+:root[data-theme="dark"] body .finops-coverage-chip.finops-coverage-muted,
+:root[data-theme="dark"] body .finops-status-retired {
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+:root[data-theme="dark"] body .finops-status-active {
+  color: var(--ios-success-text);
+  background: color-mix(in srgb, var(--ios-green) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .finops-alert-chip,
+:root[data-theme="dark"] body .finops-status-rejected {
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 14%, transparent);
+}
+
+:root[data-theme="dark"] body .finops-danger-text {
+  color: var(--ios-danger-text);
+}
+
+/* Motion */
+
+@keyframes ios-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ios-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ios-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html body :is(
+      .primary-button,
+      .secondary-button,
+      .ghost-button,
+      .danger-button,
+      .icon-button,
+      .preference-button,
+      .command-trigger,
+      .nav-list a,
+      .user-chip,
+      .mock-role-option,
+      .login-oauth-button,
+      .storage-summary-card,
+      .todo-card,
+      .entity-card,
+      .module-toggle-card,
+      .finance-card,
+      .workbench-card
+    ):hover,
+  html body :is(
+      .primary-button,
+      .secondary-button,
+      .ghost-button,
+      .danger-button,
+      .icon-button,
+      .preference-button,
+      .command-trigger,
+      .nav-list a,
+      .user-chip,
+      .mock-role-option,
+      .login-oauth-button,
+      .storage-summary-card,
+      .todo-card,
+      .entity-card,
+      .module-toggle-card,
+      .finance-card,
+      .workbench-card
+    ):active {
+    transform: none !important;
+  }
+}
+
+/* Discreet scrollbars on desktop WebKit browsers. */
+
+@supports selector(::-webkit-scrollbar) {
+  html body *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html body *::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ios-secondary-label) 32%, transparent);
+    background-clip: content-box;
+  }
+
+  html body *::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--ios-secondary-label) 48%, transparent);
+    background-clip: content-box;
+  }
+
+  html body *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

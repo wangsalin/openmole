@@ -1,12 +1,14 @@
 {
   "name": "@openmole/admin-web",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-beta.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 4173"
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test:mock": "node --import tsx --test src/mocks/mockApi.spec.ts src/mocks/tenantExportMock.spec.ts",
+    "test:mock-e2e": "playwright test -c playwright.mock.config.cjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.12",

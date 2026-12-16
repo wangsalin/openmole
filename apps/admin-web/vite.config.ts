@@ -1,16 +1,21 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    proxy: {
-      '/auth': 'http://localhost:3000',
-      '/admin': 'http://localhost:3000',
-      '/tenant': 'http://localhost:3000',
-      '/open': 'http://localhost:3000',
-      '/payment': 'http://localhost:3000',
-      '/health': 'http://localhost:3000',
-    },
-  },
+export default defineConfig(({ mode }) => {
+  const { API_PROXY_TARGET } = loadEnv(mode, process.cwd(), 'API_PROXY_TARGET');
+  const target = API_PROXY_TARGET?.trim() || 'http://127.0.0.1:3000';
+  const proxy = {
+    '/auth': target,
+    '/admin': target,
+    '/tenant': target,
+    '/open': target,
+    '/payment': target,
+    '/health': target,
+  };
+
+  return {
+    plugins: [react()],
+    server: { proxy },
+    preview: { proxy },
+  };
 });

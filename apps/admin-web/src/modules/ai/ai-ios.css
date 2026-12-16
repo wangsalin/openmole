@@ -1,0 +1,2670 @@
+/*
+ * AI workbench iOS visual layer.
+ *
+ * Loaded after the legacy page styles so layout and behavior stay intact while
+ * surfaces, controls, code blocks and feedback inherit the shared iOS tokens.
+ */
+
+/* Shared workbench surfaces */
+
+html body .ai-center-panel,
+html body .ai-prompts-panel,
+html body .ai-monitor-filter-panel {
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-lg);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .ai-center-panel .tab-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 13px;
+  background: var(--ios-fill);
+}
+
+html body .ai-center-panel .tab-button {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+html body .ai-center-panel .tab-button:hover {
+  color: var(--ios-label);
+  background: color-mix(in srgb, var(--ios-card) 56%, transparent);
+}
+
+html body .ai-center-panel .tab-button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .ai-center-panel .filter-bar {
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .ai-center-panel .filter-bar label,
+html body .ai-prompts-panel .ai-prompt-filter-field > span,
+html body .ai-monitor-filter-panel .ai-monitor-filter-grid label {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .ai-center-panel .filter-bar .filter-actions {
+  justify-content: flex-end;
+}
+
+html body .ai-center-panel .table-wrap,
+html body .ai-prompts-panel .table-wrap,
+html body .ai-monitor-filter-panel .table-wrap {
+  max-width: 100%;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .ai-center-panel .data-table-toolbar,
+html body .ai-prompts-panel .data-table-toolbar,
+html body .ai-monitor-filter-panel .data-table-toolbar {
+  padding: 4px 0 10px;
+}
+
+/* Provider connectivity and model fallback drawers */
+
+html body .drawer-panel.ai-runtime-drawer {
+  width: min(640px, 100vw);
+}
+
+html body .ai-runtime-drawer-body {
+  gap: 16px;
+  padding: 20px 22px 28px;
+}
+
+html body .ai-runtime-loading {
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-runtime-loading strong {
+  color: var(--ios-label);
+}
+
+html body .provider-test-panel {
+  gap: 14px;
+}
+
+html body .provider-test-hero {
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .provider-test-hero strong {
+  color: var(--ios-label);
+}
+
+html body .provider-test-hero p {
+  color: var(--ios-secondary-label);
+}
+
+html body .provider-test-success {
+  border-color: color-mix(in srgb, var(--ios-green) 28%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-green) 10%, var(--ios-card));
+}
+
+html body .provider-test-success > svg {
+  color: var(--ios-success-text);
+}
+
+html body .provider-test-warning {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+}
+
+html body .provider-test-warning > svg {
+  color: var(--ios-warning-text);
+}
+
+html body .provider-test-metrics {
+  gap: 10px;
+}
+
+html body .provider-test-metrics > div {
+  padding: 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .provider-test-metrics svg {
+  color: var(--ios-accent);
+}
+
+html body .provider-test-metrics span {
+  color: var(--ios-secondary-label);
+}
+
+html body .provider-test-metrics strong {
+  color: var(--ios-label);
+}
+
+html body .provider-test-details > div {
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .provider-test-details dt {
+  color: var(--ios-secondary-label);
+}
+
+html body .provider-test-details dd {
+  color: var(--ios-label);
+}
+
+html body .provider-retryable {
+  color: var(--ios-warning-text);
+}
+
+html body .provider-not-retryable {
+  color: var(--ios-danger-text);
+}
+
+html body .provider-test-footnote {
+  color: var(--ios-secondary-label);
+}
+
+html body .model-chain-field {
+  padding: 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .model-chain-field > p {
+  color: var(--ios-secondary-label);
+}
+
+html body .model-chain-list li {
+  padding: 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .model-chain-order {
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .model-chain-list code {
+  color: var(--ios-secondary-label);
+}
+
+html body .model-chain-empty {
+  border: 1px dashed var(--ios-separator-strong);
+  border-radius: 12px;
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+}
+
+/* Prompt workbench and editor */
+
+html body .drawer-panel.ai-prompt-drawer {
+  width: min(920px, 100vw);
+}
+
+html body .drawer-panel.ai-prompt-editor-drawer {
+  width: min(860px, 100vw);
+}
+
+html body .ai-prompt-editor-form {
+  gap: 16px;
+  padding: 18px 22px 26px;
+}
+
+html body .ai-prompt-workbench {
+  gap: 18px;
+  padding: 20px 22px 28px;
+}
+
+html body .ai-prompt-workbench > section {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: 0;
+  border-top: 1px solid var(--ios-separator);
+  border-bottom: 0;
+}
+
+html body .ai-prompt-meta {
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-prompt-meta strong {
+  color: var(--ios-label);
+}
+
+html body .ai-prompt-field-row,
+html body .ai-prompt-editor-grid,
+html body .ai-prompt-compare {
+  gap: 14px;
+}
+
+html body .ai-prompt-editor-panel,
+html body .ai-prompt-metadata-section {
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+  box-shadow: none;
+}
+
+html body .ai-prompt-editor-panel h3,
+html body .ai-prompt-editor-panel h4,
+html body .ai-prompt-metadata-section h3 {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html body .ai-prompt-editor-panel > p {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-prompt-section-head {
+  min-height: 26px;
+  margin-bottom: 0;
+}
+
+html body .ai-prompt-section-head strong {
+  color: var(--ios-label);
+}
+
+html body .ai-prompt-textarea {
+  min-height: 210px;
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html body .ai-prompt-preview {
+  min-height: 140px;
+  max-height: 300px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html body .ai-prompt-section-list {
+  gap: 10px;
+}
+
+html body .ai-prompt-section-card {
+  padding: 11px 13px;
+  border: 1px solid var(--ios-separator);
+  border-left: 3px solid var(--ios-separator-strong);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .ai-prompt-section-card.is-system {
+  border-left-color: var(--ios-purple);
+}
+
+html body .ai-prompt-section-card.is-user {
+  border-left-color: var(--ios-accent);
+}
+
+html body .ai-prompt-section-card.is-assistant {
+  border-left-color: var(--ios-orange);
+}
+
+html body .ai-prompt-section-content {
+  color: var(--ios-label);
+}
+
+html body .ai-prompt-token {
+  margin: 0 2px;
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 26%, transparent);
+  border-radius: 6px;
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+html body .ai-variable-summary {
+  gap: 10px;
+}
+
+html body .ai-variable-chip-list {
+  gap: 6px;
+}
+
+html body .ai-variable-chip {
+  padding: 4px 9px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .ai-variable-chip.is-missing {
+  border-color: color-mix(in srgb, var(--ios-red) 30%, transparent);
+  background: color-mix(in srgb, var(--ios-red) 11%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .ai-variable-chip.is-unused {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-schema-details {
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .ai-schema-details summary {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .ai-schema-details .ai-code {
+  margin-top: 10px;
+}
+
+html body .ai-version-list {
+  gap: 8px;
+  max-height: 280px;
+  padding: 4px;
+}
+
+html body .ai-version-option {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .ai-version-option:hover,
+html body .ai-version-option:focus-visible {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  background: var(--ios-fill);
+}
+
+html body .ai-version-option.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 44%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ios-accent) 9%, transparent);
+}
+
+html body .ai-version-option-meta {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-version-notice,
+html body .ai-publish-confirm {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-orange) 10%, var(--ios-card));
+  color: var(--ios-label);
+}
+
+html body .ai-publish-actions {
+  gap: 8px;
+}
+
+html body .ai-diff-toolbar {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-diff-view {
+  max-height: 360px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html body .ai-diff-line {
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  padding: 2px 10px;
+}
+
+html body .ai-diff-line.is-added {
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .ai-diff-line.is-removed {
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .ai-diff-line.is-same {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-diff-summary,
+html body .ai-inline-hint {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-inline-warning {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ios-orange) 10%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-prompt-toolbar {
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .ai-prompt-toolbar > input {
+  flex: 1 1 240px;
+  min-width: min(240px, 100%);
+}
+
+html body .ai-prompt-filter-field {
+  flex: 1 1 132px;
+  max-width: 190px;
+}
+
+html body .ai-prompt-toolbar-actions {
+  gap: 8px;
+}
+
+html body .ai-prompt-metadata-grid {
+  gap: 12px;
+}
+
+html body .ai-prompt-metadata-grid input,
+html body .ai-prompt-metadata-grid select {
+  width: 100%;
+}
+
+html body .ai-prompt-context-sources {
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .ai-prompt-context-sources legend {
+  padding: 0 6px;
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .ai-prompt-context-source-grid {
+  gap: 8px;
+}
+
+html body .ai-prompt-context-source {
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .ai-prompt-context-source:has(input:checked) {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+}
+
+html body .ai-prompt-context-source-copy strong {
+  color: var(--ios-label);
+}
+
+html body .ai-prompt-context-source-copy small {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-prompt-test-grid {
+  gap: 14px;
+}
+
+html body .ai-prompt-test-mode {
+  align-content: start;
+}
+
+html body .ai-prompt-test-mode.is-live {
+  border-color: color-mix(in srgb, var(--ios-orange) 32%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-orange) 7%, var(--ios-card));
+}
+
+html body .ai-prompt-test-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .ai-run-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+html body .ai-run-mode-badge.is-dry {
+  border-color: color-mix(in srgb, var(--ios-accent) 24%, transparent);
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .ai-run-mode-badge.is-live {
+  border-color: color-mix(in srgb, var(--ios-orange) 30%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-prompt-test-actions {
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+html body .ai-test-result {
+  gap: 14px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .ai-test-result h4 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 13px;
+}
+
+html body .ai-kv {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.45fr) minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 4px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  font-size: 12px;
+}
+
+html body .ai-kv > span,
+html body .ai-kv > strong {
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ios-separator);
+  overflow-wrap: anywhere;
+}
+
+html body .ai-kv > :nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+html body .ai-kv > span {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-kv > strong {
+  color: var(--ios-label);
+}
+
+html body .ai-code {
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.6;
+}
+
+html body .ai-error {
+  color: var(--ios-danger-text);
+}
+
+html body .ai-prompt-output {
+  max-height: 280px;
+}
+
+/* Scenario catalog */
+
+html body .scenario-summary {
+  gap: 12px;
+}
+
+html body .scenario-kpi {
+  min-height: 104px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .scenario-kpi-draft {
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-blue) 10%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+}
+
+html body .scenario-kpi-published {
+  border-color: color-mix(in srgb, var(--ios-green) 24%, var(--ios-separator));
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-green) 12%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+}
+
+html body .scenario-kpi-offline {
+  border-color: color-mix(in srgb, var(--ios-orange) 24%, var(--ios-separator));
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-orange) 12%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+}
+
+html body .scenario-kpi-archived {
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-secondary-label) 8%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+}
+
+html body .scenario-kpi span {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+html body .scenario-kpi strong {
+  color: var(--ios-label);
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .scenario-toolbar {
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+  backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+}
+
+html body .scenario-search {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  background: var(--ios-field);
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-search:focus-within {
+  border-color: color-mix(in srgb, var(--ios-accent) 62%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 13%, transparent);
+}
+
+html body .scenario-search input {
+  color: var(--ios-label);
+}
+
+html body .scenario-grid {
+  gap: 14px;
+}
+
+html body .scenario-card {
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .scenario-card.scenario-published {
+  border-top: 1px solid color-mix(in srgb, var(--ios-green) 34%, var(--ios-separator));
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ios-green) 5%, var(--ios-card)),
+      var(--ios-card) 45%
+    );
+}
+
+html body .scenario-card.scenario-offline {
+  border-top: 1px solid color-mix(in srgb, var(--ios-orange) 34%, var(--ios-separator));
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ios-orange) 5%, var(--ios-card)),
+      var(--ios-card) 45%
+    );
+}
+
+html body .scenario-card.scenario-archived {
+  border-top: 1px solid var(--ios-separator);
+  opacity: 0.72;
+}
+
+html body .scenario-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .scenario-card-top strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+html body .scenario-card-top code {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .scenario-card > p {
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-meta {
+  gap: 8px;
+}
+
+html body .scenario-meta > div {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-separator) 68%, transparent);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .scenario-meta dt {
+  color: var(--ios-tertiary-label);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+
+html body .scenario-meta dd {
+  color: var(--ios-label);
+}
+
+html body .scenario-card-actions {
+  gap: 8px;
+  padding-top: 6px;
+}
+
+html body .scenario-card-actions .ghost-button,
+html body .scenario-card-actions .primary-button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+html body .scenario-card-actions .icon-button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+}
+
+html body .drawer-panel.scenario-drawer {
+  width: min(780px, 100vw);
+}
+
+html body .scenario-form {
+  gap: 16px;
+  padding: 20px 22px 26px;
+}
+
+html body .scenario-form label {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .scenario-form input,
+html body .scenario-form select,
+html body .scenario-form textarea {
+  color: var(--ios-label);
+}
+
+html body .scenario-test-hint {
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ios-orange) 10%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .scenario-test-loading {
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-test-result {
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .scenario-test-eyebrow {
+  color: var(--ios-tertiary-label);
+}
+
+html body .scenario-test-status.is-success,
+html body .scenario-test-attempt-status.is-succeeded {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 14%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .scenario-test-status.is-failed,
+html body .scenario-test-attempt-status.is-failed {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .scenario-test-status.is-blocked {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 14%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .scenario-test-status.is-pending {
+  border-color: color-mix(in srgb, var(--ios-blue) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-blue) 13%, transparent);
+  color: var(--ios-accent);
+}
+
+html body .scenario-test-meta > div,
+html body .scenario-test-attempts li {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .scenario-test-meta dt,
+html body .scenario-test-attempts code,
+html body .scenario-test-attempts small,
+html body .scenario-test-muted {
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-test-fallback.is-used {
+  color: var(--ios-warning-text);
+}
+
+html body .scenario-test-fallback.is-not-used {
+  color: var(--ios-success-text);
+}
+
+html body .scenario-test-run-notice {
+  border: 1px solid color-mix(in srgb, var(--ios-blue) 26%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-blue) 10%, transparent);
+}
+
+html body .scenario-test-run-notice p {
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-test-error {
+  border: 1px solid color-mix(in srgb, var(--ios-red) 30%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-red) 10%, transparent);
+}
+
+html body .scenario-test-error strong,
+html body .scenario-test-error code {
+  color: var(--ios-danger-text);
+}
+
+html body .scenario-test-attempt-status {
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .scenario-test-output {
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.6;
+}
+
+html body .scenario-test-rendered {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .scenario-test-rendered summary {
+  color: var(--ios-secondary-label);
+}
+
+/* AI monitor, queue health and call diagnostics */
+
+html body .ai-queue-health {
+  margin-bottom: 0;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      24rem 13rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 11%, transparent),
+      transparent 66%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .ai-queue-health.is-degraded {
+  border-color: color-mix(in srgb, var(--ios-orange) 26%, var(--ios-separator));
+  background:
+    radial-gradient(
+      24rem 13rem at 100% 0%,
+      color-mix(in srgb, var(--ios-orange) 13%, transparent),
+      transparent 66%
+    ),
+    var(--ios-card);
+}
+
+html body .ai-queue-health.is-critical {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+  background:
+    radial-gradient(
+      24rem 13rem at 100% 0%,
+      color-mix(in srgb, var(--ios-red) 13%, transparent),
+      transparent 66%
+    ),
+    var(--ios-card);
+}
+
+html body .ai-queue-health-kicker {
+  color: var(--ios-accent);
+  letter-spacing: 0.09em;
+}
+
+html body .ai-queue-health h2 {
+  color: var(--ios-label);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+html body .ai-queue-health-status {
+  padding: 6px 11px;
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-card-translucent);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-queue-health.is-ok .ai-queue-health-status {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .ai-queue-health.is-degraded .ai-queue-health-status {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-queue-health.is-critical .ai-queue-health-status {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .ai-queue-health-grid {
+  gap: 10px;
+}
+
+html body .ai-queue-health-grid > div {
+  padding: 13px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card-translucent);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-queue-health-grid > div svg {
+  color: var(--ios-accent);
+}
+
+html body .ai-queue-health-grid span {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-queue-health-grid strong {
+  color: var(--ios-label);
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+html body .ai-queue-health-footer {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+html body .ai-kpi {
+  display: grid;
+  min-height: 110px;
+  align-content: space-between;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      14rem 8rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 9%, transparent),
+      transparent 68%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .ai-kpi span {
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+html body .ai-kpi strong {
+  color: var(--ios-label);
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+html body .ai-monitor-error {
+  margin-bottom: 0;
+}
+
+html body .ai-monitor-filter-head {
+  margin-bottom: 14px;
+}
+
+html body .ai-monitor-filter-head h2 {
+  color: var(--ios-label);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+html body .ai-monitor-filter-head p {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-monitor-filter-grid {
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .ai-monitor-filter-grid label {
+  gap: 6px;
+}
+
+html body .ai-active-filters {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+html body .ai-filter-chip {
+  min-height: 30px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 24%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .ai-filter-chip span {
+  color: var(--ios-accent);
+}
+
+html body .ai-usage-state.is-success {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .ai-usage-state.is-danger {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .ai-usage-state.is-pending {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-subline {
+  color: var(--ios-secondary-label);
+}
+
+html body .drawer-panel.ai-monitor-drawer {
+  width: min(680px, 100vw);
+}
+
+html body .ai-drawer-content {
+  gap: 18px;
+  padding: 20px 22px 28px;
+  color: var(--ios-label);
+}
+
+html body .ai-drawer-content > section {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+html body .ai-drawer-content h3 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+html body .ai-alert {
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-red) 10%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .ai-timeline > li::before {
+  background: var(--ios-separator-strong);
+}
+
+html body .ai-timeline-marker {
+  border-color: var(--ios-card);
+  background: var(--ios-accent);
+  box-shadow: 0 0 0 1px var(--ios-separator-strong);
+}
+
+html body .ai-timeline-head strong {
+  color: var(--ios-label);
+}
+
+html body .ai-timeline p,
+html body .ai-timeline small {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-operations-panel {
+  margin-top: 0;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .ai-operations-title h3 {
+  font-size: 14px;
+}
+
+html body .ai-operations-title p,
+html body .ai-operation-hint {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-review-state {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-review-state.is-investigating {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .ai-review-state.is-resolved {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .ai-review-state.is-ignored {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-operation-grid {
+  gap: 10px;
+}
+
+html body .ai-operation-grid label,
+html body .ai-operation-note {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-operation-item::before {
+  background: var(--ios-separator-strong);
+}
+
+html body .ai-operation-marker {
+  background: var(--ios-tertiary-label);
+}
+
+html body .ai-operation-item.is-succeeded .ai-operation-marker {
+  background: var(--ios-green);
+}
+
+html body .ai-operation-item.is-failed .ai-operation-marker {
+  background: var(--ios-red);
+}
+
+html body .ai-operation-heading span,
+html body .ai-operation-meta,
+html body .ai-operation-item small {
+  color: var(--ios-secondary-label);
+}
+
+html body .ai-operation-review {
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 24%, transparent);
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+/* Workflow Studio */
+
+html body .workflow-action-banner {
+  padding: 11px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+}
+
+html body .workflow-action-banner.is-error {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-red) 10%, var(--ios-card));
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-action-banner.is-success {
+  border-color: color-mix(in srgb, var(--ios-green) 28%, var(--ios-separator));
+  background: color-mix(in srgb, var(--ios-green) 10%, var(--ios-card));
+  color: var(--ios-success-text);
+}
+
+html body .workflow-studio {
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .workflow-studio.is-focus-mode {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body .workflow-studio .workflow-library {
+  border-right: 1px solid var(--ios-separator);
+  background: var(--ios-card-translucent);
+  backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+}
+
+html body .workflow-studio .workflow-library-head strong {
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+html body .workflow-studio .workflow-library-head span {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-library-filters {
+  gap: 8px;
+}
+
+html body .workflow-studio .workflow-library-list {
+  gap: 6px;
+  padding: 0 10px 12px;
+}
+
+html body .workflow-studio .workflow-library-item {
+  gap: 6px;
+  min-height: 58px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--ios-label);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .workflow-studio .workflow-library-item:hover {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-library-item.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: none;
+}
+
+html body .workflow-studio .workflow-library-item small,
+html body .workflow-studio .workflow-library-item-meta {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-library-empty {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-status {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-status-active,
+html body .workflow-studio .workflow-status-published {
+  border-color: color-mix(in srgb, var(--ios-green) 24%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .workflow-studio .workflow-status-disabled,
+html body .workflow-studio .workflow-status-draft {
+  border-color: color-mix(in srgb, var(--ios-orange) 24%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-studio .workflow-status-archived {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-workspace {
+  background: var(--ios-canvas);
+}
+
+html body .workflow-studio .workflow-toolbar {
+  border-bottom: 1px solid var(--ios-separator);
+  background: var(--ios-glass-strong);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ios-card) 70%, transparent);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+}
+
+html body .workflow-studio .workflow-toolbar-title {
+  min-width: 0;
+}
+
+html body .workflow-studio .workflow-toolbar-title > div {
+  min-width: 0;
+}
+
+html body .workflow-studio .workflow-toolbar-title h2 {
+  overflow-wrap: anywhere;
+  color: var(--ios-label);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html body .workflow-studio .workflow-toolbar-eyebrow {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-dirty {
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-studio .workflow-view-toggle {
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-view-toggle button {
+  min-height: 30px;
+  border-radius: 8px;
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-view-toggle button.is-active {
+  background: var(--ios-card);
+  color: var(--ios-label);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .workflow-studio .workflow-focus-toggle.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-focus-status {
+  border-bottom: 1px solid var(--ios-separator);
+  background: var(--ios-glass);
+  color: var(--ios-secondary-label);
+  backdrop-filter: blur(var(--ios-blur));
+  -webkit-backdrop-filter: blur(var(--ios-blur));
+}
+
+html body .workflow-studio .workflow-focus-status > span:first-child {
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-focus-status kbd {
+  border: 1px solid var(--ios-separator);
+  border-radius: 6px;
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-canvas-toolbar {
+  border-bottom: 1px solid var(--ios-separator);
+  background: var(--ios-glass-strong);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+}
+
+html body .workflow-studio .workflow-node-palette,
+html body .workflow-studio .workflow-canvas-controls {
+  gap: 6px;
+}
+
+html body .workflow-studio .workflow-node-palette button,
+html body .workflow-studio .workflow-canvas-controls button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 10px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .workflow-studio .workflow-node-palette button:hover:not(:disabled),
+html body .workflow-studio .workflow-canvas-controls button:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ios-accent) 32%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-canvas-controls span {
+  color: var(--ios-secondary-label);
+  font-variant-numeric: tabular-nums;
+}
+
+html body .workflow-studio .workflow-canvas-scroll {
+  background-color: var(--ios-canvas);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--ios-separator-strong) 24%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ios-separator-strong) 24%, transparent) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 30% 20%,
+      color-mix(in srgb, var(--ios-accent) 7%, transparent),
+      transparent 36%
+    );
+}
+
+html body .workflow-studio .workflow-edge-layer {
+  color: var(--ios-separator-strong);
+}
+
+html body .workflow-studio .workflow-edge:hover .workflow-edge-line,
+html body .workflow-studio .workflow-edge.is-selected .workflow-edge-line {
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-edge-label {
+  fill: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-node {
+  border: 1px solid
+    color-mix(in srgb, var(--workflow-node-color) 26%, var(--ios-separator));
+  border-radius: 16px;
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--workflow-node-color) 6%, var(--ios-card)),
+      var(--ios-card) 62%
+    );
+  box-shadow: var(--ios-shadow-sm);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease),
+    opacity var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .workflow-studio .workflow-node:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--workflow-node-color) 52%,
+    var(--ios-separator)
+  );
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--workflow-node-color) 12%, transparent),
+    var(--ios-shadow-xs);
+}
+
+html body .workflow-studio .workflow-node.is-selected {
+  border-color: var(--workflow-node-color);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--workflow-node-color) 17%, transparent),
+    var(--ios-shadow-sm);
+}
+
+html body .workflow-studio .workflow-node:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--workflow-node-color) 34%, transparent);
+  outline-offset: 3px;
+}
+
+html body .workflow-studio .workflow-node.is-connection-source {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 30%, transparent);
+  outline-offset: 2px;
+}
+
+html body .workflow-studio .workflow-node-icon {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--workflow-node-color) 13%, var(--ios-card));
+}
+
+html body .workflow-studio .workflow-node-id {
+  color: var(--ios-tertiary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-node > strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-node > p {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-node-foot {
+  border-top-color: var(--ios-separator);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-node-link {
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--workflow-node-color) 12%, transparent);
+}
+
+html body .workflow-studio .workflow-node-readonly {
+  color: var(--ios-success-text);
+}
+
+html body .workflow-studio .workflow-minimap {
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-glass-strong);
+  box-shadow: var(--ios-shadow-sm);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+}
+
+html body .workflow-studio .workflow-minimap-title {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-minimap-surface {
+  border: 1px solid var(--ios-separator);
+  background-color: var(--ios-fill);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--ios-separator-strong) 28%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ios-separator-strong) 28%, transparent) 1px,
+      transparent 1px
+    );
+}
+
+html body .workflow-studio .workflow-minimap-node.is-selected {
+  outline-color: var(--ios-card);
+  box-shadow: 0 0 0 2px var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-connect-hint {
+  border: 1px solid color-mix(in srgb, var(--ios-accent) 34%, transparent);
+  background: var(--ios-glass-strong);
+  color: var(--ios-accent);
+  box-shadow: var(--ios-shadow-sm);
+  backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(180%);
+}
+
+html body .workflow-studio .workflow-published-empty,
+html body .workflow-studio .workflow-no-selection {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-published-empty strong,
+html body .workflow-studio .workflow-no-selection strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-inspector {
+  border-left: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+}
+
+html body .workflow-studio .workflow-inspector-tabs {
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--ios-separator);
+  border-radius: 0;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-inspector-tabs button {
+  min-height: 34px;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-inspector-tabs button.is-active {
+  background: var(--ios-card);
+  color: var(--ios-label);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .workflow-studio .workflow-inspector-body {
+  padding: 14px;
+}
+
+html body .workflow-studio .workflow-inspector-section {
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .workflow-studio .workflow-section-title {
+  color: var(--ios-label);
+  font-size: 12px;
+}
+
+html body .workflow-studio .workflow-inspector label {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-inspector input,
+html body .workflow-studio .workflow-inspector textarea {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  background: var(--ios-field);
+  color: var(--ios-label);
+  font-size: 12px;
+}
+
+html body .workflow-studio .workflow-inspector input:read-only {
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-inspector textarea {
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.55;
+}
+
+html body .workflow-studio .workflow-switch-row {
+  padding: 9px 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-inline-error {
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-studio .workflow-inspector-empty,
+html body .workflow-studio .workflow-debug-empty {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-inspector-empty-icon {
+  border: 1px solid var(--ios-separator);
+  border-radius: 15px;
+  background: var(--ios-fill);
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-inspector-empty strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-inspector-empty-stats span {
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-inspector-empty-stats strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-version-item {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-version-item p,
+html body .workflow-studio .workflow-version-item small,
+html body .workflow-studio .workflow-muted {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-diff-grid,
+html body .workflow-studio .workflow-check-summary div {
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-diff-grid span,
+html body .workflow-studio .workflow-check-summary span {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-check-item {
+  border: 1px solid var(--ios-separator);
+  border-left-width: 3px;
+  border-radius: 10px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-check-item.is-error {
+  border-left-color: var(--ios-red);
+}
+
+html body .workflow-studio .workflow-check-item.is-warning {
+  border-left-color: var(--ios-orange);
+}
+
+html body .workflow-studio .workflow-check-item p,
+html body .workflow-studio .workflow-check-item small {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-debug-console {
+  border-top: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-debug-head {
+  min-height: 44px;
+  padding: 10px 16px;
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-debug-head small {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-debug-body {
+  gap: 16px;
+  border-top: 1px solid var(--ios-separator);
+  padding: 16px 18px 20px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-run-mode {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-run-mode button {
+  min-height: 36px;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-run-mode button.is-active {
+  background: var(--ios-card);
+  color: var(--ios-label);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .workflow-studio .workflow-live-warning {
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 30%, var(--ios-separator));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ios-orange) 10%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-studio .workflow-debug-input label {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-debug-input textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.55;
+}
+
+html body .workflow-studio .workflow-run-history {
+  gap: 8px;
+  border-top-color: var(--ios-separator);
+}
+
+html body .workflow-studio .workflow-run-history-head strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-run-history-head small {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-run-history-item {
+  min-height: 40px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-run-history-item:hover,
+html body .workflow-studio .workflow-run-history-item.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 34%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+}
+
+html body .workflow-studio .workflow-run-history-meta strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-run-history-meta small,
+html body .workflow-studio .workflow-run-history-item > small,
+html body .workflow-studio .workflow-run-history-empty {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-run-history-empty {
+  border: 1px dashed var(--ios-separator-strong);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .workflow-studio .workflow-run-badge {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-run-badge.is-queued {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-studio .workflow-run-badge.is-running {
+  border-color: color-mix(in srgb, var(--ios-blue) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-blue) 13%, transparent);
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-run-badge.is-succeeded {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .workflow-studio .workflow-run-badge.is-failed {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-studio .workflow-run-badge.is-cancelled {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-run-badge.is-blocked {
+  border-color: color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-orange) 13%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-studio .workflow-cancel-run {
+  min-height: 32px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+  color: var(--ios-danger-text);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-run-progress {
+  background: var(--ios-fill-strong);
+}
+
+html body .workflow-studio .workflow-run-progress span {
+  background: linear-gradient(90deg, var(--ios-accent), var(--ios-green));
+}
+
+html body .workflow-studio .workflow-debug-summary {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-timeline {
+  gap: 6px;
+}
+
+html body .workflow-studio .workflow-timeline details {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-card);
+}
+
+html body .workflow-studio .workflow-timeline summary strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-studio .workflow-timeline summary small,
+html body .workflow-studio .workflow-timeline summary > span:last-child {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-timeline-index {
+  border-radius: 7px;
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .workflow-studio .workflow-timeline-io {
+  border-top-color: var(--ios-separator);
+}
+
+html body .workflow-studio .workflow-timeline-io label {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-studio .workflow-timeline-io pre,
+html body .workflow-studio .workflow-final-output pre {
+  padding: 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 10px;
+  background: var(--ios-fill);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.55;
+}
+
+html body .workflow-studio .workflow-debug-errors p {
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-studio .workflow-node-test {
+  padding: 12px !important;
+  border: 1px solid
+    color-mix(in srgb, var(--ios-accent) 22%, var(--ios-separator));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ios-accent) 4%, var(--ios-card));
+}
+
+html body .workflow-studio .workflow-node-test-upstream,
+html body .workflow-studio .workflow-node-test-result-head small,
+html body .workflow-studio .workflow-node-test-metrics {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-node-test-upstream code {
+  border: 1px solid var(--ios-separator);
+  border-radius: 8px;
+  background: var(--ios-card);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-node-test-error {
+  border-left: 3px solid var(--ios-red);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ios-red) 10%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-studio .workflow-node-test-result {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-studio .workflow-node-test-result.is-failed,
+html body .workflow-studio .workflow-node-test-result.is-rejected {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+}
+
+html body .workflow-studio .workflow-node-test-badge {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-studio .workflow-node-test-badge.is-succeeded {
+  border-color: color-mix(in srgb, var(--ios-green) 26%, transparent);
+  background: color-mix(in srgb, var(--ios-green) 13%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .workflow-studio .workflow-node-test-badge.is-failed,
+html body .workflow-studio .workflow-node-test-badge.is-rejected {
+  border-color: color-mix(in srgb, var(--ios-red) 28%, transparent);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+  color: var(--ios-danger-text);
+}
+
+html body .workflow-studio .workflow-node-test-code {
+  color: var(--ios-danger-text);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-studio .workflow-node-test-result pre {
+  padding: 10px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 10px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  line-height: 1.55;
+}
+
+/* Workflow dialogs and template picker */
+
+html body .workflow-dialog-form {
+  gap: 16px;
+  padding: 20px 22px 26px;
+}
+
+html body .workflow-publish-dialog {
+  gap: 18px;
+  padding: 20px 22px 26px;
+}
+
+html body .workflow-publish-dialog > label {
+  color: var(--ios-secondary-label);
+  font-weight: 600;
+}
+
+html body .workflow-publish-gate {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-green) 26%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-green) 10%, transparent);
+  color: var(--ios-success-text);
+}
+
+html body .workflow-publish-section h3 {
+  color: var(--ios-label);
+}
+
+html body .workflow-template-dialog {
+  gap: 20px;
+  padding: 20px 22px 26px;
+}
+
+html body .workflow-template-picker-head strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-template-picker-head span {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-list {
+  gap: 8px;
+}
+
+html body .workflow-template-card {
+  gap: 10px;
+  min-height: 72px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .workflow-template-card:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 32%, var(--ios-separator));
+  background: var(--ios-fill);
+}
+
+html body .workflow-template-card.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 44%, var(--ios-separator));
+  background: var(--ios-accent-soft);
+  box-shadow: none;
+}
+
+html body .workflow-template-card-icon {
+  border-radius: 11px;
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+html body .workflow-template-card-top strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-template-card-top small,
+html body .workflow-template-card-body > span:not(.workflow-template-card-top),
+html body .workflow-template-card-body > small {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-empty {
+  border: 1px dashed var(--ios-separator-strong);
+  border-radius: 14px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-preview {
+  border-left: 1px solid var(--ios-separator);
+}
+
+html body .workflow-template-preview-head h3 {
+  color: var(--ios-label);
+}
+
+html body .workflow-template-preview-head p {
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-category {
+  color: var(--ios-accent);
+}
+
+html body .workflow-template-stats span {
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-stats strong {
+  color: var(--ios-label);
+}
+
+html body .workflow-template-bindings {
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 28%, var(--ios-separator));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ios-orange) 10%, transparent);
+  color: var(--ios-warning-text);
+}
+
+html body .workflow-template-node,
+html body .workflow-template-edge-list > div {
+  border: 1px solid var(--ios-separator);
+  border-radius: 11px;
+  background: var(--ios-fill);
+}
+
+html body .workflow-template-node-type {
+  border: 1px solid var(--ios-separator);
+  background: var(--ios-card);
+  color: var(--ios-secondary-label);
+}
+
+html body .workflow-template-node code,
+html body .workflow-template-edge-list code {
+  color: var(--ios-secondary-label);
+  font-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html body .workflow-template-edge-list small {
+  color: var(--ios-accent);
+}
+
+html body .workflow-template-form {
+  border-top-color: var(--ios-separator);
+}
+
+/* Touch targets, focus and compact layouts */
+
+html body .ai-center-panel :is(button, select, input),
+html body .ai-prompts-panel :is(button, select, input),
+html body .ai-monitor-filter-panel :is(button, select, input),
+html body .scenario-toolbar :is(button, select, input),
+html body .ai-prompt-workbench :is(button, select, input, textarea),
+html body .ai-drawer-content :is(button, select, input, textarea),
+html body .scenario-form :is(button, select, input, textarea) {
+  scroll-margin: 16px;
+}
+
+html body .ai-prompt-context-source:has(input:focus-visible),
+html body .workflow-template-card:focus-visible,
+html body .workflow-timeline summary:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 32%, transparent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  html body .ai-prompt-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .ai-prompt-toolbar > input {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  html body .ai-prompt-filter-field {
+    max-width: none;
+  }
+
+  html body .ai-prompt-toolbar-actions {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 760px) {
+  html body .ai-center-panel,
+  html body .ai-prompts-panel,
+  html body .ai-monitor-filter-panel {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .ai-center-panel .tab-list {
+    display: flex;
+    width: 100%;
+  }
+
+  html body .ai-center-panel .tab-button {
+    flex: 1;
+    min-height: var(--ios-touch-target);
+    padding: 0 12px;
+  }
+
+  html body .ai-center-panel .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  html body .ai-center-panel .filter-bar .filter-actions {
+    justify-content: stretch;
+  }
+
+  html body .ai-center-panel .filter-bar .filter-actions button {
+    flex: 1;
+  }
+
+  html body .ai-prompt-toolbar {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  html body .ai-prompt-toolbar > input,
+  html body .ai-prompt-toolbar-actions {
+    grid-column: auto;
+  }
+
+  html body .ai-prompt-toolbar-actions button {
+    width: 100%;
+  }
+
+  html body .ai-prompt-workbench,
+  html body .ai-prompt-editor-form,
+  html body .ai-drawer-content,
+  html body .scenario-form,
+  html body .ai-runtime-drawer-body,
+  html body .workflow-dialog-form,
+  html body .workflow-publish-dialog,
+  html body .workflow-template-dialog {
+    padding: 16px;
+  }
+
+  html body .ai-prompt-meta {
+    align-items: flex-start;
+  }
+
+  html body .ai-prompt-editor-panel,
+  html body .ai-prompt-metadata-section,
+  html body .ai-test-result {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  html body .ai-kv {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  html body .ai-kv > span {
+    padding: 9px 0 3px;
+    border-bottom: 0;
+  }
+
+  html body .ai-kv > strong {
+    padding: 0 0 9px;
+    border-bottom: 1px solid var(--ios-separator);
+  }
+
+  html body .ai-kv > strong:nth-last-child(1) {
+    border-bottom: 0;
+  }
+
+  html body .scenario-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .scenario-kpi {
+    min-height: 88px;
+    padding: 14px 16px;
+  }
+
+  html body .scenario-kpi strong {
+    font-size: 25px;
+  }
+
+  html body .scenario-toolbar {
+    padding: 12px;
+  }
+
+  html body .scenario-card {
+    padding: 16px;
+  }
+
+  html body .scenario-card-actions button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .scenario-card-actions .icon-button {
+    width: var(--ios-touch-target);
+    height: var(--ios-touch-target);
+  }
+
+  html body .ai-operation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  html body .ai-operation-actions > button,
+  html body .ai-operation-grid > button {
+    width: 100%;
+  }
+
+  html body .workflow-studio .workflow-inspector {
+    border-top: 1px solid var(--ios-separator);
+    border-left: 0;
+  }
+
+  html body .workflow-studio .workflow-debug-body {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  html body .workflow-template-dialog {
+    gap: 16px;
+  }
+
+  html body .workflow-template-preview {
+    border-top: 1px solid var(--ios-separator);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  html body .scenario-summary {
+    grid-template-columns: 1fr;
+  }
+
+  html body .scenario-kpi {
+    min-height: 76px;
+  }
+
+  html body .ai-queue-health {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .ai-queue-health-heading {
+    align-items: flex-start;
+  }
+
+  html body .ai-queue-health-grid {
+    grid-template-columns: 1fr;
+  }
+
+  html body .ai-prompt-test-mode-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 920px), (pointer: coarse) {
+  html body .ai-center-panel :is(.tab-button, button),
+  html body .ai-prompts-panel button,
+  html body .ai-filter-chip,
+  html body .ai-version-option,
+  html body .ai-operation-actions button,
+  html body .ai-prompt-test-actions button,
+  html body .scenario-card-actions button,
+  html body .workflow-studio .workflow-node-palette button,
+  html body .workflow-studio .workflow-canvas-controls button,
+  html body .workflow-studio .workflow-toolbar-actions button,
+  html body .workflow-studio .workflow-inspector-tabs button,
+  html body .workflow-studio .workflow-run-mode button,
+  html body .workflow-studio .workflow-debug-head,
+  html body .workflow-studio .workflow-run-history-item,
+  html body .workflow-template-card {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .workflow-studio .workflow-inspector input,
+  html body .workflow-studio .workflow-inspector textarea,
+  html body .workflow-studio .workflow-debug-input textarea {
+    min-height: var(--ios-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .ai-version-option,
+  html body .scenario-card,
+  html body .workflow-studio .workflow-library-item,
+  html body .workflow-studio .workflow-node,
+  html body .workflow-studio .workflow-node-palette button,
+  html body .workflow-studio .workflow-canvas-controls button,
+  html body .workflow-template-card,
+  html body .ai-prompt-context-source {
+    transition: none;
+  }
+}

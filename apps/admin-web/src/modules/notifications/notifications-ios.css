@@ -1,0 +1,1253 @@
+/*
+ * iOS inbox, grouped-list, and management-sheet treatment for notifications.
+ * Uses the shared --ios-* tokens from styles/ios-theme.css; Markdown rendering
+ * continues to live in notificationsMarkdown.css.
+ */
+
+html body .notifications-ios {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html body .notifications-ios .hero-banner {
+  min-width: 0;
+  padding: clamp(20px, 2.8vw, 30px);
+  border-radius: var(--ios-radius-xl);
+}
+
+html body .notifications-ios .hero-header {
+  align-items: flex-start;
+  gap: 18px;
+}
+
+html body .notifications-ios .hero-heading {
+  min-width: 0;
+}
+
+html body .notifications-ios .hero-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+html body .notifications-ios .hero-actions {
+  gap: 8px;
+}
+
+html body .notifications-ios .hero-kpi-strip {
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+html body .notifications-ios .hero-kpi {
+  min-width: 0;
+  min-height: 102px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  text-align: left;
+}
+
+html body .notifications-ios .hero-kpi-label {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .notifications-ios .hero-kpi-value {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.1;
+}
+
+html body .notifications-ios .hero-kpi-hint {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+html body .notifications-ios .panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 24px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+/* Management section switcher */
+
+html body .notifications-ios .notification-admin-nav {
+  padding: 6px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+  backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(160%);
+}
+
+html body .notifications-ios .notification-admin-nav .status-tabs-bar {
+  margin: 0;
+  border: 0;
+}
+
+html body .notifications-ios .notification-admin-nav .status-tabs {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html body .notifications-ios .notification-admin-nav .status-tab {
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Notification inbox */
+
+html body .notifications-ios .notification-panel {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+
+html body .notifications-ios .notification-panel .status-tabs-bar {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+html body .notifications-ios .notification-panel .status-tabs {
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html body .notifications-ios .notification-panel .status-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+html body .notifications-ios .notification-search {
+  width: min(100%, 440px);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html body .notifications-ios .notification-search input {
+  min-width: 0;
+  min-height: 42px;
+  flex: 1 1 240px;
+  padding: 0 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-label);
+  background: var(--ios-field);
+  transition:
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .notifications-ios .notification-search input:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 68%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+  outline: none;
+}
+
+html body .notifications-ios .notification-search .ghost-button {
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 0 15px;
+}
+
+html body .notifications-ios .notification-list {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .notifications-ios .notification-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 78px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--ios-separator);
+  border-radius: 0;
+  color: var(--ios-label);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: none;
+  transition:
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .notifications-ios .notification-card:last-child {
+  border-bottom: 0;
+}
+
+html body .notifications-ios .notification-card:hover,
+html body .notifications-ios .notification-card:focus-visible {
+  border-color: var(--ios-separator);
+  background: var(--ios-fill);
+  box-shadow: none;
+  outline: none;
+  transform: none;
+}
+
+html body .notifications-ios .notification-card:focus-visible {
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ios-accent) 36%, transparent);
+}
+
+html body .notifications-ios .notification-card.unread {
+  border-left: 0;
+  background: color-mix(in srgb, var(--ios-accent) 4%, var(--ios-card));
+  box-shadow: inset 3px 0 0 var(--ios-accent);
+}
+
+html body .notifications-ios .notification-card.unread:hover,
+html body .notifications-ios .notification-card.unread:focus-visible {
+  background: color-mix(in srgb, var(--ios-accent) 7%, var(--ios-card));
+  box-shadow:
+    inset 3px 0 0 var(--ios-accent),
+    inset 0 0 0 1px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+}
+
+html body .notifications-ios .notification-card-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .notifications-ios .notification-card-main {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+html body .notifications-ios .notification-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+html body .notifications-ios .notification-card-main > strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+html body .notifications-ios .notification-card-content {
+  overflow: hidden;
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .notifications-ios .notification-unread-dot {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+html body .notifications-ios .notification-empty {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 18px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  text-align: center;
+}
+
+html body .notifications-ios .notification-empty strong {
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .notifications-ios .notification-empty span {
+  color: var(--ios-secondary-label);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Detail drawers and Markdown surfaces */
+
+html body .notifications-ios .notification-detail {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 4px 2px 24px;
+}
+
+html body .notifications-ios .notification-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 9px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html body .notifications-ios .notification-detail-content {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+html body .notifications-ios .notification-detail > p {
+  margin: 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .notifications-ios .notification-detail > .detail-list {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .notifications-ios .notification-detail > .detail-list .detail-row {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+}
+
+html body .notifications-ios .notification-detail > .detail-list .detail-row:last-child {
+  border-bottom: 0;
+}
+
+html body .notifications-ios .notification-detail > .detail-list .detail-row span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .notifications-ios .notification-detail > .detail-list .detail-row strong {
+  min-width: 0;
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+html body .notifications-ios .notification-template-preview {
+  max-height: 420px;
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-family: var(--ios-system-font);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+html body .notifications-ios .notification-delivery-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 28%, var(--ios-separator));
+  border-radius: 16px;
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 9%, var(--ios-card));
+}
+
+html body .notifications-ios .notification-delivery-error > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+html body .notifications-ios .notification-delivery-error > div {
+  min-width: 0;
+}
+
+html body .notifications-ios .notification-delivery-error strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+html body .notifications-ios .notification-delivery-error p {
+  margin: 4px 0 0;
+  color: var(--ios-danger-text);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+html body .notifications-ios .notification-attempt-list {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+html body .notifications-ios .notification-attempt-list h4 {
+  margin: 0 0 2px;
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+html body .notifications-ios .notification-attempt-list > p {
+  margin: 0;
+  color: var(--ios-secondary-label);
+  font-size: 12.5px;
+}
+
+html body .notifications-ios .notification-attempt {
+  display: grid;
+  grid-template-columns: minmax(72px, 0.55fr) minmax(82px, 0.65fr) minmax(0, 1.4fr);
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html body .notifications-ios .notification-attempt > span:first-child {
+  color: var(--ios-secondary-label);
+}
+
+html body .notifications-ios .notification-attempt > strong {
+  font-weight: 650;
+}
+
+html body .notifications-ios .notification-attempt small {
+  grid-column: 1 / -1;
+  color: var(--ios-danger-text);
+  overflow-wrap: anywhere;
+}
+
+/* Announcement, template, and delivery management */
+
+html body .notifications-ios .notification-filter-bar {
+  grid-template-columns:
+    minmax(150px, 0.8fr)
+    minmax(150px, 0.8fr)
+    minmax(220px, 1.6fr)
+    auto;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .notifications-ios .notification-filter-bar label {
+  min-width: 0;
+  gap: 6px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .notifications-ios .notification-filter-bar input,
+html body .notifications-ios .notification-filter-bar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .notifications-ios .notification-filter-bar input:focus,
+html body .notifications-ios .notification-filter-bar select:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 68%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+  outline: none;
+}
+
+html body .notifications-ios .notification-filter-bar .filter-actions {
+  min-height: 42px;
+  gap: 8px;
+}
+
+html body .notifications-ios .notification-filter-bar .filter-actions button {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+
+html body .notifications-ios .announcement-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body .notifications-ios .announcement-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ios-label);
+}
+
+html body .notifications-ios .announcement-table thead th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  background: color-mix(in srgb, var(--ios-fill) 72%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+html body .notifications-ios .announcement-table tbody td {
+  height: auto;
+  min-height: 52px;
+  max-width: 280px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  font-size: 13px;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+html body .notifications-ios .announcement-table tbody td:first-child {
+  max-width: 360px;
+  vertical-align: top;
+}
+
+html body .notifications-ios .announcement-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .notifications-ios .announcement-table tbody tr {
+  transition: background var(--ios-duration-fast) var(--ios-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .notifications-ios .announcement-table tbody tr:hover {
+    background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+  }
+}
+
+html body .notifications-ios td.announcement-excerpt {
+  max-width: 320px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ios-secondary-label);
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .notifications-ios .announcement-title-button {
+  max-width: 100%;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ios-label);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .notifications-ios .announcement-title-button:hover {
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .notifications-ios .announcement-title-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ios-accent) 34%, transparent);
+  outline-offset: 1px;
+}
+
+html body .notifications-ios .announcement-title-button svg {
+  flex: 0 0 auto;
+  color: var(--ios-accent);
+}
+
+html body .notifications-ios .announcement-title-button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .notifications-ios .announcement-title-button + .announcement-excerpt {
+  max-width: 480px;
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html body .notifications-ios .announcement-scheduled-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ios-warning-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html body .notifications-ios .table-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+html body .notifications-ios .table-actions button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-accent);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    transform var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .notifications-ios .table-actions button:hover {
+  background: var(--ios-accent-soft);
+}
+
+html body .notifications-ios .table-actions button:active {
+  transform: scale(0.97);
+}
+
+html body .notifications-ios .table-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+html body .notifications-ios .table-actions .danger-link {
+  color: var(--ios-danger-text);
+}
+
+html body .notifications-ios .table-actions .danger-link:hover {
+  background: color-mix(in srgb, var(--ios-red) 12%, transparent);
+}
+
+html body .notifications-ios .announcement-table .empty-state {
+  min-height: 180px;
+  gap: 8px;
+  padding: 24px 16px;
+  color: var(--ios-secondary-label);
+  text-align: center;
+}
+
+html body .notifications-ios .list-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .notifications-ios .list-pagination select,
+html body .notifications-ios .list-pagination .ghost-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .notifications-ios .list-pagination .ghost-button:disabled {
+  opacity: 0.45;
+}
+
+/* Announcement and template sheets */
+
+html body .notifications-ios .announcement-form-modal {
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(90vh, 860px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+html body .notifications-ios .announcement-form-modal .modal-header {
+  padding: 18px 20px;
+}
+
+html body .notifications-ios .announcement-form-modal .modal-header h3 {
+  font-size: 18px;
+}
+
+html body .notifications-ios .announcement-form-modal .modal-header > div > p {
+  margin: 4px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .notifications-ios .announcement-form-grid {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px 12px;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+html body .notifications-ios .announcement-title-field,
+html body .notifications-ios .announcement-content-field,
+html body .notifications-ios .announcement-pinned-field,
+html body .notifications-ios .announcement-email-field {
+  grid-column: 1 / -1;
+}
+
+html body .notifications-ios .modal-field {
+  min-width: 0;
+  gap: 7px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .notifications-ios .modal-field input,
+html body .notifications-ios .modal-field select,
+html body .notifications-ios .modal-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .notifications-ios .modal-field input,
+html body .notifications-ios .modal-field select {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+html body .notifications-ios .modal-field textarea {
+  min-height: 150px;
+  padding: 11px 12px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+html body .notifications-ios .announcement-content-field textarea {
+  min-height: 220px;
+}
+
+html body .notifications-ios .modal-field input:focus,
+html body .notifications-ios .modal-field select:focus,
+html body .notifications-ios .modal-field textarea:focus {
+  border-color: color-mix(in srgb, var(--ios-accent) 68%, var(--ios-separator));
+  background: var(--ios-card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ios-accent) 14%, transparent);
+  outline: none;
+}
+
+html body .notifications-ios .modal-field small {
+  color: var(--ios-secondary-label);
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+html body .notifications-ios .announcement-field-hint {
+  display: block;
+  color: var(--ios-secondary-label);
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+html body .notifications-ios .announcement-schedule-notice {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+html body .notifications-ios .checkbox-field {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+html body .notifications-ios .checkbox-field input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  accent-color: var(--ios-accent);
+}
+
+html body .notifications-ios .announcement-content-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+html body .notifications-ios .announcement-content-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  background: var(--ios-fill);
+}
+
+html body .notifications-ios .announcement-content-mode button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html body .notifications-ios .announcement-content-mode button[aria-pressed="true"] {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .notifications-ios .announcement-markdown-preview {
+  min-height: 240px;
+  max-height: 420px;
+  padding: 14px;
+  overflow-y: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .notifications-ios .announcement-form-modal .modal-footer {
+  padding: 14px 20px;
+}
+
+@media (max-width: 900px) {
+  html body .notifications-ios .notification-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .notifications-ios .notification-search-field {
+    grid-column: 1 / -1;
+  }
+
+  html body .notifications-ios .notification-filter-bar .filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  html body .notifications-ios .hero-header {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  html body .notifications-ios .hero-actions {
+    width: 100%;
+  }
+
+  html body .notifications-ios .hero-actions > button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 130px;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .notification-panel .status-tabs-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  html body .notifications-ios .notification-panel .status-tabs {
+    width: 100%;
+  }
+
+  html body .notifications-ios .notification-panel .status-tab {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .notification-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  html body .notifications-ios {
+    gap: 14px;
+  }
+
+  html body .notifications-ios .hero-banner {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  html body .notifications-ios .hero-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  html body .notifications-ios .hero-kpi {
+    min-height: 92px;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .panel,
+  html body .notifications-ios .notification-panel {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  html body .notifications-ios .notification-admin-nav {
+    padding: 5px;
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .notification-admin-nav .status-tabs {
+    width: 100%;
+    display: flex;
+    padding: 3px;
+  }
+
+  html body .notifications-ios .notification-admin-nav .status-tab {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+
+  html body .notifications-ios .notification-search input,
+  html body .notifications-ios .notification-search .ghost-button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .notifications-ios .notification-card {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 74px;
+    padding: 13px;
+  }
+
+  html body .notifications-ios .notification-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+
+  html body .notifications-ios .notification-list {
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .notification-empty {
+    min-height: 200px;
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .notification-detail {
+    gap: 14px;
+    padding: 2px 0 18px;
+  }
+
+  html body .notifications-ios .notification-detail-content {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  html body .notifications-ios .notification-detail > .detail-list .detail-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  html body .notifications-ios .notification-attempt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .notifications-ios .notification-filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .notification-search-field,
+  html body .notifications-ios .notification-filter-bar .filter-actions {
+    grid-column: 1;
+  }
+
+  html body .notifications-ios .notification-filter-bar input,
+  html body .notifications-ios .notification-filter-bar select {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .notifications-ios .notification-filter-bar .filter-actions {
+    width: 100%;
+    min-height: 0;
+  }
+
+  html body .notifications-ios .notification-filter-bar .filter-actions button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .announcement-table-wrap {
+    border-radius: 16px;
+  }
+
+  html body .notifications-ios .announcement-table {
+    min-width: 860px;
+  }
+
+  html body .notifications-ios .announcement-table thead th,
+  html body .notifications-ios .announcement-table tbody td {
+    padding-inline: 12px;
+  }
+
+  html body .notifications-ios .announcement-title-button,
+  html body .notifications-ios .table-actions button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .notifications-ios .list-pagination {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  html body .notifications-ios .list-pagination > span {
+    width: 100%;
+  }
+
+  html body .notifications-ios .list-pagination select,
+  html body .notifications-ios .list-pagination .ghost-button {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .notifications-ios .list-pagination .ghost-button {
+    flex: 1 1 100px;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .announcement-form-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  html body .notifications-ios .announcement-form-modal .modal-header {
+    padding: 16px 18px;
+  }
+
+  html body .notifications-ios .announcement-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 18px;
+  }
+
+  html body .notifications-ios .announcement-title-field,
+  html body .notifications-ios .announcement-content-field,
+  html body .notifications-ios .announcement-pinned-field,
+  html body .notifications-ios .announcement-email-field {
+    grid-column: 1;
+  }
+
+  html body .notifications-ios .announcement-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  html body .notifications-ios .announcement-content-mode {
+    align-self: stretch;
+  }
+
+  html body .notifications-ios .announcement-content-mode button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .announcement-markdown-preview {
+    min-height: 200px;
+    max-height: 340px;
+  }
+
+  html body .notifications-ios .announcement-form-modal .modal-footer {
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  html body .notifications-ios .announcement-form-modal .modal-footer > button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .notifications-ios .drawer-header {
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .notifications-ios .hero-kpi-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .notifications-ios .notification-search {
+    flex-wrap: wrap;
+  }
+
+  html body .notifications-ios .notification-search input {
+    flex-basis: 100%;
+  }
+
+  html body .notifications-ios .notification-search .ghost-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .notifications-ios .notification-card,
+  html body .notifications-ios .announcement-title-button,
+  html body .notifications-ios .table-actions button {
+    transition: none;
+  }
+
+  html body .notifications-ios .table-actions button:active {
+    transform: none;
+  }
+}

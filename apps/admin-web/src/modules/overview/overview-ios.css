@@ -1,0 +1,435 @@
+/* Overview widgets and grouped lists tuned for the iOS administration theme. */
+
+html body .overview-ios {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+html body .overview-ios .hero-banner {
+  padding: clamp(20px, 2.8vw, 30px);
+  border-radius: var(--ios-radius-xl);
+}
+
+html body .overview-ios .hero-header {
+  gap: 18px;
+  align-items: flex-start;
+}
+
+html body .overview-ios .hero-actions {
+  gap: 8px;
+}
+
+html body .overview-ios .hero-kpi-strip {
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+html body .overview-ios .hero-kpi {
+  min-width: 0;
+  min-height: 102px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  text-align: left;
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    background var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .overview-ios .hero-kpi-clickable:active {
+  transform: scale(0.98);
+}
+
+html body .overview-ios .hero-kpi-label {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .overview-ios .hero-kpi-value {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.1;
+}
+
+html body .overview-ios .hero-kpi-hint {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+html body .overview-ios .todo-strip {
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  gap: 12px;
+}
+
+html body .overview-ios .todo-card {
+  position: relative;
+  min-width: 0;
+  min-height: 132px;
+  align-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      12rem 7rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 8%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+  text-align: left;
+}
+
+html body .overview-ios .todo-card-top {
+  gap: 10px;
+  color: var(--ios-secondary-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+html body .overview-ios .todo-card-top > .status-badge {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border-radius: 10px;
+}
+
+html body .overview-ios .todo-card strong {
+  margin-top: 4px;
+  color: var(--ios-label);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+html body .overview-ios .todo-card-sub {
+  color: var(--ios-tertiary-label);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html body .overview-ios .overview-split-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+html body .overview-ios .panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 24px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .overview-ios .panel-heading {
+  min-height: 36px;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+html body .overview-ios .panel-heading h2 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+html body .overview-ios .segmented-control {
+  padding: 4px;
+  border-radius: 13px;
+}
+
+html body .overview-ios .segmented-control button {
+  min-height: 34px;
+  padding: 0 13px;
+}
+
+html body .overview-ios .trend-chart-wrap {
+  gap: 16px;
+  margin-top: 4px;
+}
+
+html body .overview-ios .trend-legend {
+  align-items: center;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+}
+
+html body .overview-ios .trend-legend-item {
+  gap: 7px;
+  min-width: 0;
+}
+
+html body .overview-ios .trend-legend-summary {
+  margin-left: auto;
+}
+
+html body .overview-ios .legend-dot {
+  width: 8px;
+  height: 8px;
+}
+
+html body .overview-ios .legend-dot-orders {
+  background: var(--ios-accent);
+}
+
+html body .overview-ios .legend-dot-ai {
+  background: var(--ios-blue);
+}
+
+html body .overview-ios .legend-dot-failed {
+  background: var(--ios-red);
+}
+
+html body .overview-ios .trend-svg {
+  max-height: 280px;
+  overflow: visible;
+  font-family: var(--ios-system-font);
+  font-variant-numeric: tabular-nums;
+}
+
+html body .overview-ios .exception-list {
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .overview-ios .exception-item {
+  min-width: 0;
+  min-height: 62px;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ios-separator);
+  border-radius: 0;
+  background: transparent;
+  transition: background var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .overview-ios .exception-item:last-child {
+  border-bottom: 0;
+}
+
+html body .overview-ios .exception-item:hover {
+  background: var(--ios-fill);
+}
+
+html body .overview-ios .exception-item-head {
+  align-items: flex-start;
+  gap: 8px;
+}
+
+html body .overview-ios .exception-item-head strong {
+  min-width: 0;
+  color: var(--ios-label);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+html body .overview-ios .exception-item-reason {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+html body .overview-ios .exception-item-meta {
+  align-items: center;
+  gap: 8px;
+  color: var(--ios-tertiary-label);
+  font-size: 11px;
+}
+
+html body .overview-ios .exception-item-meta code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 10px;
+}
+
+html body .overview-ios .overview-inline-action {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+html body .overview-ios .runtime-caption {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .overview-ios .runtime-grid {
+  gap: 10px;
+}
+
+html body .overview-ios .runtime-item {
+  min-height: 84px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .overview-ios .runtime-item > svg {
+  grid-row: 1 / 3;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 10px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .overview-ios .runtime-item span {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .overview-ios .runtime-item strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+html body .overview-ios .runtime-item-error > svg {
+  color: var(--ios-danger-text);
+  background: color-mix(in srgb, var(--ios-red) 13%, transparent);
+}
+
+html body .overview-ios .runtime-item-error strong {
+  color: var(--ios-danger-text);
+}
+
+html body .overview-ios .empty-state {
+  min-height: 164px;
+  padding: 24px 16px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  html body .overview-ios .overview-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  html body .overview-ios {
+    gap: 14px;
+  }
+
+  html body .overview-ios .hero-banner {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  html body .overview-ios .hero-header {
+    gap: 14px;
+  }
+
+  html body .overview-ios .hero-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  html body .overview-ios .hero-kpi {
+    min-height: 92px;
+    padding: 12px 13px;
+    border-radius: 16px;
+  }
+
+  html body .overview-ios .hero-kpi-value {
+    font-size: 22px;
+  }
+
+  html body .overview-ios .todo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  html body .overview-ios .todo-card {
+    min-height: 120px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  html body .overview-ios .todo-card strong {
+    font-size: 26px;
+  }
+
+  html body .overview-ios .panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  html body .overview-ios .panel-heading {
+    align-items: center;
+    gap: 10px;
+  }
+
+  html body .overview-ios .panel-heading h2 {
+    font-size: 17px;
+  }
+
+  html body .overview-ios .trend-legend {
+    gap: 8px 12px;
+    padding: 9px 10px;
+  }
+
+  html body .overview-ios .trend-legend-summary {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  html body .overview-ios .runtime-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html body .overview-ios .runtime-item {
+    min-height: 78px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  html body .overview-ios .hero-kpi-strip,
+  html body .overview-ios .todo-strip,
+  html body .overview-ios .runtime-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,753 @@
+/* iOS grouped-list and widget treatment for tenant operations and recovery. */
+
+html body .tenant-page,
+html body .tenant-recovery-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+html body .tenancy-ios .hero-banner {
+  padding: clamp(20px, 2.8vw, 30px);
+  border-radius: var(--ios-radius-xl);
+}
+
+html body .tenancy-ios .hero-header {
+  gap: 18px;
+  align-items: flex-start;
+}
+
+html body .tenancy-ios .hero-actions,
+html body .tenancy-ios .page-actions,
+html body .tenancy-ios .row-actions {
+  gap: 8px;
+}
+
+html body .tenancy-ios .hero-kpi-strip {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+html body .tenancy-ios .hero-kpi {
+  min-width: 0;
+  min-height: 102px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  text-align: left;
+}
+
+html body .tenancy-ios .hero-kpi-label {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .tenancy-ios .hero-kpi-value {
+  font-size: clamp(22px, 2.2vw, 29px);
+  line-height: 1.1;
+}
+
+html body .tenancy-ios .hero-kpi-hint {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+html body .tenancy-ios .panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 24px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .tenant-recovery-page > .page-header,
+html body .tenancy-ios > .page-header {
+  align-items: flex-end;
+  gap: 16px;
+}
+
+html body .tenant-recovery-page > .page-header h1,
+html body .tenancy-ios > .page-header h1 {
+  color: var(--ios-label);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+html body .tenant-recovery-page > .page-header p,
+html body .tenancy-ios > .page-header p {
+  max-width: 720px;
+  margin: 6px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html body .tenancy-ios .status-tabs {
+  margin-bottom: 14px;
+}
+
+html body .tenancy-ios .view-toggle {
+  flex: 0 0 auto;
+}
+
+html body .tenancy-ios .view-toggle button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--ios-secondary-label);
+  background: transparent;
+  font-weight: 600;
+}
+
+html body .tenancy-ios .view-toggle button.active {
+  color: var(--ios-label);
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .tenancy-ios .recovery-banner {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 28%, transparent);
+  border-radius: 16px;
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 11%, var(--ios-card));
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+html body .tenancy-ios .recovery-banner-copy {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+html body .tenancy-ios .recovery-banner-copy svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+html body .tenancy-ios .recovery-banner strong {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .tenancy-ios .compact-action {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+html body .tenancy-ios .filter-bar {
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .tenancy-ios .filter-bar label {
+  gap: 6px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .tenancy-ios .filter-bar input,
+html body .tenancy-ios .filter-bar select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .tenancy-ios .filter-actions {
+  gap: 8px;
+  min-height: 42px;
+}
+
+html body .tenancy-ios .filter-actions .primary-button,
+html body .tenancy-ios .filter-actions .ghost-button {
+  min-height: 42px;
+}
+
+html body .tenant-page .card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+html body .tenant-page .entity-card {
+  min-width: 0;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+  transition:
+    transform var(--ios-duration-fast) var(--ios-ease),
+    border-color var(--ios-duration-fast) var(--ios-ease),
+    box-shadow var(--ios-duration-fast) var(--ios-ease);
+}
+
+html body .tenant-page .entity-card-head h3 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+html body .tenant-page .entity-card-meta {
+  display: grid;
+  gap: 4px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .tenant-page .entity-card-actions {
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+}
+
+html body .tenant-page .table-wrap,
+html body .tenant-recovery-page .table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .tenant-page .table-wrap table {
+  min-width: 960px;
+}
+
+html body .tenant-recovery-page .table-scroll table {
+  min-width: 820px;
+}
+
+html body .tenant-page .content table,
+html body .tenant-page .table-wrap table,
+html body .tenant-recovery-page .table-scroll table {
+  color: var(--ios-label);
+}
+
+html body .tenant-page .table-wrap th,
+html body .tenant-recovery-page .table-scroll th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html body .tenant-page .table-wrap td,
+html body .tenant-recovery-page .table-scroll td {
+  height: 54px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+html body .tenant-page .table-wrap tbody tr:last-child td,
+html body .tenant-recovery-page .table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .tenant-page .table-wrap tbody tr:hover,
+html body .tenant-recovery-page .table-scroll tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+}
+
+html body .tenancy-ios .table-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  color: var(--ios-accent);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+html body .tenancy-ios .table-subline {
+  display: block;
+  margin-top: 2px;
+  color: var(--ios-tertiary-label);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body .tenancy-ios .table-header {
+  padding: 2px 0 12px;
+}
+
+html body .tenancy-ios .table-header h2 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .tenancy-ios .table-header p {
+  margin: 4px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .tenancy-ios .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+html body .tenancy-ios .list-pagination {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .tenancy-ios .list-pagination select,
+html body .tenancy-ios .list-pagination .ghost-button {
+  min-height: 36px;
+  border-radius: var(--ios-radius-pill);
+}
+
+html body .tenant-recovery-page .tenant-recovery-summary {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 1.25fr);
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+html body .tenant-recovery-page .tenant-recovery-summary article {
+  min-width: 0;
+  min-height: 104px;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      12rem 7rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 8%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .tenant-recovery-page .tenant-recovery-summary article strong {
+  color: var(--ios-label);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+html body .tenant-recovery-page .tenant-recovery-summary article span:not(.tenant-recovery-icon) {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .tenant-recovery-page .tenant-recovery-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .tenant-recovery-page .tenant-recovery-summary > p {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+html body .tenant-recovery-page .tenant-recovery-filter {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0;
+}
+
+html body .tenant-recovery-page .panel.table-shell {
+  padding: 18px;
+}
+
+html body .tenant-recovery-page .empty-state,
+html body .tenant-page .empty-state {
+  min-height: 190px;
+  padding: 24px 16px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .tenant-recovery-page .empty-state strong {
+  color: var(--ios-label);
+}
+
+html body .tenancy-ios .detail-drawer-body,
+html body .tenancy-ios .drawer-tab-section {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 18px;
+  overflow: auto;
+}
+
+html body .tenant-recovery-page .tenant-recovery-detail-hero {
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  color: var(--ios-label);
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 13%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .tenant-recovery-page .tenant-recovery-detail-hero span {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--ios-orange) 26%, transparent);
+  border-radius: var(--ios-radius-pill);
+  color: var(--ios-warning-text);
+  background: color-mix(in srgb, var(--ios-orange) 12%, transparent);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+html body .tenant-recovery-page .tenant-recovery-detail-hero strong {
+  color: var(--ios-label);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+html body .tenant-recovery-page .tenant-recovery-detail-hero small {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .tenancy-ios .detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-separator);
+}
+
+html body .tenancy-ios .detail-grid > div {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--ios-card);
+}
+
+html body .tenancy-ios .detail-grid dt {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .tenancy-ios .detail-grid dd {
+  margin: 4px 0 0;
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+html body .tenancy-ios .detail-grid code {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html body .tenancy-ios .summary-kv-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html body .tenancy-ios .summary-kv-card {
+  min-width: 0;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 14px;
+  background: var(--ios-fill);
+}
+
+html body .tenancy-ios .summary-kv-card span {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+html body .tenancy-ios .summary-kv-card strong {
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+html body .tenancy-ios .drawer-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .tenancy-ios .tenant-inline-detail {
+  padding: 0;
+  overflow: visible;
+}
+
+html body .tenancy-ios .detail-row {
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--ios-separator);
+}
+
+html body .tenancy-ios .detail-row span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .tenancy-ios .detail-row strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+html body .tenancy-ios .inline-form {
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .tenancy-ios .inline-form input,
+html body .tenancy-ios .inline-form select {
+  min-height: 42px;
+  border-radius: 12px;
+}
+
+html body .tenancy-ios .drawer-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .tenancy-ios .danger-zone {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--ios-red) 24%, var(--ios-separator));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ios-red) 8%, var(--ios-card));
+}
+
+html body .tenancy-ios .modal-card {
+  border-radius: 22px;
+}
+
+@media (max-width: 900px) {
+  html body .tenant-recovery-page .tenant-recovery-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary > p {
+    grid-column: 1 / -1;
+  }
+
+  html body .tenant-page .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  html body .tenancy-ios .hero-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  html body .tenancy-ios .hero-kpi {
+    min-height: 92px;
+    padding: 12px 13px;
+    border-radius: 16px;
+  }
+
+  html body .tenancy-ios .hero-kpi-value {
+    font-size: 22px;
+  }
+
+  html body .tenancy-ios .hero-banner {
+    padding: 18px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 620px) {
+  html body .tenant-page,
+  html body .tenant-recovery-page {
+    gap: 14px;
+  }
+
+  html body .tenancy-ios .panel {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  html body .tenant-recovery-page .panel.table-shell {
+    padding: 14px;
+  }
+
+  html body .tenancy-ios .filter-bar,
+  html body .tenant-recovery-page .tenant-recovery-filter {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  html body .tenancy-ios .filter-actions {
+    width: 100%;
+    min-height: 0;
+  }
+
+  html body .tenancy-ios .filter-actions .primary-button,
+  html body .tenancy-ios .filter-actions .ghost-button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .tenancy-ios .compact-action,
+  html body .tenancy-ios .list-pagination .ghost-button,
+  html body .tenancy-ios .list-pagination select {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .tenancy-ios .status-tabs {
+    align-items: stretch;
+  }
+
+  html body .tenancy-ios .list-pagination {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  html body .tenancy-ios .list-pagination > span {
+    width: 100%;
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary article {
+    min-height: 96px;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary article strong {
+    font-size: 24px;
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary > p {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  html body .tenancy-ios .detail-drawer-body,
+  html body .tenancy-ios .drawer-tab-section {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  html body .tenancy-ios .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .tenant-page .entity-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  html body .tenancy-ios .view-toggle button {
+    min-height: var(--ios-touch-target);
+  }
+}
+
+@media (max-width: 420px) {
+  html body .tenant-page .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .tenant-recovery-page .tenant-recovery-summary > p {
+    grid-column: auto;
+  }
+
+  html body .tenancy-ios .summary-kv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .tenancy-ios .detail-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

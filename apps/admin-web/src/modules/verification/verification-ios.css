@@ -1,0 +1,671 @@
+/* iOS-style widgets, review lists, and mobile sheets for verification operations. */
+
+html body .verification-page {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+html body .verification-page > .page-header {
+  align-items: flex-end;
+  gap: 16px;
+}
+
+html body .verification-page > .page-header h1 {
+  color: var(--ios-label);
+  font-size: clamp(26px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+html body .verification-page > .page-header p {
+  max-width: 720px;
+  margin: 6px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+html body .verification-page .row-actions,
+html body .verification-page .drawer-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .verification-page .verification-overview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+html body .verification-page .verification-overview-grid article {
+  min-width: 0;
+  min-height: 104px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      12rem 7rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 8%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .verification-page .verification-overview-grid svg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 13px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .verification-page .verification-overview-grid strong {
+  color: var(--ios-label);
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+html body .verification-page .verification-overview-grid span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+html body .verification-page .status-tabs {
+  margin-bottom: 0;
+}
+
+html body .verification-page > .filter-bar {
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-card-translucent);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .verification-page > .filter-bar label {
+  gap: 6px;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html body .verification-page > .filter-bar input,
+html body .verification-page > .filter-bar select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-field);
+}
+
+html body .verification-page > .filter-bar .filter-actions {
+  gap: 8px;
+  min-height: 42px;
+}
+
+html body .verification-page .panel.table-shell {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 24px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-sm);
+}
+
+html body .verification-page .table-header {
+  padding: 2px 0 12px;
+}
+
+html body .verification-page .table-header h2 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+html body .verification-page .table-header p {
+  margin: 4px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .verification-page .table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+}
+
+html body .verification-page .table-scroll table {
+  min-width: 900px;
+  color: var(--ios-label);
+}
+
+html body .verification-page .table-scroll th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+html body .verification-page .table-scroll td {
+  height: 54px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+html body .verification-page .table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+html body .verification-page .table-scroll tbody tr:hover {
+  background: color-mix(in srgb, var(--ios-accent) 5%, transparent);
+}
+
+html body .verification-page .table-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  color: var(--ios-accent);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+html body .verification-page .table-subline {
+  display: block;
+  margin-top: 2px;
+  color: var(--ios-tertiary-label);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html body .verification-page .empty-state {
+  min-height: 190px;
+  padding: 24px 16px;
+  border: 1px dashed var(--ios-separator);
+  border-radius: 16px;
+  color: var(--ios-secondary-label);
+  background: var(--ios-fill);
+}
+
+html body .verification-page .empty-state strong {
+  color: var(--ios-label);
+}
+
+html body .verification-page .list-pagination {
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ios-separator);
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .verification-page .list-pagination select,
+html body .verification-page .list-pagination .ghost-button {
+  min-height: 36px;
+  border-radius: var(--ios-radius-pill);
+}
+
+html body .verification-page .detail-drawer-body {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 18px;
+  overflow: auto;
+}
+
+html body .verification-page .verification-detail-hero {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      16rem 9rem at 100% 0%,
+      color-mix(in srgb, var(--ios-accent) 13%, transparent),
+      transparent 70%
+    ),
+    var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .verification-page .verification-detail-hero h3 {
+  color: var(--ios-label);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+html body .verification-page .verification-detail-hero p {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+}
+
+html body .verification-page .verification-detail-hero > svg {
+  flex: 0 0 auto;
+  color: var(--ios-accent);
+}
+
+html body .verification-page .detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-separator);
+}
+
+html body .verification-page .detail-grid > div {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--ios-card);
+}
+
+html body .verification-page .detail-grid dt {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html body .verification-page .detail-grid dd {
+  margin: 4px 0 0;
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+html body .verification-page .verification-materials {
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 18px;
+  background: var(--ios-fill);
+}
+
+html body .verification-page .verification-materials-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html body .verification-page .verification-materials-heading h3 {
+  margin: 0;
+  color: var(--ios-label);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+html body .verification-page .verification-materials-heading span {
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .verification-page .verification-material-list {
+  gap: 8px;
+}
+
+html body .verification-page .verification-material-card {
+  min-width: 0;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-card);
+  box-shadow: var(--ios-shadow-xs);
+}
+
+html body .verification-page .verification-material-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .verification-page .verification-material-copy strong {
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+html body .verification-page .verification-material-meta {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+}
+
+html body .verification-page .verification-material-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body .verification-page .verification-small-button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+html body .verification-page .verification-review-actions {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+html body .verification-page .modal-card {
+  border-radius: 22px;
+}
+
+html body .verification-page .modal-header p {
+  margin: 4px 0 0;
+  color: var(--ios-secondary-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html body .verification-page .verification-form-grid {
+  gap: 14px;
+}
+
+html body .verification-page .verification-material-editor {
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .verification-page .verification-material-row {
+  grid-template-columns: minmax(130px, 0.7fr) minmax(0, 1.3fr) auto;
+  gap: 8px;
+}
+
+html body .verification-page .verification-reject-templates {
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 16px;
+  background: var(--ios-fill);
+}
+
+html body .verification-page .verification-reject-templates-head {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+html body .verification-page .verification-reject-templates-head span {
+  color: var(--ios-label);
+  font-weight: 600;
+}
+
+html body .verification-page .verification-reject-templates-head small {
+  color: var(--ios-secondary-label);
+}
+
+html body .verification-page .verification-template-chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ios-separator);
+  color: var(--ios-label);
+  background: var(--ios-card);
+  font-size: 12px;
+}
+
+html body .verification-page .verification-template-chip.is-active {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .verification-page .verification-review-hint {
+  color: var(--ios-secondary-label);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+html body .verification-preview-backdrop {
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+html body .verification-preview-dialog {
+  border: 1px solid var(--ios-separator);
+  border-radius: 22px;
+  background: var(--ios-card);
+  color: var(--ios-label);
+  box-shadow: var(--ios-shadow-md);
+}
+
+html body .verification-preview-header {
+  padding: 14px 16px;
+  border-bottom-color: var(--ios-separator);
+}
+
+html body .verification-preview-header strong {
+  color: var(--ios-label);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+html body .verification-preview-header span {
+  color: var(--ios-secondary-label);
+}
+
+html body .verification-preview-toolbar {
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom-color: var(--ios-separator);
+  background: var(--ios-fill);
+}
+
+html body .verification-preview-toolbar button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ios-separator);
+  border-radius: 12px;
+  color: var(--ios-label);
+  background: var(--ios-card);
+}
+
+html body .verification-preview-toolbar button:hover {
+  border-color: color-mix(in srgb, var(--ios-accent) 36%, var(--ios-separator));
+  color: var(--ios-accent);
+  background: var(--ios-accent-soft);
+}
+
+html body .verification-preview-stage {
+  background: var(--ios-fill);
+}
+
+html body .verification-preview-stage img {
+  border-radius: 14px;
+  box-shadow: var(--ios-shadow-sm);
+}
+
+@media (max-width: 820px) {
+  html body .verification-page .verification-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html body .verification-page .verification-overview-grid article {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  html body .verification-page .verification-overview-grid svg {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+
+  html body .verification-page .verification-overview-grid strong {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  html body .verification-page {
+    gap: 14px;
+  }
+
+  html body .verification-page .verification-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html body .verification-page .verification-overview-grid article {
+    min-height: 88px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: start;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  html body .verification-page .verification-overview-grid svg {
+    grid-row: auto;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: 10px;
+  }
+
+  html body .verification-page .verification-overview-grid strong {
+    font-size: 22px;
+  }
+
+  html body .verification-page .panel.table-shell {
+    padding: 14px;
+    border-radius: 20px;
+  }
+
+  html body .verification-page > .filter-bar {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  html body .verification-page > .filter-bar .filter-actions {
+    width: 100%;
+    min-height: 0;
+  }
+
+  html body .verification-page > .filter-bar .filter-actions .primary-button,
+  html body .verification-page > .filter-bar .filter-actions .ghost-button {
+    min-height: var(--ios-touch-target);
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  html body .verification-page .list-pagination {
+    justify-content: flex-start;
+  }
+
+  html body .verification-page .list-pagination > span {
+    width: 100%;
+  }
+
+  html body .verification-page .list-pagination select,
+  html body .verification-page .list-pagination .ghost-button,
+  html body .verification-page .verification-small-button,
+  html body .verification-page .verification-template-chip {
+    min-height: var(--ios-touch-target);
+  }
+
+  html body .verification-page .detail-drawer-body {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  html body .verification-page .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .verification-page .verification-material-editor {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  html body .verification-page .verification-material-editor .verification-material-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .verification-page .verification-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .verification-page .verification-form-wide {
+    grid-column: 1;
+  }
+
+  html body .verification-preview-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  html body .verification-preview-dialog {
+    width: 100%;
+    max-height: 92dvh;
+    border: 0;
+    border-top: 1px solid var(--ios-separator);
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .verification-page .verification-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html body .verification-page .verification-overview-grid article {
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  html body .verification-page .verification-overview-grid svg {
+    grid-row: 1 / 3;
+  }
+}
