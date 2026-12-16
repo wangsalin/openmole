@@ -244,9 +244,22 @@ export class ObjectStorageService {
         'Access-key and secret-key references must be different',
       );
     }
-    const prefix = (input.prefix ?? '')
-      .trim()
-      .replace(/^\/+|\/+$/g, '');
+    const rawPrefix = (input.prefix ?? '').trim();
+    let prefixStart = 0;
+    let prefixEnd = rawPrefix.length;
+    while (
+      prefixStart < prefixEnd &&
+      rawPrefix.charCodeAt(prefixStart) === 47
+    ) {
+      prefixStart += 1;
+    }
+    while (
+      prefixEnd > prefixStart &&
+      rawPrefix.charCodeAt(prefixEnd - 1) === 47
+    ) {
+      prefixEnd -= 1;
+    }
+    const prefix = rawPrefix.slice(prefixStart, prefixEnd);
     if (
       prefix
         .split('/')

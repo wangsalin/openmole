@@ -135,6 +135,15 @@ unknown, inactive, deleted, or duplicate matches return the same generic
 authentication failure. Successful login and context switch responses remain
 compatible with existing clients.
 
+Successful login, context switching, MFA completion, OAuth exchange, and
+refresh-token rotation also set a host-only `openmole_refresh` cookie with
+`HttpOnly`, `SameSite=Strict`, `Path=/auth`, and `Secure` when the public
+request uses HTTPS. The bundled Admin client keeps the access token in memory
+and never writes access or refresh tokens to Web Storage. Browser clients may
+call `POST /auth/refresh` with `{}`; the API falls back to the refresh cookie.
+The JSON `refreshToken` field remains available for non-browser API clients.
+`POST /auth/refresh/logout` and `POST /auth/logout` clear the cookie.
+
 `GET /auth/permissions` returns the active operation permission keys for the
 current App/Tenant context as `{ isSuperAdmin, permissions }`. Permission keys
 are deduplicated and sorted. A platform super administrator receives

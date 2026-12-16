@@ -28,8 +28,8 @@ import {
   MOCK_ROLE_OPTIONS,
 } from "./mocks/mockMode";
 
-const TOKEN_KEY = "openmole.admin.token";
-const REFRESH_TOKEN_KEY = "openmole.admin.refresh-token";
+const LEGACY_TOKEN_KEY = "openmole.admin.token";
+const LEGACY_REFRESH_TOKEN_KEY = "openmole.admin.refresh-token";
 export const AUTH_SESSION_EVENT = "openmole:auth-session";
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "")
   .trim()
@@ -40,6 +40,17 @@ export const OPENMOLE_MOCK_MODE = isMockModeEnabled(
   import.meta.env.VITE_OPENMOLE_MOCK,
 );
 export { MOCK_ROLE_OPTIONS };
+
+let accessToken: string | null = null;
+let mockRefreshToken: string | null = null;
+
+function clearLegacyStoredTokens() {
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(LEGACY_TOKEN_KEY);
+  window.localStorage.removeItem(LEGACY_REFRESH_TOKEN_KEY);
+}
+
+clearLegacyStoredTokens();
 
 export class ApiError extends Error {
   status: number;
@@ -53,39 +64,34 @@ export class ApiError extends Error {
 }
 
 export function getToken() {
-  const token = localStorage.getItem(TOKEN_KEY);
-  if (!token) return null;
-  if (OPENMOLE_MOCK_MODE !== isMockToken(token)) {
-    localStorage.removeItem(TOKEN_KEY);
+  if (!accessToken) return null;
+  if (OPENMOLE_MOCK_MODE !== isMockToken(accessToken)) {
+    accessToken = null;
+    mockRefreshToken = null;
     return null;
   }
-  return token;
+  return accessToken;
 }
 
 export function setToken(token: string) {
-  localStorage.setItem(TOKEN_KEY, token);
+  accessToken = token;
 }
 
 export function getRefreshToken() {
-  const token = localStorage.getItem(REFRESH_TOKEN_KEY);
-  if (!token) return null;
-  if (OPENMOLE_MOCK_MODE && !token.startsWith("mock-refresh:")) {
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
-    return null;
-  }
-  return token;
+  return OPENMOLE_MOCK_MODE ? mockRefreshToken : null;
 }
 
 export function setSessionTokens(accessToken: string, refreshToken?: string) {
-  localStorage.setItem(TOKEN_KEY, accessToken);
-  if (refreshToken) {
-    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+  setToken(accessToken);
+  if (OPENMOLE_MOCK_MODE && refreshToken?.startsWith("mock-refresh:")) {
+    mockRefreshToken = refreshToken;
   }
 }
 
 export function clearToken() {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(REFRESH_TOKEN_KEY);
+  accessToken = null;
+  mockRefreshToken = null;
+  clearLegacyStoredTokens();
 }
 
 export type AuthSessionEventDetail =
@@ -105,7 +111,7 @@ let refreshPromise: Promise<AuthSession> | null = null;
 export function refreshAccessToken() {
   if (refreshPromise) return refreshPromise;
   const refreshToken = getRefreshToken();
-  if (!refreshToken) {
+  if (OPENMOLE_MOCK_MODE && !refreshToken) {
     clearToken();
     emitAuthSessionEvent({ type: "expired" });
     return Promise.reject(
@@ -118,9 +124,10 @@ export function refreshAccessToken() {
 
   refreshPromise = apiRequest<AuthSession>("/auth/refresh", {
     method: "POST",
-    body: JSON.stringify({ refreshToken }),
+    body: JSON.stringify(refreshToken ? { refreshToken } : {}),
     token: "",
     skipAuthRefresh: true,
+    credentials: "include",
   })
     .then((session) => {
       if (!session.accessToken || !session.refreshToken) {
@@ -209,6 +216,7 @@ export async function apiRequest<T>(
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...requestOptions,
+      credentials: requestOptions.credentials ?? "include",
       headers,
     });
   } catch (error) {
@@ -228,7 +236,7 @@ export async function apiRequest<T>(
     !skipAuthRefresh &&
     token &&
     token === getToken() &&
-    getRefreshToken()
+    (!OPENMOLE_MOCK_MODE || getRefreshToken())
   ) {
     await refreshAccessToken();
     return apiRequest<T>(path, {
@@ -288,6 +296,7 @@ export async function apiDownload(
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...requestOptions,
+      credentials: requestOptions.credentials ?? "include",
       headers,
     });
   } catch (error) {
@@ -303,7 +312,7 @@ export async function apiDownload(
     !skipAuthRefresh &&
     token &&
     token === getToken() &&
-    getRefreshToken()
+    (!OPENMOLE_MOCK_MODE || getRefreshToken())
   ) {
     await refreshAccessToken();
     return apiDownload(path, {

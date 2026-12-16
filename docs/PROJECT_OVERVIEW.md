@@ -26,7 +26,7 @@ OpenMole 的价值在于把 SaaS 产品重复建设的公共能力放进一套�
 | Developer | 租户级 Key 哈希存储、scope、一次性展示、轮换重叠窗口与禁用；Webhook 事件目录、创建/编辑/启停/归档/测试、签名密钥轮换、投递筛选/详情/重放；SSRF 安全出站和开放 API 生命周期校验 | 可继续增加投递退避监控、接收方健康趋势和按事件类型的自动暂停策略 |
 | Dashboard 与运维 | 结构化 HTTP 日志、请求 ID、审计、实时依赖健康、受控的 Prometheus 兼容 HTTP/进程指标、今日实收、今日 AI 成本、Workflow 24h 成功率、待办、7/30 天趋势、近期异常、公告通知与投递日志、本地或 S3 兼容远程备份、恢复演练、对象存储配置、站点品牌与默认 locale 设置；Redis 分布式限流支持 fail-closed 和显式 fail-open 降级 | 仍缺完整经营预警下钻、OpenTelemetry traces、业务指标与告警、完整双语 UI、SFTP/COS/OSS Adapter、自动恢复演练和真实生产数据量恢复认证 |
 | 管理端 | React 管理台已从 `App.tsx` 拆出布局、共享 UI 和领域页面，页面级 lazy loading 已启用；具备工作区切换、服务端菜单、统一操作权限上下文、平台成员、App 成员、财务、订单、订阅、支付、FinOps、AI Ops、RAG、备份、存储、通知、资质材料预览和审计页面；主要页面已按真实后端权限键做操作级门控 | `TenantsPage`、`SupportPage`、`api.ts` 和全局样式文件仍然偏大；部分列表分页契约、详情深链、批量操作和跨模块聚合尚未统一 |
-| 自动化验证 | `npm run verify`、支付/知识库/工作区 E2E、隔离 Compose 验收、部署 smoke、Mock/真实 Playwright E2E 与 GitHub Actions 已建立；后端 514 项测试、34 项管理端核心测试、27 项 Mock 单测与 18 项 Mock 浏览器 E2E 均通过，API/Admin 构建通过 | 已覆盖平台运营/财务角色、App/租户隔离、旧 Token 失效、操作权限、AI Monitor 筛选、Prompt 工作台、Workflow 模板与单节点测试、批量上传、支付幂等、SSRF、开放 API Key 生命周期、会话口径、财务导出、桌面与 390px 响应式。仍需扩展真实写操作 RBAC 矩阵、外部服务联调和生产数据量恢复演练 |
+| 自动化验证 | `npm run verify`、支付/知识库/工作区 E2E、隔离 Compose 验收、部署 smoke、Mock/真实 Playwright E2E 与 GitHub Actions 已建立；后端 517 项测试、34 项管理端核心测试、27 项 Mock 单测与 18 项 Mock 浏览器 E2E 均通过，API/Admin 构建通过 | 已覆盖平台运营/财务角色、App/租户隔离、旧 Token 失效、操作权限、AI Monitor 筛选、Prompt 工作台、Workflow 模板与单节点测试、批量上传、支付幂等、SSRF、开放 API Key 生命周期、会话口径、财务导出、桌面与 390px 响应式。仍需扩展真实写操作 RBAC 矩阵、外部服务联调和生产数据量恢复演练 |
 
 ### 2.1 已实施的安全加固与持续验证
 

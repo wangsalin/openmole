@@ -2792,6 +2792,9 @@ export class AiCenterService {
       routeKey,
       quantity: body.quantity ?? 1,
     };
+    // This deterministic digest identifies an authenticated idempotency
+    // request. It is not password storage or credential verification.
+    // codeql[js/insufficient-password-hash]
     return createHash("sha256")
       .update(
         this.stableStringify({

@@ -7,8 +7,11 @@ import {
   HttpStatus,
   Post,
   Req,
+  Res,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { CurrentTenantContext } from '../../common/decorators/tenant-context.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
@@ -30,6 +33,7 @@ import { JwtAuthGuard } from './jwt-auth.guard';
 import { AccountLifecycleService } from './account-lifecycle.service';
 import { AuthPolicyService } from './auth-policy.service';
 import { AuthService } from './auth.service';
+import { SessionCookieService } from './session-cookie.service';
 
 @Controller('auth')
 export class AuthController {
@@ -37,6 +41,7 @@ export class AuthController {
     private readonly authService: AuthService,
     private readonly authPolicy: AuthPolicyService,
     private readonly accountLifecycle: AccountLifecycleService,
+    private readonly sessionCookies: SessionCookieService,
   ) {}
 
   @RateLimit({
@@ -59,8 +64,14 @@ export class AuthController {
   @Post('login')
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  login(@Body() dto: LoginDto, @Req() request: AuthenticatedRequest) {
-    return this.authService.login(dto, request);
+  async login(
+    @Body() dto: LoginDto,
+    @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const session = await this.authService.login(dto, request);
+    this.sessionCookies.apply(response, request, session);
+    return session;
   }
 
   @RateLimit({
@@ -73,8 +84,26 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  refresh(@Body() dto: RefreshTokenDto, @Req() request: AuthenticatedRequest) {
-    return this.authService.refresh(dto.refreshToken, request);
+  async refresh(
+    @Body() dto: RefreshTokenDto,
+    @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const refreshToken =
+      dto?.refreshToken ?? this.sessionCookies.read(request);
+    if (!refreshToken) {
+      throw new UnauthorizedException('Refresh session is missing');
+    }
+    try {
+      const session = await this.authService.refresh(refreshToken, request);
+      this.sessionCookies.apply(response, request, session);
+      return session;
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        this.sessionCookies.clear(response, request);
+      }
+      throw error;
+    }
   }
 
   @RateLimit({
@@ -87,14 +116,22 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  logoutWithRefreshToken(
+  async logoutWithRefreshToken(
     @Body() dto: RefreshTokenDto,
     @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.authService.logoutWithRefreshToken(
-      dto.refreshToken,
-      request,
-    );
+    const refreshToken =
+      dto?.refreshToken ?? this.sessionCookies.read(request);
+    try {
+      if (!refreshToken) return { ok: true };
+      return await this.authService.logoutWithRefreshToken(
+        refreshToken,
+        request,
+      );
+    } finally {
+      this.sessionCookies.clear(response, request);
+    }
   }
 
   @RateLimit({
@@ -204,21 +241,29 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  switchContext(
+  async switchContext(
     @CurrentUser() user: RequestUser,
     @Body() dto: SwitchContextDto,
     @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.authService.switchContext(user, dto, request);
+    const session = await this.authService.switchContext(user, dto, request);
+    this.sessionCookies.apply(response, request, session);
+    return session;
   }
 
   @Post('logout')
   @UseGuards(JwtAuthGuard)
-  logout(
+  async logout(
     @CurrentUser() user: RequestUser,
     @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.authService.logout(user, request);
+    try {
+      return await this.authService.logout(user, request);
+    } finally {
+      this.sessionCookies.clear(response, request);
+    }
   }
 
   @Post('change-password')

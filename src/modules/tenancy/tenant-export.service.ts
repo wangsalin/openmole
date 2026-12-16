@@ -64,12 +64,31 @@ export function buildTenantExportFilename(
   tenantId: string,
   exportedAt: string,
 ): string {
-  const safeId =
-    tenantId
-      .replace(/[^A-Za-z0-9_-]/g, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 64) || 'tenant';
+  const characters: string[] = [];
+  let previousWasHyphen = false;
+  for (const character of tenantId) {
+    const code = character.charCodeAt(0);
+    const allowed =
+      (code >= 48 && code <= 57) ||
+      (code >= 65 && code <= 90) ||
+      (code >= 97 && code <= 122) ||
+      character === '_' ||
+      character === '-';
+    const normalized = allowed ? character : '-';
+    if (normalized === '-' && previousWasHyphen) continue;
+    characters.push(normalized);
+    previousWasHyphen = normalized === '-';
+  }
+  let start = 0;
+  while (start < characters.length && characters[start] === '-') {
+    start += 1;
+  }
+  let safeId = characters.slice(start).join('').slice(0, 64);
+  let end = safeId.length;
+  while (end > 0 && safeId[end - 1] === '-') {
+    end -= 1;
+  }
+  safeId = safeId.slice(0, end) || 'tenant';
   const dateParts = exportedAt.match(
     /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/,
   );

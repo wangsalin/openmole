@@ -26,6 +26,13 @@ export function App() {
   if (location.pathname === '/auth/verify-email') {
     return <VerifyEmailPage />;
   }
+  if (auth.restoring) {
+    return (
+      <div className="auth-restoring-screen" role="status" aria-live="polite">
+        <div className="auth-restoring-pill">正在恢复登录状态…</div>
+      </div>
+    );
+  }
   if (!auth.token) return <LoginView />;
   return <AdminShell />;
 }

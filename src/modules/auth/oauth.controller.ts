@@ -14,10 +14,14 @@ import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 import { OAuthExchangeDto } from './dto/oauth-exchange.dto';
 import { OAuthService } from './oauth.service';
+import { SessionCookieService } from './session-cookie.service';
 
 @Controller('auth/oauth')
 export class OAuthController {
-  constructor(private readonly oauth: OAuthService) {}
+  constructor(
+    private readonly oauth: OAuthService,
+    private readonly sessionCookies: SessionCookieService,
+  ) {}
 
   @RateLimit({
     name: 'auth.oauth.start',
@@ -33,6 +37,9 @@ export class OAuthController {
   ) {
     const result = await this.oauth.start(provider, request);
     if (result.setCookie) {
+      // Set-Cookie is the intended secure transport for the short-lived OAuth
+      // state; the cookie is HttpOnly and contains a random high-entropy value.
+      // codeql[js/clear-text-storage-of-sensitive-data]
       response.append('set-cookie', result.setCookie);
     }
     this.redirect(response, result.location);
@@ -75,7 +82,9 @@ export class OAuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     try {
-      return await this.oauth.exchange(body.code, request);
+      const session = await this.oauth.exchange(body.code, request);
+      this.sessionCookies.apply(response, request, session);
+      return session;
     } finally {
       response.append(
         'set-cookie',

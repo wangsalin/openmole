@@ -6,8 +6,10 @@ import {
   Header,
   Post,
   Req,
+  Res,
   UseGuards,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { RateLimit } from '../../common/decorators/rate-limit.decorator';
 import {
@@ -25,12 +27,14 @@ import {
 } from './dto/mfa.dto';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { MfaService } from './mfa.service';
+import { SessionCookieService } from './session-cookie.service';
 
 @Controller('auth/mfa')
 export class MfaController {
   constructor(
     private readonly auth: AuthService,
     private readonly mfa: MfaService,
+    private readonly sessionCookies: SessionCookieService,
   ) {}
 
   @RateLimit({
@@ -42,16 +46,19 @@ export class MfaController {
   @Post('verify')
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  verify(
+  async verify(
     @Body() body: VerifyMfaDto,
     @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.auth.completeMfaLogin(
+    const session = await this.auth.completeMfaLogin(
       body.challengeToken,
       body.code,
       body.method,
       request,
     );
+    this.sessionCookies.apply(response, request, session);
+    return session;
   }
 
   @RateLimit({
@@ -77,15 +84,18 @@ export class MfaController {
   @Post('enrollment/confirm')
   @Header('cache-control', 'no-store')
   @Header('pragma', 'no-cache')
-  confirmRequiredEnrollment(
+  async confirmRequiredEnrollment(
     @Body() body: ConfirmMfaEnrollmentDto,
     @Req() request: AuthenticatedRequest,
+    @Res({ passthrough: true }) response: Response,
   ) {
-    return this.auth.completeRequiredMfaEnrollment(
+    const session = await this.auth.completeRequiredMfaEnrollment(
       body.challengeToken,
       body.code,
       request,
     );
+    this.sessionCookies.apply(response, request, session);
+    return session;
   }
 
   @Get()

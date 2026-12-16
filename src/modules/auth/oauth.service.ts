@@ -1281,6 +1281,9 @@ export class OAuthService {
   }
 
   private hash(value: string) {
+    // OAuth state, binding, and exchange values are random 256-bit tokens.
+    // Fast one-way hashing is required for lookup and is not password storage.
+    // codeql[js/insufficient-password-hash]
     return createHash('sha256').update(value).digest('hex');
   }
 

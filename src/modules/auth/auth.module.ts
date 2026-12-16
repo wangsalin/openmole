@@ -10,6 +10,7 @@ import { JwtStrategy } from './jwt.strategy';
 import { AuditModule } from '../audit/audit.module';
 import { resolveJwtSecret } from '../../common/config/deployment-profile';
 import { SessionService } from './session.service';
+import { SessionCookieService } from './session-cookie.service';
 import { OAuthController } from './oauth.controller';
 import { OAuthService } from './oauth.service';
 import { MfaController } from './mfa.controller';
@@ -48,6 +49,7 @@ import {
     AuthMailService,
     AccountLifecycleService,
     SessionService,
+    SessionCookieService,
     OAuthService,
     MfaService,
     JwtStrategy,

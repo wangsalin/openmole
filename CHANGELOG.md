@@ -59,6 +59,8 @@ evaluation and community development.
 ### Security
 
 - Added trusted-proxy handling for rate limiting.
+- Moved the Admin console session out of Web Storage: access tokens remain in
+  memory and refresh tokens use an HttpOnly, SameSite=Strict cookie.
 - Added MIME/signature/size validation and protected reads for verification
   materials.
 - Added recursive audit redaction and explicit secret-reference allowlists.

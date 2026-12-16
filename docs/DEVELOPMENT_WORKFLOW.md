@@ -1,6 +1,6 @@
 # OpenMole 开发流程与页面规划
 
-本文说明如何分阶段交付 OpenMole 通用化控制台。当前系统是多租户 AI SaaS 管理与运行底座的 Alpha 后期、可验证 Beta 基线。模块化单体、NestJS/Prisma、PostgreSQL、Redis/BullMQ、对象存储和 React/Vite 可以继续复用。
+本文说明如何分阶段交付 OpenMole 通用化控制台。当前系统是 `v0.1.0-beta.0` 多租户 AI SaaS 管理与运行基线。模块化单体、NestJS/Prisma、PostgreSQL、Redis/BullMQ、对象存储和 React/Vite 可以继续复用。
 
 源码盘点、页面设计、权限规则和实施路线见 [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md)。
 
@@ -10,7 +10,7 @@
 
 前端按 `/auth/menus` 显示入口，切换工作区时调用 `/auth/switch-context` 换取会话并清理旧查询缓存。订单、订阅、任务和审计使用服务端分页与筛选。`OPENMOLE_PROFILE=core` 可关闭 AI Center、Knowledge/RAG 与知识队列。类型化模块 registry、App/Tenant 模块启停和支持工单模块已经落地。
 
-`npm run verify` 生成 Prisma Client，运行后端与管理端 lint、后端单测、管理端核心测试、Mock API 测试和两个生产构建；当前 514 项后端测试、34 项管理端核心测试、27 项 Mock 单测、18 项 Mock 浏览器测试、9 项真实后端 Playwright 测试均通过。本地仓库已配置 `full` 和 `core` 的 Compose 烟雾验证、Mock 浏览器回归、CodeQL 与依赖审查，推送后才会在 GitHub Actions 生效。部署基线包含 37 个 Prisma 迁移、五个健康容器和已通过的 `npm run test:smoke`。工作区 E2E 已覆盖平台运营/财务、App/租户隔离、成员角色、会话失效、操作权限、资质材料、公共知识文档、租户导出与审计导出，但全量读写动作矩阵仍应继续扩展。
+`npm run verify` 生成 Prisma Client，运行后端与管理端 lint、后端单测、管理端核心测试、Mock API 测试和两个生产构建；当前 517 项后端测试、34 项管理端核心测试、27 项 Mock 单测、18 项 Mock 浏览器测试、9 项真实后端 Playwright 测试均通过。GitHub Actions 在 PR 与 `main` 上运行 `full` 和 `core` 的 Compose 烟雾验证、Mock 浏览器回归、CodeQL 与依赖审查。部署基线包含 37 个 Prisma 迁移、五个健康容器和已通过的 `npm run test:smoke`。工作区 E2E 已覆盖平台运营/财务、App/租户隔离、成员角色、会话失效、操作权限、资质材料、公共知识文档、租户导出与审计导出，但全量读写动作矩阵仍应继续扩展。
 
 ## 2. 按可验收目标迭代
 

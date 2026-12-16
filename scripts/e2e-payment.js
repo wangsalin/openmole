@@ -462,6 +462,8 @@ main()
   .finally(cleanup)
   .finally(() => prisma.$disconnect())
   .catch((error) => {
-    console.error(error.stack || error.message);
+    console.error(
+      `Payment E2E failed (${error instanceof Error ? error.name : 'UnknownError'})`,
+    );
     process.exitCode = 1;
   });

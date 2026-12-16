@@ -12,6 +12,7 @@ const baseUrl =
 const suffix = randomBytes(6).toString('hex');
 const password = randomBytes(18).toString('hex');
 const email = (name) => `${name}-${suffix}@example.test`;
+const knowledgeEnabled = process.env.OPENMOLE_PROFILE !== 'core';
 let loginSequence = 0;
 
 async function request(path, {
@@ -302,30 +303,32 @@ async function main() {
     status: 403,
   });
 
-  const ragBase = await request('/admin/v1/knowledge-bases', {
-    token: firstOwner.accessToken,
-    method: 'POST',
-    body: { appId: appA.id, name: `Workspace RAG ${suffix}` },
-  });
-  const indexVersions = await request(
-    `/admin/v1/knowledge-bases/${ragBase.id}/index-versions?page=1&pageSize=5`,
-    { token: firstOwner.accessToken },
-  );
-  assert.ok(Array.isArray(indexVersions.items));
-  assert.equal(typeof indexVersions.hasMore, 'boolean');
-  assert.ok(Object.hasOwn(indexVersions, 'latest'));
-  assert.ok(Object.hasOwn(indexVersions, 'lastSucceeded'));
-  const ragDebug = await request('/admin/v1/ai/rag/debug-query', {
-    token: firstOwner.accessToken,
-    method: 'POST',
-    body: {
-      knowledgeBaseId: ragBase.id,
-      query: 'workspace acceptance citation',
-      topK: 1,
-    },
-  });
-  assert.ok(Array.isArray(ragDebug.citations));
-  assert.ok(Array.isArray(ragDebug.sources));
+  if (knowledgeEnabled) {
+    const ragBase = await request('/admin/v1/knowledge-bases', {
+      token: firstOwner.accessToken,
+      method: 'POST',
+      body: { appId: appA.id, name: `Workspace RAG ${suffix}` },
+    });
+    const indexVersions = await request(
+      `/admin/v1/knowledge-bases/${ragBase.id}/index-versions?page=1&pageSize=5`,
+      { token: firstOwner.accessToken },
+    );
+    assert.ok(Array.isArray(indexVersions.items));
+    assert.equal(typeof indexVersions.hasMore, 'boolean');
+    assert.ok(Object.hasOwn(indexVersions, 'latest'));
+    assert.ok(Object.hasOwn(indexVersions, 'lastSucceeded'));
+    const ragDebug = await request('/admin/v1/ai/rag/debug-query', {
+      token: firstOwner.accessToken,
+      method: 'POST',
+      body: {
+        knowledgeBaseId: ragBase.id,
+        query: 'workspace acceptance citation',
+        topK: 1,
+      },
+    });
+    assert.ok(Array.isArray(ragDebug.citations));
+    assert.ok(Array.isArray(ragDebug.sources));
+  }
 
   const role = await request('/admin/v1/permission/roles', { token: platform, method: 'POST', body: {
     appId: appA.id, roleKey: `app_admin_${suffix}`, name: 'Test App Admin', dataScope: 'app',
@@ -568,54 +571,56 @@ async function main() {
   });
   assert.equal(publicPlatform.activeContext.appId, appA.id);
   assert.equal(publicPlatform.activeContext.tenantId, null);
-  const publicBase = await request('/admin/v1/knowledge/public-bases', {
-    token: publicPlatform.accessToken,
-    method: 'POST',
-    body: {
-      name: `Public base ${suffix}`,
-      description: 'Workspace acceptance public knowledge base',
-    },
-  });
-  const publicDocument = await request(
-    `/admin/v1/knowledge/public-bases/${publicBase.id}/documents`,
-    {
+  if (knowledgeEnabled) {
+    const publicBase = await request('/admin/v1/knowledge/public-bases', {
       token: publicPlatform.accessToken,
       method: 'POST',
       body: {
-        title: 'Refund policy',
-        slug: `refund-policy-${suffix}`,
-        content: 'Refunds require an order number and are reviewed by finance.',
+        name: `Public base ${suffix}`,
+        description: 'Workspace acceptance public knowledge base',
       },
-    },
-  );
-  assert.equal(publicDocument.status, 'draft');
-  const publishedDocument = await request(
-    `/admin/v1/knowledge/public-documents/${publicDocument.id}/publish`,
-    {
-      token: publicPlatform.accessToken,
-      method: 'POST',
-    },
-  );
-  assert.equal(publishedDocument.status, 'published');
-  assert.equal(publishedDocument.version, 1);
-  const publicVersions = await request(
-    `/admin/v1/knowledge/public-documents/${publicDocument.id}/versions`,
-    { token: publicPlatform.accessToken },
-  );
-  assert.ok(
-    Array.isArray(publicVersions) &&
-      publicVersions.some((version) => version.version === 1),
-    'Publishing creates a restorable public document version',
-  );
-  const publicUsage = await request(
-    `/admin/v1/knowledge/public-bases/${publicBase.id}/documents/usage`,
-    { token: publicPlatform.accessToken },
-  );
-  assert.ok(
-    Number.isSafeInteger(publicUsage.totalQueries) &&
-      publicUsage.totalQueries >= 0,
-  );
-  assert.ok(Array.isArray(publicUsage.recentHits));
+    });
+    const publicDocument = await request(
+      `/admin/v1/knowledge/public-bases/${publicBase.id}/documents`,
+      {
+        token: publicPlatform.accessToken,
+        method: 'POST',
+        body: {
+          title: 'Refund policy',
+          slug: `refund-policy-${suffix}`,
+          content: 'Refunds require an order number and are reviewed by finance.',
+        },
+      },
+    );
+    assert.equal(publicDocument.status, 'draft');
+    const publishedDocument = await request(
+      `/admin/v1/knowledge/public-documents/${publicDocument.id}/publish`,
+      {
+        token: publicPlatform.accessToken,
+        method: 'POST',
+      },
+    );
+    assert.equal(publishedDocument.status, 'published');
+    assert.equal(publishedDocument.version, 1);
+    const publicVersions = await request(
+      `/admin/v1/knowledge/public-documents/${publicDocument.id}/versions`,
+      { token: publicPlatform.accessToken },
+    );
+    assert.ok(
+      Array.isArray(publicVersions) &&
+        publicVersions.some((version) => version.version === 1),
+      'Publishing creates a restorable public document version',
+    );
+    const publicUsage = await request(
+      `/admin/v1/knowledge/public-bases/${publicBase.id}/documents/usage`,
+      { token: publicPlatform.accessToken },
+    );
+    assert.ok(
+      Number.isSafeInteger(publicUsage.totalQueries) &&
+        publicUsage.totalQueries >= 0,
+    );
+    assert.ok(Array.isArray(publicUsage.recentHits));
+  }
 
   const auditExportResponse = await fetch(
     new URL('/admin/v1/audit-logs/export?limit=5', baseUrl),

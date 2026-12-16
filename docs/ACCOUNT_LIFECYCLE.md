@@ -78,6 +78,6 @@ start.
    `auth.password_reset.succeeded`, `auth.email.verification.requested`, and
    `auth.email.verified`.
 
-The project intentionally does not include SMS OTP or refresh-token rotation.
-Those integrations should be added as provider adapters when a deployment
-requires them.
+The project intentionally does not include SMS OTP. Refresh-token rotation is
+implemented, and the bundled Admin client stores its refresh credential only
+in an HttpOnly cookie.

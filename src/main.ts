@@ -50,7 +50,7 @@ async function bootstrap() {
   const documentConfig = new DocumentBuilder()
     .setTitle('OpenMole Backend')
     .setDescription('Multi-tenant AI SaaS admin and runtime backend API')
-    .setVersion('0.1.0-alpha.0')
+    .setVersion('0.1.0-beta.0')
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, documentConfig);

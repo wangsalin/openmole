@@ -4319,12 +4319,14 @@ export class KnowledgeService {
   }
 
   private queryTerms(query: string) {
-    const terms = query
+    const boundedQuery = query.slice(0, 8192);
+    const terms = boundedQuery
       .toLowerCase()
       .split(/[\s,.;:!?，。；：！？]+/)
-      .map((term) => term.trim())
-      .filter(Boolean);
-    return terms.length ? terms : [query];
+      .map((term) => term.trim().slice(0, 128))
+      .filter(Boolean)
+      .slice(0, 64);
+    return terms.length ? terms : [boundedQuery.slice(0, 128)];
   }
 
   private scoreChunk(query: string, content: string) {
