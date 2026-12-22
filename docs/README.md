@@ -6,7 +6,8 @@ Use this index to find the right document without searching the repository.
 
 | Document                                          | What it answers                                                    |
 | ------------------------------------------------- | ------------------------------------------------------------------ |
-| [README](../README.md)                            | Product overview, feature map, quick start, and community links    |
+| [README](../README.md)                            | Product overview, feature map, and community links                |
+| [Quick Start](QUICKSTART.md)                       | First-run paths for Mock, Docker Compose, and host development    |
 | [Roadmap](../ROADMAP.md)                          | Current priorities, release phases, and Good First Issue tracks    |
 | [Contributing](../CONTRIBUTING.md)                | Development paths, test matrix, PR workflow, and engineering rules |
 | [Support](../SUPPORT.md)                          | Where to ask questions, report bugs, and propose integrations      |
