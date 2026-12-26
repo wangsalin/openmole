@@ -2009,6 +2009,13 @@ table tbody tr.is-selected {
   background: #f8fafc;
 }
 
+/* With reduced motion, show the links immediately so opening can focus them. */
+@media (max-width: 920px) and (prefers-reduced-motion: reduce) {
+  .sidebar:not(.mobile-open) {
+    display: none;
+  }
+}
+
 @media (max-width: 920px) {
   .app-shell,
   .app-shell.sidebar-collapsed {
@@ -2028,12 +2035,14 @@ table tbody tr.is-selected {
     inset: 0 auto 0 0;
     z-index: 40;
     width: 248px;
+    visibility: hidden;
     transform: translateX(-100%);
     transition: transform 180ms ease;
     overflow-y: auto;
   }
 
   .sidebar.mobile-open {
+    visibility: visible;
     transform: translateX(0);
     box-shadow: 16px 0 38px rgba(15, 23, 34, 0.35);
   }
