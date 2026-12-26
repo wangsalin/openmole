@@ -38,6 +38,8 @@ jobs:
           fi
       - run: npm ci
       - run: npm audit --omit=dev
+      - run: npm run docs:check
+      - run: node --test scripts/check-doc-links.test.mjs
       - run: npm run verify
 
   mock-e2e:

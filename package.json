@@ -57,7 +57,8 @@
     "docker:down": "docker compose down",
     "admin:dev": "npm run dev -w apps/admin-web",
     "admin:build": "npm run build -w apps/admin-web",
-    "admin:preview": "npm run preview -w apps/admin-web"
+    "admin:preview": "npm run preview -w apps/admin-web",
+    "docs:check": "node scripts/check-doc-links.mjs"
   },
   "dependencies": {
     "@nestjs/bullmq": "^11.0.3",

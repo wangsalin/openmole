@@ -53,8 +53,11 @@ git checkout -b docs/describe-your-change
 git diff --check
 ```
 
-If you change a Markdown file, check that its relative links resolve and that
-commands match the current scripts in `package.json`.
+If you change a Markdown file, run `npm run docs:check` and check that any
+commands match the current scripts in `package.json`. The link check reads
+tracked Markdown files, including local Markdown anchors, without fetching
+external URLs. It ignores fenced code examples. Run
+`node --test scripts/check-doc-links.test.mjs` when changing the checker.
 
 ### 2. Frontend with the Mock API
 
