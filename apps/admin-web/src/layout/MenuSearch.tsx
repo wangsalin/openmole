@@ -23,6 +23,7 @@ export function MenuSearch({ items, onSelect }: { items: NavItem[]; onSelect(pat
   const [activeIndex, setActiveIndex] = useState(0);
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const searchTerm = query.trim().toLowerCase();
   const results = useMemo(() => {
@@ -60,18 +61,13 @@ export function MenuSearch({ items, onSelect }: { items: NavItem[]; onSelect(pat
     function handleGlobalKeyDown(event: globalThis.KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setOpen((prev) => {
-          const next = !prev;
-          if (next) {
-            setActiveIndex(0);
-          }
-          return next;
-        });
+        if (open) close();
+        else openPalette();
       }
     }
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (open) {
@@ -85,24 +81,31 @@ export function MenuSearch({ items, onSelect }: { items: NavItem[]; onSelect(pat
     }
   }, [activeId]);
 
+  function openPalette() {
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setActiveIndex(0);
+    setOpen(true);
+  }
+
   function close() {
     setOpen(false);
     setQuery('');
     setActiveIndex(0);
+    returnFocusRef.current?.focus();
+    returnFocusRef.current = null;
   }
 
   function select(path: string) {
-    onSelect(path);
+    returnFocusRef.current = null;
     close();
+    onSelect(path);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return;
 
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      close();
-    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       if (!results.length) return;
       event.preventDefault();
       const direction = event.key === 'ArrowDown' ? 1 : -1;
@@ -130,10 +133,7 @@ export function MenuSearch({ items, onSelect }: { items: NavItem[]; onSelect(pat
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Control+K Meta+K"
-        onClick={() => {
-          setActiveIndex(0);
-          setOpen(true);
-        }}
+        onClick={openPalette}
       >
         <Search size={15} aria-hidden="true" />
         <span className="command-trigger-label">{t('search.trigger')}</span>
@@ -146,6 +146,12 @@ export function MenuSearch({ items, onSelect }: { items: NavItem[]; onSelect(pat
           role="dialog"
           aria-modal="true"
           aria-label={t('search.dialogAria')}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              close();
+            }
+          }}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) close();
           }}

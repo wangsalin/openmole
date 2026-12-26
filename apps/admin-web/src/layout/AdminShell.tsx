@@ -8,7 +8,7 @@ import {
   Shield,
   Wrench,
 } from "lucide-react";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
   Navigate,
@@ -64,6 +64,9 @@ export function AdminShell() {
   const [contextError, setContextError] = useState<unknown>();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLElement>(null);
 
   const identity = useQuery({
     queryKey: ["auth", "me", auth.token],
@@ -237,8 +240,12 @@ export function AdminShell() {
 
   useEffect(() => {
     if (!mobileDrawerOpen) return;
+    sidebarRef.current?.querySelector<HTMLAnchorElement>("nav a")?.focus();
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setMobileDrawerOpen(false);
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        setMobileDrawerOpen(false);
+        mobileToggleRef.current?.focus();
+      }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -378,6 +385,7 @@ export function AdminShell() {
         />
       ) : null}
       <aside
+        ref={sidebarRef}
         className={`sidebar${mobileDrawerOpen ? " mobile-open" : ""}`}
         aria-label={t("shell.sidebarAria")}
         data-ui-surface="sidebar"
@@ -395,12 +403,18 @@ export function AdminShell() {
         </div>
         <SidebarNavigation
           items={visibleNavItems}
-          onNavigate={() => setMobileDrawerOpen(false)}
+          onNavigate={() => {
+            if (mobileDrawerOpen) {
+              setMobileDrawerOpen(false);
+              contentRef.current?.focus();
+            }
+          }}
         />
       </aside>
       <div className="main-column">
         <header className="topbar" data-ui-surface="toolbar">
           <button
+            ref={mobileToggleRef}
             type="button"
             className="icon-button mobile-nav-toggle"
             aria-label={t("shell.expandNavigation")}
@@ -469,7 +483,11 @@ export function AdminShell() {
             <MenuSearch
               key={`${auth.activeContext?.appId ?? ""}:${auth.activeContext?.tenantId ?? ""}`}
               items={visibleNavItems}
-              onSelect={navigate}
+              onSelect={(path) => {
+                setMobileDrawerOpen(false);
+                navigate(path);
+                contentRef.current?.focus();
+              }}
             />
             <NotificationBell
               enabled={
@@ -527,7 +545,7 @@ export function AdminShell() {
             </button>
           </div>
         </header>
-        <main className="content">
+        <main ref={contentRef} className="content" tabIndex={-1}>
           {publicSiteSettings.data?.maintenanceEnabled ? (
             <div className="maintenance-banner" role="status">
               <Wrench size={18} />
