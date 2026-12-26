@@ -10,7 +10,10 @@ async function loginAs(page, roleLabel = '平台超级管理员') {
     .click();
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await expect(
-    page.getByRole('navigation', { name: '管理台导航' }),
+    page
+      .getByRole('navigation', { name: '管理台导航' })
+      .or(page.getByRole('button', { name: '展开导航菜单' }))
+      .first(),
   ).toBeVisible();
   await expect(page.getByTestId('mock-runtime-badge')).toBeVisible();
 }
@@ -575,6 +578,47 @@ test('notification management switches between announcements, templates, and del
   ).toBeVisible();
 });
 
+async function expectKeyboardFocus(target) {
+  await expect(target).toBeFocused();
+  await expect(target).toBeInViewport();
+  expect(await target.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return element.matches(':focus-visible') && style.outlineStyle !== 'none'
+      && parseFloat(style.outlineWidth) > 0;
+  })).toBe(true);
+}
+
+test('command palette supports keyboard navigation and restores visible focus', async ({
+  page,
+}) => {
+  await loginAs(page);
+  const trigger = page.getByRole('button', { name: '打开全局命令搜索 (Ctrl+K)' });
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('combobox');
+  const options = dialog.getByRole('option');
+
+  await trigger.focus();
+  await page.keyboard.press('Meta+k');
+  await expect(input).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expectKeyboardFocus(trigger);
+
+  await page.keyboard.press('Control+k');
+  await expect(input).toBeFocused();
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown');
+  await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowUp');
+  await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('ArrowDown');
+  const selectedPath = await dialog.getByRole('option', { selected: true }).locator('code').innerText();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.url()).toContain(`#${selectedPath}`);
+  await expect(dialog).toHaveCount(0);
+  await expectKeyboardFocus(page.getByRole('main'));
+});
+
 test.describe('mock mobile smoke', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -614,25 +658,65 @@ test.describe('mock mobile smoke', () => {
   test('mobile navigation opens, navigates, and closes after selection', async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await loginAs(page);
     const toggle = page.getByRole('button', { name: '展开导航菜单' });
-    const sidebar = page.locator('.sidebar');
     const navigation = page.getByRole('navigation', {
       name: '管理台导航',
     });
 
-    await toggle.click();
+    await expect(navigation).toBeHidden();
+    await toggle.focus();
+    await page.keyboard.press('Enter');
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(sidebar).toHaveClass(/mobile-open/);
-    await navigation
-      .getByRole('link', { name: '租户管理', exact: true })
-      .click();
+    const firstLink = navigation.getByRole('link').first();
+    await expectKeyboardFocus(firstLink);
+
+    // Selecting the current page does not change location, so it must still
+    // dismiss the mobile drawer before focus moves to the main content.
+    await page.keyboard.press('Control+k');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('combobox')).toBeFocused();
+    await expect(dialog.getByRole('option').first()).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(dialog.getByRole('option').first().locator('code')).toHaveText('/');
+    await page.keyboard.press('Enter');
+    await expect(dialog).toHaveCount(0);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(navigation).toBeHidden();
+    await expectKeyboardFocus(page.getByRole('main'));
+
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expectKeyboardFocus(firstLink);
+
+    // Escape dismisses the topmost surface first.
+    await page.keyboard.press('Control+k');
+    await expect(page.getByRole('dialog').getByRole('combobox')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expectKeyboardFocus(page.getByRole('dialog').getByRole('button', { name: 'Esc' }));
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expectKeyboardFocus(firstLink);
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(navigation).toBeHidden();
+    await expectKeyboardFocus(toggle);
+
+    await page.keyboard.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await navigation.getByRole('link', { name: '租户管理', exact: true }).press('Enter');
     await expect(page).toHaveURL(/#\/tenants$/);
     await expect(
       page.getByRole('heading', { name: '租户管理', exact: true }).first(),
     ).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(sidebar).not.toHaveClass(/mobile-open/);
+    await expect(navigation).toBeHidden();
+    await expectKeyboardFocus(page.getByRole('main'));
   });
 
   test('core demo pages do not create page-level horizontal overflow', async ({
